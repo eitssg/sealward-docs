@@ -64,7 +64,7 @@ There are good ones. We build Sealward for teams that want these things together
 
 ## What Sealward is, and why it exists: What we promise
 
-**No feature will ever be behind a paywall.** This is a lasting promise of EITS (Exclusive Information Technology Service), the company that makes Sealward:
+**No feature will ever be behind a paywall.** This is a lasting promise of [EITS](https://eits.com.sg) ([Exclusive Information Technology Service](https://eits.com.sg)), the company that makes Sealward:
 
 - There is one Sealward, with every feature in it. That includes security, and also backups and copies at a second site as soon as they are built.
 - There is no paid edition, no licence key and no subscription fee.
@@ -76,7 +76,7 @@ The source code has the [Apache License 2.0](https://www.apache.org/licenses/LIC
 
 ## What Sealward is, and why it exists: Paid help, if you want it
 
-EITS plans to offer help for money: to choose suitable computers, to install and set up Sealward on equipment that belongs to you, and to look after it under a maintenance contract. This service is planned; it has not begun.
+[EITS](https://eits.com.sg) plans to offer help for money: to choose suitable computers, to install and set up Sealward on equipment that belongs to you, and to look after it under a maintenance contract. This service is planned; it has not begun.
 
 You will never need it. Nothing in Sealward stops or is locked if you have no contract, or when one ends.
 
@@ -84,9 +84,9 @@ You will never need it. Nothing in Sealward stops or is locked if you have no co
 
 ## What Sealward is, and why it exists: Who holds the keys and the data
 
-**Only you.** Your data stays in the [storage](../glossary.md#storage) that you run. The keys that open it belong to the [key holders](../glossary.md#key-holder) whom you choose. Sealward does not send your data or your keys to EITS or to anybody else.
+**Only you.** Your data stays in the [storage](../glossary.md#storage) that you run. The keys that open it belong to the [key holders](../glossary.md#key-holder) whom you choose. Sealward does not send your data or your keys to [EITS](https://eits.com.sg) or to anybody else.
 
-> Warning: **This also means that nobody can help you if too many keys are lost.** EITS has no copy of them. Read [choose the people](../install/first-setup.md#choose-the-people) before you set Sealward up.
+> Warning: **This also means that nobody can help you if too many keys are lost.** [EITS](https://eits.com.sg) has no copy of them. Read [choose the people](../install/first-setup.md#choose-the-people) before you set Sealward up.
 
 <a id="read-on"></a>
 

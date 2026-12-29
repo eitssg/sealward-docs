@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://docs.sealward.io/about/how-it-is-built.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/about/limits.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/about/what-and-why.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/developer/errors.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/developer/requests.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/glossary.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/</loc><lastmod>2026-12-29</lastmod><priority>1.0</priority></url>
+<url><loc>https://docs.sealward.io/install/administrator-report.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+<url><loc>https://docs.sealward.io/install/administrators-locked.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+<url><loc>https://docs.sealward.io/install/audit-device.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+<url><loc>https://docs.sealward.io/install/certificates.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/install/configuration-file.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/install/first-setup.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+<url><loc>https://docs.sealward.io/install/health.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/install/holder-ssh.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+<url><loc>https://docs.sealward.io/install/new-node.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+<url><loc>https://docs.sealward.io/install/new-root-token.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+<url><loc>https://docs.sealward.io/install/prepare-computer.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/install/prepare-storage.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/install/replace-key-holder.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+<url><loc>https://docs.sealward.io/install/requirements.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/install/restore-storage.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+<url><loc>https://docs.sealward.io/install/service.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+<url><loc>https://docs.sealward.io/install/stop-restart.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/install/unseal-seal.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+<url><loc>https://docs.sealward.io/licences.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/release-notes.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+<url><loc>https://docs.sealward.io/user/policies.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+<url><loc>https://docs.sealward.io/user/sign-in.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+<url><loc>https://docs.sealward.io/user/stolen-password.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+<url><loc>https://docs.sealward.io/user/tokens.html</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+</urlset>

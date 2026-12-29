@@ -1,8 +1,8 @@
-// The colour theme of these pages: as the system says, light, or dark. The only script of this site; the build accepts
-// this file by its checksum and no other (scripts/ci/docs-site-check.py). It keeps one word in localStorage.
+// Colour theme: system, light, or dark. A cookie is written only after the visitor accepts cookies.
 (function () {
   "use strict";
   var KEY = "sealward-docs-theme";
+  var ALLOW = "sealward-cookies";
   var THEMES = ["system", "light", "dark"];
   var ICONS = {
     system: "M3 4h18v12H3zM8 20h8M12 16v4",
@@ -11,14 +11,37 @@
   };
   var root = document.documentElement;
   var theme = "system";
-  // Storage can be switched off: the icon then works for this page only.
-  try { theme = localStorage.getItem(KEY); } catch (e) { /* the system theme */ }
+
+  function hostOk() {
+    var host = location.hostname;
+    return host === "sealward.io" || host.slice(-12) === ".sealward.io";
+  }
+  function readCookie(name) {
+    var parts = ("; " + document.cookie).split("; " + name + "=");
+    if (parts.length < 2) { return ""; }
+    return decodeURIComponent(parts.pop().split(";").shift());
+  }
+  function allowed() {
+    return readCookie(ALLOW) === "allow";
+  }
+  function writeCookie(name, value) {
+    if (!hostOk() || !allowed()) { return; }
+    document.cookie = name + "=" + encodeURIComponent(value) + "; domain=sealward.io; path=/; max-age=31536000; secure; samesite=lax";
+  }
+  function remember() {
+    try { localStorage.setItem(KEY, theme); } catch (e) { /* this page only */ }
+    writeCookie(KEY, theme);
+  }
+
+  try {
+    if (allowed()) { theme = readCookie(KEY); }
+    if (THEMES.indexOf(theme) < 0) { theme = localStorage.getItem(KEY); }
+  } catch (e) { /* the system theme */ }
   if (THEMES.indexOf(theme) < 0) { theme = "system"; }
 
   function colour() {
     if (theme === "system") { root.removeAttribute("data-theme"); } else { root.setAttribute("data-theme", theme); }
   }
-  // Before the page is drawn, so the other theme does not flash up.
   colour();
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -43,11 +66,40 @@
     button.appendChild(icon);
     button.addEventListener("click", function () {
       theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
-      try { localStorage.setItem(KEY, theme); } catch (e) { /* for this page only */ }
+      remember();
       colour();
       show();
     });
     show();
-    document.querySelector(".top").appendChild(button);
+    var bar = document.querySelector(".top");
+    if (bar) { bar.appendChild(button); }
+
+    if (allowed() || !hostOk()) { return; }
+    var box = document.createElement("div");
+    var text = document.createElement("p");
+    var yes = document.createElement("button");
+    var no = document.createElement("button");
+    box.className = "cookie-ask";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-label", "Cookies");
+    text.textContent = "This site uses cookies. Do you accept or decline?";
+    yes.type = "button";
+    yes.className = "cookie-yes";
+    yes.textContent = "Accept";
+    no.type = "button";
+    no.className = "cookie-no";
+    no.textContent = "Decline";
+    yes.addEventListener("click", function () {
+      document.cookie = ALLOW + "=allow; domain=sealward.io; path=/; max-age=31536000; secure; samesite=lax";
+      remember();
+      box.remove();
+    });
+    no.addEventListener("click", function () {
+      box.remove();
+    });
+    box.appendChild(text);
+    box.appendChild(yes);
+    box.appendChild(no);
+    document.body.appendChild(box);
   });
 }());

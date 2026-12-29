@@ -34,7 +34,7 @@ What you can do: use a computer or container only for Sealward, give very few pe
 
 Enough [key holders](../glossary.md#key-holder) together can open all data, if they also have the node or a copy of the storage. That is on purpose: otherwise you could not open it either.
 
-> Warning: **If too many unseal keys are lost, all data is lost for good.** Nobody can open it then, also not EITS, the company that makes Sealward. In this version unseal shares cannot be replaced.
+> Warning: **If too many unseal keys are lost, all data is lost for good.** Nobody can open it then, also not [EITS](https://eits.com.sg), the company that makes Sealward. In this version unseal shares cannot be replaced.
 
 What you can do: choose the people with care, and let each keep a second copy of the private key. See [choose the people](../install/first-setup.md#choose-the-people).
 
