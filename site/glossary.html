@@ -15,8 +15,15 @@
 <a class="brand" href="index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-wide-dark.svg"><img src="assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
 <span class="what">Documentation</span>
 </header>
+<p class="preview"><strong>Preview.</strong> Sealward is not released yet. These pages can change, and some describe what you cannot download yet.</p>
 <details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
 <li><a href="index.html">Home</a></li>
+</ul>
+<p class="group">About Sealward</p>
+<ul>
+<li><a href="about/what-and-why.html">What Sealward is, and why it exists</a></li>
+<li><a href="about/how-it-is-built.html">How Sealward is built, and why</a></li>
+<li><a href="about/limits.html">What Sealward does not protect against</a></li>
 </ul>
 <p class="group">Installation guide</p>
 <ul>
@@ -61,6 +68,12 @@
 <div class="columns">
 <nav class="menu" aria-label="Guides"><ul>
 <li><a href="index.html">Home</a></li>
+</ul>
+<p class="group">About Sealward</p>
+<ul>
+<li><a href="about/what-and-why.html">What Sealward is, and why it exists</a></li>
+<li><a href="about/how-it-is-built.html">How Sealward is built, and why</a></li>
+<li><a href="about/limits.html">What Sealward does not protect against</a></li>
 </ul>
 <p class="group">Installation guide</p>
 <ul>
@@ -125,6 +138,7 @@
 <a href="#cubbyhole">Cubbyhole</a>,
 <a href="#escrow-package">Escrow package</a>,
 <a href="#health-check">Health check</a>,
+<a href="#hybrid-key-exchange">Hybrid key exchange</a>,
 <a href="#initialise">Initialise</a>,
 <a href="#key-file">Key file</a>,
 <a href="#key-holder">Key holder</a>,
@@ -149,6 +163,7 @@
 <a href="#secret">Secret</a>,
 <a href="#secret-id">Secret ID</a>,
 <a href="#secrets-engine">Secrets engine</a>,
+<a href="#secrets-server">Secrets server</a>,
 <a href="#security-administrator">Security administrator</a>,
 <a href="#share">Share</a>,
 <a href="#sign-in-method">Sign-in method</a>,
@@ -162,6 +177,12 @@
 <a href="#witness">Witness</a>.</p>
 
 <h2 id="the-server-and-its-parts">The server and its parts</h2>
+
+<h3 id="secrets-server">Secrets server</h3>
+
+<p>A guarded place for passwords, keys and other <a href="#secret">secrets</a>. It keeps them encrypted, decides who may read them, and records who did. Sealward is a secrets server. You meet the word when you ask what Sealward is: see <a href="about/what-and-why.html">what Sealward is, and why it exists</a>.</p>
+
+<p>Related: <a href="#secret">secret</a>, <a href="#policy">policy</a>, <a href="#audit-log">audit log</a>.</p>
 
 <h3 id="node">Node</h3>
 
@@ -204,6 +225,12 @@
 <p>An address at which a node accepts connections. Each listener has a purpose: <code class="language-plaintext highlighter-rouge">api</code> is for applications and users, <code class="language-plaintext highlighter-rouge">admin</code> is for the people who run Sealward. You meet it when you write the configuration file, and when a request is refused because it was sent to the wrong listener.</p>
 
 <p>Related: <a href="#configuration-file">configuration file</a>.</p>
+
+<h3 id="hybrid-key-exchange">Hybrid key exchange</h3>
+
+<p>The way in which two computers agree on the key for an encrypted connection, done with two methods at once: a usual one, and a newer one that is made to resist future quantum computers. A stranger must break both to read the connection. You meet it when a program cannot connect to an <code class="language-plaintext highlighter-rouge">admin</code> <a href="#listener">listener</a> with a network address, because the program does not know the newer method.</p>
+
+<p>Related: <a href="#listener">listener</a>, <a href="#configuration-file">configuration file</a>.</p>
 
 <h3 id="health-check">Health check</h3>
 

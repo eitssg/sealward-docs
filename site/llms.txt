@@ -6,6 +6,7 @@ Product version: development, not released. Every page is a Markdown file with i
 
 ## Sections
 
+- [About Sealward](about/llms.txt): the list of its pages
 - [Installation guide](install/llms.txt): the list of its pages
 - [User guide](user/llms.txt): the list of its pages
 - [Developer guide](developer/llms.txt): the list of its pages

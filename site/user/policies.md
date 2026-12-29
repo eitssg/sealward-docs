@@ -81,7 +81,7 @@ A path has no slash at the beginning. There are three ways to write one:
 3. **Only this one counts.** If it stands in several policies, their capabilities are added together. If one of them says `deny`, the answer is no.
 4. If the capability that is needed is there, the request goes on. If not, or if no path fits, the answer is 403 and `permission denied`.
 
-There is one exception: people can [change their own password](sign-in.md#change-your-own-password) although no path fits. A policy with `deny` on that path switches this off.
+There is one exception: people can [change their own password](sign-in.md#change-your-own-password) although no path fits. A policy with `deny` on that path switches this off. So does a `deny` on a path with a placeholder for the person (a word that begins with `identity`, in double curly brackets), in any policy of that person: Sealward cannot fill in such a path yet, so it goes the safe way.
 
 <a id="three-things-that-surprise-people"></a>
 
@@ -151,7 +151,7 @@ The code 204 means that it is stored. The code 200 means the same, but the answe
 
 > Warning: **A policy with this name is replaced without a question.** The new text counts at once for all tokens that carry the name, not only for new ones. Read the old text first, and keep a copy.
 
-A policy name is always changed to small letters. It may have no slash.
+A policy name is always changed to small letters. It may have no slash, and no invisible or control characters.
 
 <a id="check"></a>
 

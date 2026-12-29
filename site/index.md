@@ -14,13 +14,7 @@ Sealward is an open-source secrets server. A secrets server is one guarded place
 
 > Warning: **Sealward is still being built. Do not keep real secrets in it yet.** There is no release so far. The list below says what works today.
 
-<a id="who-it-is-for"></a>
-
-## Sealward documentation: Who it is for
-
-- **People who set it up and keep it running.** You know your way around a Linux server. You do not need to be a security expert.
-- **People who use it every day,** to store secrets and to decide who may see them.
-- **Programmers** whose applications need a password or a key while they run.
+New here? Read [what Sealward is, and why it exists](about/what-and-why.md). It also says [who it is for](about/what-and-why.md#who-it-is-for).
 
 <a id="what-works-today"></a>
 
@@ -41,7 +35,7 @@ Sealward is an open-source secrets server. A secrets server is one guarded place
 - Handing over a secret with a token that works only once.
 - Backup and restore as a feature of Sealward.
 
-The [glossary](glossary.md) explains these words.
+The [glossary](glossary.md) explains these words. [What is planned](about/limits.md#what-is-planned) says which of them the first beta is meant to bring.
 
 <a id="which-guide-to-open"></a>
 
@@ -51,6 +45,7 @@ The guides are growing. You can read these pages now:
 
 | You want to | Guide | Pages |
 | --- | --- | --- |
+| Know what Sealward is, how it is built, and where its protection ends | About Sealward | [What Sealward is, and why it exists](about/what-and-why.md), [How Sealward is built, and why](about/how-it-is-built.md), [What Sealward does not protect against](about/limits.md) |
 | Set Sealward up and keep it running | Installation guide | [What you need](install/requirements.md), [Prepare the computer](install/prepare-computer.md), [Make the certificates](install/certificates.md), [Prepare the storage](install/prepare-storage.md), [The configuration file](install/configuration-file.md), [Run Sealward as a service](install/service.md), [Set Sealward up for the first time](install/first-setup.md) (draft), [Unseal, seal and look at the state](install/unseal-seal.md) (draft), [Switch on the audit log](install/audit-device.md), [Is the server healthy?](install/health.md), [Read the administrator report](install/administrator-report.md) (draft), [Stop and restart a node](install/stop-restart.md), [When a node is new, or lost its state folder](install/new-node.md) (draft), [Make a new root token](install/new-root-token.md), [When no administrator can sign in](install/administrators-locked.md) (draft), [When a key holder leaves, or a key is lost](install/replace-key-holder.md) (draft), [Hand in shares from your own computer](install/holder-ssh.md) (draft), [After restoring the storage from a backup](install/restore-storage.md) (draft) |
 | Work with Sealward and decide who has access | User guide | [Sign in with a name and a password](user/sign-in.md) (draft), [Tokens explained](user/tokens.md), [Policies explained](user/policies.md), [Somebody knows a password](user/stolen-password.md) (draft) |
 | Connect an application to Sealward | Developer guide | [How requests work](developer/requests.md), [Errors and trying again](developer/errors.md) |

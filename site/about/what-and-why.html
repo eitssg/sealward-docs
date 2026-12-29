@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>What Sealward is, and why it exists</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<p class="preview"><strong>Preview.</strong> Sealward is not released yet. These pages can change, and some describe what you cannot download yet.</p>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">About Sealward</p>
+<ul>
+<li><a href="../about/what-and-why.html" aria-current="page">What Sealward is, and why it exists</a></li>
+<li><a href="../about/how-it-is-built.html">How Sealward is built, and why</a></li>
+<li><a href="../about/limits.html">What Sealward does not protect against</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">About Sealward</p>
+<ul>
+<li><a href="../about/what-and-why.html" aria-current="page">What Sealward is, and why it exists</a></li>
+<li><a href="../about/how-it-is-built.html">How Sealward is built, and why</a></li>
+<li><a href="../about/limits.html">What Sealward does not protect against</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="what-sealward-is-and-why-it-exists">What Sealward is, and why it exists</h1>
+
+<p>Sealward is an open-source <a href="../glossary.html#secrets-server">secrets server</a>: one guarded place for the passwords, keys and certificates of a business. You run it on your own computers. This page tells what problem it is meant to solve, for whom, and what we promise about it.</p>
+
+<blockquote class="warning">
+  <p><strong>Sealward is still being built. Do not keep real secrets in it yet.</strong> This page describes the aim. The <a href="../index.html#what-works-today">start page</a> says what works today.</p>
+</blockquote>
+
+<h2 id="the-problem">The problem</h2>
+
+<p>Somebody leaves your company on Friday. Which passwords do they still know?</p>
+
+<p>Many businesses cannot answer that. Shared passwords stand in spreadsheets, chats and configuration files. Nobody knows who has a copy, and to change them all takes a weekend.</p>
+
+<p>Sealward is being built so that you can answer three questions about each <a href="../glossary.html#secret">secret</a>:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Question, What answers it, Today" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Question</th>
+      <th scope="col" role="columnheader">What answers it</th>
+      <th scope="col" role="columnheader">Today</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Question">Who can use it?</td>
+      <td role="cell" data-label="What answers it"><a href="../user/policies.html">Policies</a>: short texts that say who may do what. What no policy allows is refused.</td>
+      <td role="cell" data-label="Today">Policies work. Storing secrets does not work yet.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Question">Who did use it?</td>
+      <td role="cell" data-label="What answers it">The <a href="../install/audit-device.html">audit log</a>: the record of requests and their answers</td>
+      <td role="cell" data-label="Today">Works for all requests that Sealward can answer today</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Question">How do I shut it off?</td>
+      <td role="cell" data-label="What answers it"><a href="../user/tokens.html#end-a-token">Ending a token</a>, locking an account, changing a policy</td>
+      <td role="cell" data-label="Today">Works</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><strong>Taking access away stops the next reading, not the memory of people.</strong> Whoever has already seen a password still knows it. So you must also change that password in the place where it is used, for example in the database itself.</p>
+
+<h2 id="who-it-is-for">Who it is for</h2>
+
+<ul>
+  <li><strong>People who set it up and keep it running.</strong> You know your way around a Linux server. You do not need to be a security expert.</li>
+  <li><strong>People who use it every day,</strong> to store secrets and to decide who may see them.</li>
+  <li><strong>Programmers</strong> whose applications need a password or a key while they run.</li>
+  <li><strong>Owners and managers</strong> who want to know who has access to what, and who want to keep that knowledge in their own house.</li>
+</ul>
+
+<h2 id="how-it-differs-from-the-password-store-of-a-browser">How it differs from the password store of a browser</h2>
+
+<p>A browser remembers the passwords of one person. That is useful, and Sealward does not replace it: it does not fill in passwords on websites.</p>
+
+<p>A business also has secrets that belong to nobody in particular. Servers, applications and whole teams use them. Such secrets need rules, a record of their use, and a way to take access back. That is the task of a secrets server.</p>
+
+<h2 id="how-it-differs-from-other-secrets-servers">How it differs from other secrets servers</h2>
+
+<p>There are good ones. We build Sealward for teams that want these things together:</p>
+
+<ul>
+  <li><strong>To run it themselves,</strong> on their own computers or in their own cloud account.</li>
+  <li><strong>To read the source code,</strong> all of it.</li>
+  <li><strong>Safe settings from the start.</strong> What you do not set has a safe normal value. A setting that weakens Sealward has a name that begins with <code class="language-plaintext highlighter-rouge">unsafe-</code>, and the server warns about it at every start.</li>
+  <li><strong>Plain words.</strong> The guides and the messages are written for people who are not security experts.</li>
+</ul>
+
+<h2 id="what-we-promise">What we promise</h2>
+
+<p><strong>No feature will ever be behind a paywall.</strong> This is a lasting promise of EITS (Exclusive Information Technology Service), the company that makes Sealward:</p>
+
+<ul>
+  <li>There is one Sealward, with every feature in it. That includes security, and also backups and copies at a second site as soon as they are built.</li>
+  <li>There is no paid edition, no licence key and no subscription fee.</li>
+  <li>Security fixes will be published for everybody at the same time.</li>
+</ul>
+
+<p>The source code has the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>, an open licence that costs nothing. The page <a href="../licences.html">licences</a> lists the works of others that Sealward uses.</p>
+
+<h2 id="paid-help-if-you-want-it">Paid help, if you want it</h2>
+
+<p>EITS plans to offer help for money: to choose suitable computers, to install and set up Sealward on equipment that belongs to you, and to look after it under a maintenance contract. This service is planned; it has not begun.</p>
+
+<p>You will never need it. Nothing in Sealward stops or is locked if you have no contract, or when one ends.</p>
+
+<h2 id="who-holds-the-keys-and-the-data">Who holds the keys and the data</h2>
+
+<p><strong>Only you.</strong> Your data stays in the <a href="../glossary.html#storage">storage</a> that you run. The keys that open it belong to the <a href="../glossary.html#key-holder">key holders</a> whom you choose. Sealward does not send your data or your keys to EITS or to anybody else.</p>
+
+<blockquote class="warning">
+  <p><strong>This also means that nobody can help you if too many keys are lost.</strong> EITS has no copy of them. Read <a href="../install/first-setup.html#choose-the-people">choose the people</a> before you set Sealward up.</p>
+</blockquote>
+
+<h2 id="read-on">Read on</h2>
+
+<ul>
+  <li><a href="how-it-is-built.html">How Sealward is built, and why</a>: the main choices, and what each of them costs you.</li>
+  <li><a href="limits.html">What Sealward does not protect against</a>: the limits, and what is planned.</li>
+  <li><a href="../install/requirements.html">What you need</a>: the first page of the installation guide.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

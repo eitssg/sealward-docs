@@ -14,11 +14,19 @@ These are the words you meet in Sealward and in these pages. Each word has one m
 
 Some of the parts explained below are still being built. The [start page](index.md) says what works today.
 
-**Find a word:** [Accessor](#accessor), [Active node](#active-node), [Administrator report](#administrator-report), [AppRole](#approle), [Audit device](#audit-device), [Audit log](#audit-log), [Batch token](#batch-token), [Bootstrap secret](#bootstrap-secret), [Built-in role](#built-in-role), [Capability](#capability), [Ceremony](#ceremony), [Cluster](#cluster), [Configuration file](#configuration-file), [Cubbyhole](#cubbyhole), [Escrow package](#escrow-package), [Health check](#health-check), [Initialise](#initialise), [Key file](#key-file), [Key holder](#key-holder), [KV](#kv), [Lease](#lease), [Listener](#listener), [Lockout](#lockout), [Mount](#mount), [Node](#node), [Officiant](#officiant), [Path](#path), [Policy](#policy), [Profile](#profile), [Recovery share](#recovery-share), [Renew](#renew), [Response wrapping](#response-wrapping), [Revoke](#revoke), [Role ID](#role-id), [Root token](#root-token), [Seal](#seal), [Sealed-state log](#sealed-state-log), [Secret](#secret), [Secret ID](#secret-id), [Secrets engine](#secrets-engine), [Security administrator](#security-administrator), [Share](#share), [Sign-in method](#sign-in-method), [Standby node](#standby-node), [Storage](#storage), [Threshold](#threshold), [Token](#token), [TTL](#ttl), [Unsafe flag](#unsafe-flag), [Unseal](#unseal), [Witness](#witness).
+**Find a word:** [Accessor](#accessor), [Active node](#active-node), [Administrator report](#administrator-report), [AppRole](#approle), [Audit device](#audit-device), [Audit log](#audit-log), [Batch token](#batch-token), [Bootstrap secret](#bootstrap-secret), [Built-in role](#built-in-role), [Capability](#capability), [Ceremony](#ceremony), [Cluster](#cluster), [Configuration file](#configuration-file), [Cubbyhole](#cubbyhole), [Escrow package](#escrow-package), [Health check](#health-check), [Hybrid key exchange](#hybrid-key-exchange), [Initialise](#initialise), [Key file](#key-file), [Key holder](#key-holder), [KV](#kv), [Lease](#lease), [Listener](#listener), [Lockout](#lockout), [Mount](#mount), [Node](#node), [Officiant](#officiant), [Path](#path), [Policy](#policy), [Profile](#profile), [Recovery share](#recovery-share), [Renew](#renew), [Response wrapping](#response-wrapping), [Revoke](#revoke), [Role ID](#role-id), [Root token](#root-token), [Seal](#seal), [Sealed-state log](#sealed-state-log), [Secret](#secret), [Secret ID](#secret-id), [Secrets engine](#secrets-engine), [Secrets server](#secrets-server), [Security administrator](#security-administrator), [Share](#share), [Sign-in method](#sign-in-method), [Standby node](#standby-node), [Storage](#storage), [Threshold](#threshold), [Token](#token), [TTL](#ttl), [Unsafe flag](#unsafe-flag), [Unseal](#unseal), [Witness](#witness).
 
 <a id="the-server-and-its-parts"></a>
 
 ## Glossary: The server and its parts
+
+<a id="secrets-server"></a>
+
+### Glossary: Secrets server
+
+A guarded place for passwords, keys and other [secrets](#secret). It keeps them encrypted, decides who may read them, and records who did. Sealward is a secrets server. You meet the word when you ask what Sealward is: see [what Sealward is, and why it exists](about/what-and-why.md).
+
+Related: [secret](#secret), [policy](#policy), [audit log](#audit-log).
 
 <a id="node"></a>
 
@@ -75,6 +83,14 @@ Related: [profile](#profile), [unsafe flag](#unsafe-flag).
 An address at which a node accepts connections. Each listener has a purpose: `api` is for applications and users, `admin` is for the people who run Sealward. You meet it when you write the configuration file, and when a request is refused because it was sent to the wrong listener.
 
 Related: [configuration file](#configuration-file).
+
+<a id="hybrid-key-exchange"></a>
+
+### Glossary: Hybrid key exchange
+
+The way in which two computers agree on the key for an encrypted connection, done with two methods at once: a usual one, and a newer one that is made to resist future quantum computers. A stranger must break both to read the connection. You meet it when a program cannot connect to an `admin` [listener](#listener) with a network address, because the program does not know the newer method.
+
+Related: [listener](#listener), [configuration file](#configuration-file).
 
 <a id="health-check"></a>
 

@@ -1,0 +1,9 @@
+# Sealward documentation: About Sealward
+
+> The pages of: About Sealward. Product version: development, not released.
+
+## Pages
+
+- [What Sealward is, and why it exists](what-and-why.md): Sealward is an open-source secrets server: one guarded place for the passwords, keys and certificates of a business.
+- [How Sealward is built, and why](how-it-is-built.md): Every choice in the design of a secrets server has a price.
+- [What Sealward does not protect against](limits.md): No program makes your secrets safe by itself.

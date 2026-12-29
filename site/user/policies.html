@@ -15,8 +15,15 @@
 <a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
 <span class="what">Documentation</span>
 </header>
+<p class="preview"><strong>Preview.</strong> Sealward is not released yet. These pages can change, and some describe what you cannot download yet.</p>
 <details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
 <li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">About Sealward</p>
+<ul>
+<li><a href="../about/what-and-why.html">What Sealward is, and why it exists</a></li>
+<li><a href="../about/how-it-is-built.html">How Sealward is built, and why</a></li>
+<li><a href="../about/limits.html">What Sealward does not protect against</a></li>
 </ul>
 <p class="group">Installation guide</p>
 <ul>
@@ -61,6 +68,12 @@
 <div class="columns">
 <nav class="menu" aria-label="Guides"><ul>
 <li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">About Sealward</p>
+<ul>
+<li><a href="../about/what-and-why.html">What Sealward is, and why it exists</a></li>
+<li><a href="../about/how-it-is-built.html">How Sealward is built, and why</a></li>
+<li><a href="../about/limits.html">What Sealward does not protect against</a></li>
 </ul>
 <p class="group">Installation guide</p>
 <ul>
@@ -227,7 +240,7 @@ path "secret/report/salaries" {
   <li>If the capability that is needed is there, the request goes on. If not, or if no path fits, the answer is 403 and <code class="language-plaintext highlighter-rouge">permission denied</code>.</li>
 </ol>
 
-<p>There is one exception: people can <a href="sign-in.html#change-your-own-password">change their own password</a> although no path fits. A policy with <code class="language-plaintext highlighter-rouge">deny</code> on that path switches this off.</p>
+<p>There is one exception: people can <a href="sign-in.html#change-your-own-password">change their own password</a> although no path fits. A policy with <code class="language-plaintext highlighter-rouge">deny</code> on that path switches this off. So does a <code class="language-plaintext highlighter-rouge">deny</code> on a path with a placeholder for the person (a word that begins with <code class="language-plaintext highlighter-rouge">identity</code>, in double curly brackets), in any policy of that person: Sealward cannot fill in such a path yet, so it goes the safe way.</p>
 
 <h3 id="three-things-that-surprise-people">Three things that surprise people</h3>
 
@@ -335,7 +348,7 @@ path "secret/report/salaries" {
   <p><strong>A policy with this name is replaced without a question.</strong> The new text counts at once for all tokens that carry the name, not only for new ones. Read the old text first, and keep a copy.</p>
 </blockquote>
 
-<p>A policy name is always changed to small letters. It may have no slash.</p>
+<p>A policy name is always changed to small letters. It may have no slash, and no invisible or control characters.</p>
 
 <h3 id="check">Check</h3>
 
