@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Policies explained</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html" aria-current="page">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html" aria-current="page">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="policies-explained">Policies explained</h1>
+
+<p>A <a href="../glossary.html#policy">policy</a> is a short text that says which <a href="../glossary.html#path">paths</a> may be used, and how. Each <a href="tokens.html">token</a> carries the names of one or more policies. What no policy allows is refused.</p>
+
+<blockquote class="warning">
+  <p><strong>Administration needs a <a href="../glossary.html#root-token">root token</a> or an account with a <a href="../install/administrator-report.html#the-built-in-roles">built-in role</a>.</strong> You cannot write a policy that passes such rights on to somebody else: see <a href="#what-a-policy-cannot-allow">what a policy cannot allow</a>. This page uses a root token.</p>
+</blockquote>
+
+<p>Storing secrets does not work yet. The examples with <code class="language-plaintext highlighter-rouge">secret/</code> show how a policy for them is written.</p>
+
+<h2 id="what-a-policy-looks-like">What a policy looks like</h2>
+
+<p>This policy is for a program that writes reports. The pages of this guide call it <code class="language-plaintext highlighter-rouge">report-reader</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code># Read everything below secret/report/.
+path "secret/report/*" {
+  capabilities = ["read"]
+}
+
+# See the names of the entries there.
+path "secret/report/" {
+  capabilities = ["list"]
+}
+
+# But never this one.
+path "secret/report/salaries" {
+  capabilities = ["deny"]
+}
+</code></pre></div></div>
+
+<p>The name is not part of the text. You give it when you <a href="#write-a-policy">write the policy</a>.</p>
+
+<p>Each part names a path and the <a href="../glossary.html#capability">capabilities</a>, which are the actions that are allowed on it. Everything after <code class="language-plaintext highlighter-rouge">#</code> is a note for people.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Capability, Allows" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Capability</th>
+      <th scope="col" role="columnheader">Allows</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Capability"><code class="language-plaintext highlighter-rouge">read</code></td>
+      <td role="cell" data-label="Allows">Read an entry</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Capability"><code class="language-plaintext highlighter-rouge">list</code></td>
+      <td role="cell" data-label="Allows">See the names of the entries below a path</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Capability"><code class="language-plaintext highlighter-rouge">create</code></td>
+      <td role="cell" data-label="Allows">Write an entry that does not exist yet</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Capability"><code class="language-plaintext highlighter-rouge">update</code></td>
+      <td role="cell" data-label="Allows">Change an entry that exists, or start an action</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Capability"><code class="language-plaintext highlighter-rouge">patch</code></td>
+      <td role="cell" data-label="Allows">Change a part of an entry</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Capability"><code class="language-plaintext highlighter-rouge">delete</code></td>
+      <td role="cell" data-label="Allows">Delete an entry</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Capability"><code class="language-plaintext highlighter-rouge">deny</code></td>
+      <td role="cell" data-label="Allows">Nothing at all. It wins over every other capability on the same path.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Capability"><code class="language-plaintext highlighter-rouge">sudo</code></td>
+      <td role="cell" data-label="Allows">Sensitive actions. You cannot give it in a policy of your own; some <a href="#roles-for-administrators">roles</a> have it.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The words <code class="language-plaintext highlighter-rouge">recover</code> and <code class="language-plaintext highlighter-rouge">subscribe</code> are also accepted, but nothing uses them yet.</p>
+
+<h2 id="how-paths-are-written">How paths are written</h2>
+
+<p>A path has no slash at the beginning. There are three ways to write one:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Written, Fits, Does not fit" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Written</th>
+      <th scope="col" role="columnheader">Fits</th>
+      <th scope="col" role="columnheader">Does not fit</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Written"><code class="language-plaintext highlighter-rouge">secret/report/may</code></td>
+      <td role="cell" data-label="Fits">only <code class="language-plaintext highlighter-rouge">secret/report/may</code></td>
+      <td role="cell" data-label="Does not fit">everything else</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Written"><code class="language-plaintext highlighter-rouge">secret/report/*</code></td>
+      <td role="cell" data-label="Fits">everything that begins with <code class="language-plaintext highlighter-rouge">secret/report/</code></td>
+      <td role="cell" data-label="Does not fit"><code class="language-plaintext highlighter-rouge">secret/report</code> itself</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Written"><code class="language-plaintext highlighter-rouge">secret/+/config</code></td>
+      <td role="cell" data-label="Fits"><code class="language-plaintext highlighter-rouge">secret/app1/config</code>, <code class="language-plaintext highlighter-rouge">secret/app2/config</code></td>
+      <td role="cell" data-label="Does not fit"><code class="language-plaintext highlighter-rouge">secret/app1/old/config</code></td>
+    </tr>
+  </tbody>
+</table></div>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">*</code> may stand only at the end. It stands for any text, also over several levels.</li>
+  <li><code class="language-plaintext highlighter-rouge">+</code> stands for exactly one level. It must be the whole part between two slashes.</li>
+  <li>Capital and small letters are different.</li>
+</ul>
+
+<h2 id="how-sealward-decides">How Sealward decides</h2>
+
+<ol>
+  <li>Sealward collects the policies of the token.</li>
+  <li>It looks for the path in them that fits <strong>most exactly</strong>. A path without <code class="language-plaintext highlighter-rouge">*</code> and <code class="language-plaintext highlighter-rouge">+</code> always wins. Otherwise the one whose first <code class="language-plaintext highlighter-rouge">*</code> or <code class="language-plaintext highlighter-rouge">+</code> comes later wins.</li>
+  <li><strong>Only this one counts.</strong> If it stands in several policies, their capabilities are added together. If one of them says <code class="language-plaintext highlighter-rouge">deny</code>, the answer is no.</li>
+  <li>If the capability that is needed is there, the request goes on. If not, or if no path fits, the answer is 403 and <code class="language-plaintext highlighter-rouge">permission denied</code>.</li>
+</ol>
+
+<p>There is one exception: people can <a href="sign-in.html#change-your-own-password">change their own password</a> although no path fits. A policy with <code class="language-plaintext highlighter-rouge">deny</code> on that path switches this off.</p>
+
+<h3 id="three-things-that-surprise-people">Three things that surprise people</h3>
+
+<ul>
+  <li><strong>A more exact path replaces a wider one, it does not add to it.</strong> If one policy allows <code class="language-plaintext highlighter-rouge">read</code> and <code class="language-plaintext highlighter-rouge">update</code> on <code class="language-plaintext highlighter-rouge">secret/*</code>, and another allows only <code class="language-plaintext highlighter-rouge">read</code> on <code class="language-plaintext highlighter-rouge">secret/report/*</code>, then nobody with both can change anything below <code class="language-plaintext highlighter-rouge">secret/report/</code>.</li>
+  <li><strong>Listing needs a slash at the end.</strong> To see the names in <code class="language-plaintext highlighter-rouge">secret/report</code>, allow <code class="language-plaintext highlighter-rouge">list</code> on <code class="language-plaintext highlighter-rouge">secret/report/</code>, or on <code class="language-plaintext highlighter-rouge">secret/*</code>.</li>
+  <li><strong>A policy that does not exist gives nothing, and there is no warning.</strong> If you write its name wrongly when you make a token, the token works, but may do less than you expect.</li>
+</ul>
+
+<h2 id="which-capability-does-a-request-need">Which capability does a request need?</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Request, Needs" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Request</th>
+      <th scope="col" role="columnheader">Needs</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Request">GET</td>
+      <td role="cell" data-label="Needs"><code class="language-plaintext highlighter-rouge">read</code></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Request">GET with <code class="language-plaintext highlighter-rouge">?list=true</code>, or the method LIST</td>
+      <td role="cell" data-label="Needs"><code class="language-plaintext highlighter-rouge">list</code></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Request">POST or PUT</td>
+      <td role="cell" data-label="Needs"><code class="language-plaintext highlighter-rouge">update</code>; for a new entry in a store of secrets <code class="language-plaintext highlighter-rouge">create</code></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Request">PATCH</td>
+      <td role="cell" data-label="Needs"><code class="language-plaintext highlighter-rouge">patch</code></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Request">DELETE</td>
+      <td role="cell" data-label="Needs"><code class="language-plaintext highlighter-rouge">delete</code></td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Actions, such as making or ending a token, are POST requests and need <code class="language-plaintext highlighter-rouge">update</code>.</p>
+
+<h2 id="the-policies-that-are-always-there">The policies that are always there</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Name, What it allows" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Name</th>
+      <th scope="col" role="columnheader">What it allows</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">default</code></td>
+      <td role="cell" data-label="What it allows">A token may look at itself, renew itself, end itself, and ask what it may do. Every token gets it, unless it was made without it. You can take rights away from it, but not add any or delete it.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">root</code></td>
+      <td role="cell" data-label="What it allows">Everything. Only root tokens have it. It cannot be changed or deleted.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">default-ceiling</code></td>
+      <td role="cell" data-label="What it allows">Nothing. It is there for the use of Sealward itself. Leave it as it is: you are not stopped if you change it.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Two more exist, but do not appear in the list of names: <code class="language-plaintext highlighter-rouge">response-wrapping</code> and <code class="language-plaintext highlighter-rouge">diag-metrics</code>. You cannot write a policy with one of these names.</p>
+
+<h2 id="roles-for-administrators">Roles for administrators</h2>
+
+<p>A person who <a href="sign-in.html">signs in</a> can have one of these fixed roles. A <strong>security administrator</strong> (<code class="language-plaintext highlighter-rouge">sealward-security-admin</code>) locks accounts, ends tokens and can seal the server. An <strong>administrator</strong> (<code class="language-plaintext highlighter-rouge">sealward-admin</code>) switches sign-in methods and places for secrets on and off. An <strong>application owner</strong> (<code class="language-plaintext highlighter-rouge">sealward-app-owner</code>) writes ordinary policies and makes accounts for others, but can pass on only what the owner’s own policies allow. An <strong>auditor</strong> (<code class="language-plaintext highlighter-rouge">sealward-auditor</code>) only reads the settings. The first two and the auditor can also read the <a href="../install/administrator-report.html">administrator report</a>, which shows who has a role. Only a root token can give or take a role, and nobody can change what a role allows. See the <a href="../install/administrator-report.html#the-built-in-roles">table of the roles</a>.</p>
+
+<h2 id="write-a-policy">Write a policy</h2>
+
+<p>This page shows it with a root token. An application owner can do it too, with the own token.</p>
+
+<p>You need a root token in the file <code class="language-plaintext highlighter-rouge">token-header.txt</code>: see <a href="tokens.html#send-your-token-safely">send your token safely</a>. The <a href="../install/audit-device.html">audit log</a> must be on.</p>
+
+<ol>
+  <li>
+    <p>Write the policy to a file. Take the text of <a href="#what-a-policy-looks-like">the policy above</a> and save it as <code class="language-plaintext highlighter-rouge">report-reader.txt</code>.</p>
+  </li>
+  <li>
+    <p>Put it into a JSON file, because Sealward takes JSON. The program <code class="language-plaintext highlighter-rouge">jq</code> does this for you:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>jq -Rs '{policy: .}' report-reader.txt &gt; report-reader.json
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Send it. The last part of the address is the name of the policy:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -i -H @token-header.txt \
+  --data @report-reader.json \
+  https://sealward.example.com:8200/v1/sys/policies/acl/report-reader
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<p>The code 204 means that it is stored. The code 200 means the same, but the answer has a warning that you should read.</p>
+
+<blockquote class="warning">
+  <p><strong>A policy with this name is replaced without a question.</strong> The new text counts at once for all tokens that carry the name, not only for new ones. Read the old text first, and keep a copy.</p>
+</blockquote>
+
+<p>A policy name is always changed to small letters. It may have no slash.</p>
+
+<h3 id="check">Check</h3>
+
+<p>Read it back:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -H @token-header.txt \
+  https://sealward.example.com:8200/v1/sys/policies/acl/report-reader
+</code></pre></div></div>
+
+<p>All names:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -H @token-header.txt \
+  "https://sealward.example.com:8200/v1/sys/policies/acl?list=true"
+</code></pre></div></div>
+
+<p>You can now <a href="tokens.html#make-a-token-for-a-task">make a token</a> with this policy.</p>
+
+<h3 id="a-policy-for-making-tokens">A policy for making tokens</h3>
+
+<p>This policy lets a token make further tokens. Write it in the same way, for example with the name <code class="language-plaintext highlighter-rouge">token-helper</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>path "auth/token/create" {
+  capabilities = ["update"]
+}
+</code></pre></div></div>
+
+<p>Such a token can pass on only the policies that it has itself, and the tokens that it makes end together with it. So give it also the policies that the new tokens need.</p>
+
+<h2 id="test-what-a-token-may-do">Test what a token may do</h2>
+
+<p>A token can ask for itself. Write the questions to a file <code class="language-plaintext highlighter-rouge">paths.json</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>{ "paths": ["secret/report/may", "secret/report/salaries", "auth/token/create"] }
+</code></pre></div></div>
+
+<p>Then send it with the token that you want to test. Put that token into a file of its own, here <code class="language-plaintext highlighter-rouge">test-token-header.txt</code>, made in the same way as <code class="language-plaintext highlighter-rouge">token-header.txt</code>. With the root token the answer would always be <code class="language-plaintext highlighter-rouge">["root"]</code> and prove nothing.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -H @test-token-header.txt --data @paths.json \
+  https://sealward.example.com:8200/v1/sys/capabilities-self
+</code></pre></div></div>
+
+<p>The answer has a list of capabilities for each path. <code class="language-plaintext highlighter-rouge">["deny"]</code> means nothing is allowed there, and <code class="language-plaintext highlighter-rouge">["root"]</code> means that it is a root token. For the path of the own password, <code class="language-plaintext highlighter-rouge">auth/userpass/users/NAME/password</code>, the answer is <code class="language-plaintext highlighter-rouge">["deny"]</code> also when the person <a href="sign-in.html#change-your-own-password">can change it</a>.</p>
+
+<h2 id="delete-a-policy">Delete a policy</h2>
+
+<blockquote class="warning">
+  <p>Tokens that carry the name lose these rights at once. Sealward does not ask, and keeps no copy.</p>
+</blockquote>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -i -H @token-header.txt --request DELETE \
+  https://sealward.example.com:8200/v1/sys/policies/acl/report-reader
+</code></pre></div></div>
+
+<p>The code 204 means that the policy is not there any more. You get the same code if there was none.</p>
+
+<h2 id="what-a-policy-cannot-allow">What a policy cannot allow</h2>
+
+<p>Rights that could be used to take over Sealward need the agreement of a second person. That step is not built yet, so Sealward refuses to store a policy that would give them, even if a root token asks. This concerns</p>
+
+<ul>
+  <li>the capability <code class="language-plaintext highlighter-rouge">sudo</code>,</li>
+  <li>every path that begins with <code class="language-plaintext highlighter-rouge">sys/</code> or <code class="language-plaintext highlighter-rouge">identity/</code>, or that could stand for one, such as <code class="language-plaintext highlighter-rouge">*</code> or <code class="language-plaintext highlighter-rouge">+/config</code>,</li>
+  <li>paths below <code class="language-plaintext highlighter-rouge">auth/</code> that end with <code class="language-plaintext highlighter-rouge">*</code>, that have a <code class="language-plaintext highlighter-rouge">+</code> after the second part, such as <code class="language-plaintext highlighter-rouge">auth/ldap/login/+</code>, or that hold one of the parts <code class="language-plaintext highlighter-rouge">role</code>, <code class="language-plaintext highlighter-rouge">roles</code>, <code class="language-plaintext highlighter-rouge">users</code>, <code class="language-plaintext highlighter-rouge">groups</code>, <code class="language-plaintext highlighter-rouge">certs</code>, <code class="language-plaintext highlighter-rouge">config</code> or <code class="language-plaintext highlighter-rouge">map</code> there.</li>
+</ul>
+
+<p>So <code class="language-plaintext highlighter-rouge">auth/token/create</code> is allowed, but <code class="language-plaintext highlighter-rouge">auth/*</code> and <code class="language-plaintext highlighter-rouge">auth/token/*</code> are not. Name each path. A part that only says <code class="language-plaintext highlighter-rouge">deny</code> is always allowed.</p>
+
+<h2 id="if-a-policy-is-refused">If a policy is refused</h2>
+
+<p>The code is 400, nothing was stored, and the text says why. For a mistake in the policy itself, the text begins with <code class="language-plaintext highlighter-rouge">failed to parse policy:</code> and names the path or the line, for example:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>failed to parse policy: path "secret/report/*": invalid capability "raed"
+</code></pre></div></div>
+
+<p>Look for these words in it:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The text holds, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The text holds</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The text holds">begins with <code class="language-plaintext highlighter-rouge">changing an administrative policy needs an approval</code></td>
+      <td role="cell" data-label="What to do">See the section above.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The text holds"><code class="language-plaintext highlighter-rouge">invalid capability</code></td>
+      <td role="cell" data-label="What to do">Look for a spelling mistake in the capabilities.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The text holds"><code class="language-plaintext highlighter-rouge">'*' is only a wildcard at the end</code></td>
+      <td role="cell" data-label="What to do">Use <code class="language-plaintext highlighter-rouge">+</code> for one level, or end the path at the <code class="language-plaintext highlighter-rouge">*</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The text holds"><code class="language-plaintext highlighter-rouge">'+' is only a wildcard as a whole segment</code></td>
+      <td role="cell" data-label="What to do">Write <code class="language-plaintext highlighter-rouge">+</code> alone between two slashes.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The text holds"><code class="language-plaintext highlighter-rouge">invalid use of wildcards ('+*' is forbidden)</code></td>
+      <td role="cell" data-label="What to do">Write <code class="language-plaintext highlighter-rouge">+/*</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The text holds"><code class="language-plaintext highlighter-rouge">invalid key</code></td>
+      <td role="cell" data-label="What to do">A name in the policy is not known. Look for a spelling mistake.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The text holds"><code class="language-plaintext highlighter-rouge">'policy' parameter not supplied or empty</code></td>
+      <td role="cell" data-label="What to do">The JSON has no part <code class="language-plaintext highlighter-rouge">policy</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The text holds"><code class="language-plaintext highlighter-rouge">cannot update "root" policy</code></td>
+      <td role="cell" data-label="What to do">Choose another name.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The text holds"><code class="language-plaintext highlighter-rouge">cannot delete "default" policy</code></td>
+      <td role="cell" data-label="What to do">This policy stays.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="limits">Limits</h2>
+
+<p>A policy can be up to 1 MiB large. There can be about 4000 policies.</p>
+
+</main>
+</div>
+</body>
+</html>

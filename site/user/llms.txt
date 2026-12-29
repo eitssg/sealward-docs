@@ -1,0 +1,10 @@
+# Sealward documentation: User guide
+
+> The pages of: User guide. Product version: development, not released.
+
+## Pages
+
+- [Sign in with a name and a password](sign-in.md) (draft): When you sign in, Sealward gives you a token.
+- [Tokens explained](tokens.md): A token is a long random text that shows Sealward who is asking.
+- [Policies explained](policies.md): A policy is a short text that says which paths may be used, and how.
+- [Somebody knows a password](stolen-password.md) (draft): Do this when somebody else knows the password of a user or an administrator, or may know it.

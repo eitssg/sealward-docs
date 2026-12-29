@@ -1,0 +1,24 @@
+# Sealward documentation: Installation guide
+
+> The pages of: Installation guide. Product version: development, not released.
+
+## Pages
+
+- [What you need](requirements.md): Check this list before you install Sealward.
+- [Prepare the computer](prepare-computer.md): This page makes the user account, the folders and the place for the programs on one Linux computer.
+- [Make the certificates](certificates.md): Sealward, its storage and the programs that use them check each other with certificates.
+- [Prepare the storage](prepare-storage.md): Sealward keeps its encrypted data in etcd, a separate open-source database.
+- [The configuration file](configuration-file.md): A node reads one text file when it starts.
+- [Run Sealward as a service](service.md) (partly draft): A service starts Sealward together with the computer, makes its run folder each time, and stops it in the right way.
+- [Set Sealward up for the first time](first-setup.md) (draft): The first setup makes the keys of a new cluster and hands them to people.
+- [Unseal, seal and look at the state](unseal-seal.md) (draft): A node is locked after every start.
+- [Switch on the audit log](audit-device.md) (partly draft): The audit log records every request and its answer: when it came, from which address, for which path, with which policies, and the name of the token.
+- [Is the server healthy?](health.md): This page shows how to ask a node for its state, what the answers mean, and how to connect a monitoring system or a load balancer.
+- [Read the administrator report](administrator-report.md) (draft): The administrator report answers three questions about your Sealward server:
+- [Stop and restart a node](stop-restart.md): You stop a node to change its settings, to put in a new certificate, or to work on the computer.
+- [When a node is new, or lost its state folder](new-node.md) (draft): Each node remembers in its state folder what it has seen of the cluster.
+- [Make a new root token](new-root-token.md) (draft): A root token ends one hour after it was made.
+- [When no administrator can sign in](administrators-locked.md) (draft): Use this page when no security administrator can sign in any more:
+- [When a key holder leaves, or a key is lost](replace-key-holder.md) (draft): People come and go, change their work, or lose a key.
+- [Hand in shares from your own computer](holder-ssh.md) (draft): When the shares are renewed, several key holders each hand in one share.
+- [After restoring the storage from a backup](restore-storage.md) (draft): All data of Sealward is in the storage.

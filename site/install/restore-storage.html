@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>After restoring the storage from a backup</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html" aria-current="page">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html" aria-current="page">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="after-restoring-the-storage-from-a-backup">After restoring the storage from a backup</h1>
+
+<blockquote class="warning">
+  <p><strong>Draft, not tried.</strong> Nobody has followed the steps on this page yet, neither the ones for etcd nor the ones for Sealward. Try them on a test system before you need them. If you need them now, read the whole page first.</p>
+</blockquote>
+
+<p>All data of Sealward is in the <a href="../glossary.html#storage">storage</a>. If its disk fails, or if somebody deletes the data, a backup of the storage is the only way back. This page says what Sealward does after such a restore, and what you must do so that the <a href="../glossary.html#node">nodes</a> accept it.</p>
+
+<blockquote class="warning">
+  <p><strong>The backup brings back old accounts, old passwords and people whom you removed.</strong> Sealward ends all old tokens after the restore and keeps the sign-in closed, but only if you tell the nodes about the restore, in <a href="#4-tell-the-nodes-that-this-is-right">step 4</a>. It cannot know which accounts are wrong. So close the port for applications <strong>before</strong> you begin, in <a href="#2-close-the-port-then-stop-all-nodes">step 2</a>, and open it again only in the <a href="#8-open-the-port-again">last step</a>.</p>
+</blockquote>
+
+<blockquote class="warning">
+  <p><strong>Without enough holders of <a href="../glossary.html#recovery-share">recovery shares</a>, nobody can sign in after the restore,</strong> also no administrator. Only they can make the root token that opens the sign-in again. <a href="#1-be-sure-of-the-reason">Check their shares</a> <strong>before</strong> you restore anything.</p>
+</blockquote>
+
+<h2 id="what-sealward-does-after-a-restore">What Sealward does after a restore</h2>
+
+<p>When you have told the nodes about the restore and unsealed them, the active node does a clean-up by itself:</p>
+
+<ol>
+  <li><strong>It ends every token from before the restore,</strong> without exception.</li>
+  <li><strong>It keeps the sign-in closed for everybody,</strong> also for administrators and with the right password. A sign-in gets the code 503 and the text <code class="language-plaintext highlighter-rouge">Sign-in is closed after a restore until an administrator has checked the accounts. Your password was not looked at.</code></li>
+  <li><strong>It waits for you.</strong> The sign-in opens only when somebody with a root token from the holders of the recovery shares says that the accounts are checked, in <a href="#7-open-the-sign-in">step 7</a>.</li>
+</ol>
+
+<p>The reason: somebody whom you removed after the backup has an account again, and a stolen password that you changed works again.</p>
+
+<h2 id="what-works-today-and-what-is-missing">What works today, and what is missing</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Today" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader"> </th>
+      <th scope="col" role="columnheader">Today</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell">Make a backup</td>
+      <td role="cell" data-label="Today"><strong>Not a feature of Sealward yet.</strong> You make it with the tools of etcd, as its documentation says.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Put a backup back</td>
+      <td role="cell" data-label="Today"><strong>Not a feature of Sealward yet.</strong> You do this with the tools of etcd too.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Notice that the storage is older than before</td>
+      <td role="cell" data-label="Today"><strong>Works</strong> on a node that has seen newer data: it locks itself. A node that last ran before the backup was made does not notice it.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Keep a <a href="new-node.html">new node</a> from trusting a restored storage</td>
+      <td role="cell" data-label="Today"><strong>Works.</strong> It serves nothing until an active node has answered it. Tried with etcd on one computer, not yet with etcd on three.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Accept the restored storage on purpose</td>
+      <td role="cell" data-label="Today"><strong>Works,</strong> with a command and a second person.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">End all old tokens</td>
+      <td role="cell" data-label="Today"><strong>Works</strong> by itself, after that command.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Keep the sign-in closed until the accounts are checked</td>
+      <td role="cell" data-label="Today"><strong>Works</strong> by itself, after that command.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Find out which accounts, passwords and policies changed after the backup</td>
+      <td role="cell" data-label="Today"><strong>Missing.</strong> You must do it by hand, see <a href="#6-do-again-what-the-backup-does-not-know">step 6</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Keep the network away until that is done</td>
+      <td role="cell" data-label="Today"><strong>Missing.</strong> You must do it with a firewall.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Tried instructions for etcd</td>
+      <td role="cell" data-label="Today"><strong>Missing.</strong> This page only names what matters for Sealward.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>So do not rely on a backup that you have never put back. Try it once, on a computer that you trust as much as a node: see <a href="replace-key-holder.html#check-the-new-backup">check the new backup</a>.</p>
+
+<h2 id="know-this-about-a-backup">Know this about a backup</h2>
+
+<ul>
+  <li><strong>To open it, you need the unseal shares from the time of the backup.</strong> A backup does not help if too many unseal keys are lost.</li>
+  <li><strong>It is as valuable as the storage itself.</strong> Whoever has a copy and enough unseal keys can read everything in it, also many years later. This is also true for <a href="replace-key-holder.html#old-keys-add-up">old keys of people who left</a>.</li>
+  <li><strong>Everything that was stored after the backup is lost</strong> when you put it back.</li>
+  <li><strong>Everything that was deleted or changed after the backup comes back as it was.</strong> A removed person has an account again, a changed password is the old one, and a policy that you made stricter is as it was before. Old tokens come back too, but Sealward ends them all after <a href="#4-tell-the-nodes-that-this-is-right">step 4</a>.</li>
+  <li><strong>The recovery shares from the time of the backup count again,</strong> and newer ones do not. So keep the files of earlier <a href="replace-key-holder.html">changes of key holders</a>, and the private keys for them, for as long as you keep backups from that time.</li>
+  <li><strong>A former key holder is a holder again</strong> after you put back a backup from before the change. So replace the holders once more, right after the restore.</li>
+</ul>
+
+<blockquote class="warning">
+  <p><strong>After every change of key holders, keep this order:</strong></p>
+
+  <ol>
+    <li><strong>Make a new backup</strong> at once, in two copies in two places.</li>
+    <li><strong><a href="replace-key-holder.html#check-the-new-backup">Check it</a></strong> by putting it back once.</li>
+    <li><strong>Destroy the old backups,</strong> every copy of them, also snapshots of the disks and old storage folders.</li>
+    <li><strong>Only then destroy the old shares.</strong></li>
+  </ol>
+</blockquote>
+
+<p>Which shares you may destroy, and how to keep them until then, is on the page <a href="replace-key-holder.html#after-a-change-first-the-backup-then-the-old-keys">when a key holder leaves</a>.</p>
+
+<p>With each backup, write down its date and the <code class="language-plaintext highlighter-rouge">Recovery set in use</code> of that day, as <a href="#check-which-recovery-shares-count">shown below</a>. Then you know later whose shares you need. Keep also what is not in the storage: the configuration file, the certificates and their keys, and the audit logs.</p>
+
+<blockquote class="warning">
+  <p><strong>Never put back the state folder of a node from a backup,</strong> and never delete or change files in it. This is <code class="language-plaintext highlighter-rouge">/var/lib/sealward/state</code>, if you did not change it. In it the node remembers what it has seen. With an older copy, the node may not notice that somebody gave it old data. Without the folder, it <a href="new-node.html">serves nothing</a> until an active node has answered it.</p>
+</blockquote>
+
+<h2 id="what-you-need">What you need</h2>
+
+<ul>
+  <li>A backup of the storage that you trust.</li>
+  <li>Access to the storage, to the firewall and to <strong>every</strong> node, as their administrator.</li>
+  <li><strong>A second person as <a href="../glossary.html#witness">witness</a>.</strong> See the next part.</li>
+  <li>As many <a href="../glossary.html#key-holder">key holders</a> as are needed to unseal, and as many holders of recovery shares as are needed together. Both with their shares <strong>from the time of the backup.</strong></li>
+  <li>The line <code class="language-plaintext highlighter-rouge">enable_unauthenticated_access = ["generate-root"]</code> in the configuration file of every node. Step 4 checks it. After the restore no token is left, so without this line nobody can make a new root token.</li>
+  <li>The program <code class="language-plaintext highlighter-rouge">curl</code> on the computer on which you do steps 6 and 7.</li>
+  <li>The same version of Sealward on all nodes. Do not go back to an older version before step 7 is done.</li>
+</ul>
+
+<p>During the whole time applications get no answer. Afterwards every application needs a new token, and every person must sign in again.</p>
+
+<h3 id="the-witness">The witness</h3>
+
+<p>Two commands on this page ask for a witness. Sealward demands this also from somebody who runs it alone.</p>
+
+<ul>
+  <li>The witness needs <strong>no login, no key and no knowledge of Sealward.</strong> Any adult will do who is in the room or on a video call.</li>
+  <li>The witness sees which backup you use, and sees the command before you run it, and agrees to be named in the record.</li>
+  <li><strong>Never invent a name.</strong> Sealward cannot check it, but the record is then false, and it is what you need most if something was wrong. If you find nobody, wait. While the node is locked, the data is safe.</li>
+</ul>
+
+<h2 id="steps">Steps</h2>
+
+<h3 id="1-be-sure-of-the-reason">1. Be sure of the reason</h3>
+
+<blockquote class="warning">
+  <p><strong>A node that says that the storage went back in time is a warning.</strong> If nobody restored the storage on purpose, somebody may have changed it. Then stop here: unseal nothing, run none of the commands below, and keep the storage, the messages of the nodes and their state folders. With these commands you would accept what a stranger has put there.</p>
+</blockquote>
+
+<p>Go on only if you know what happened to the storage, and if you want the data from the backup. Write down which backup it is and from when.</p>
+
+<p><strong>Now make sure that the shares for this backup still exist.</strong> Each holder of an unseal share or a recovery share runs this on their own computer. It opens the shares and shows them to nobody:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward custodian open --check \
+  --holder-file dana.sealward.json --key-file dana-key.pem
+</code></pre></div></div>
+
+<p>There must be a line such as <code class="language-plaintext highlighter-rouge">Opens with your key: unseal-share (1 of 3)</code>, or the same with <code class="language-plaintext highlighter-rouge">recovery-share</code>. If the recovery shares were replaced between the first setup and the backup, the ones that you need are in the file of that change:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward custodian open --check --item recovery-share \
+  --answer-file recovery-shares-DATE.json --index NUMBER \
+  --key-file dana-key.pem
+</code></pre></div></div>
+
+<p>For recovery shares a line begins with <code class="language-plaintext highlighter-rouge">Recovery set</code>. All holders must have the same eight digits and letters there, and they must be the ones that you wrote down with the backup. If you did not write them down, compare the date of the backup with the dates of the changes.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: What is missing, What it means" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">What is missing</th>
+      <th scope="col" role="columnheader">What it means</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="What is missing">Enough unseal shares from that time</td>
+      <td role="cell" data-label="What it means">Nobody can open this backup. Restoring it does not help.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What is missing">Enough recovery shares from that time</td>
+      <td role="cell" data-label="What it means">You can unseal, but nobody can make a <a href="../glossary.html#root-token">root token</a>. All old tokens end and the sign-in stays closed, so <strong>nobody can use the server any more, also no administrator.</strong> Do not restore this backup.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h3 id="2-close-the-port-then-stop-all-nodes">2. Close the port, then stop all nodes</h3>
+
+<ol>
+  <li><strong>Close port 8200 on every node in the firewall.</strong> Leave it open only for the nodes themselves and for the computer of the administrator. If your configuration file has more <code class="language-plaintext highlighter-rouge">api</code> listeners that others can reach, close their ports too. Leave <code class="language-plaintext highlighter-rouge">ssh</code> open: the key holders need it.</li>
+  <li>
+    <p>From a computer that is now shut out, check it:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem --connect-timeout 10 \
+  https://sealward.example.com:8200/v1/sys/health
+</code></pre></div>    </div>
+
+    <p>There must be <strong>no</strong> answer from Sealward, only an error of <code class="language-plaintext highlighter-rouge">curl</code> which says that it could not connect or that the time ran out. Any other error can mean that the port is still open. Do this for the address of each node. Do it before you stop the nodes, because afterwards this check proves nothing.</p>
+  </li>
+  <li>
+    <p>On every node:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo systemctl stop sealward
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h3 id="3-put-the-backup-back">3. Put the backup back</h3>
+
+<p>Do this with the tools of etcd, as its documentation says. For Sealward these points matter:</p>
+
+<ul>
+  <li><strong>Keep the present data,</strong> even if it looks damaged. Restore into a new folder, not over the old one. The old folder holds all your secrets, so protect it like the storage itself. Remove it when everything is clear.</li>
+  <li><strong>If etcd runs on several computers,</strong> restore every one of them from the <strong>same</strong> backup file. The old etcd must never run beside the new one.</li>
+  <li><strong>The numbers in etcd must not go back.</strong> etcd counts every change with a number, the revision. In etcd 3.6 or later, the command <code class="language-plaintext highlighter-rouge">etcdutl snapshot restore</code> has two options for this. We have not tried them for this page:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">--bump-revision</code>, with a number that is added to the revision. It must be larger than the number of all changes since the backup. Use <code class="language-plaintext highlighter-rouge">1000000000</code>: this is enough for a backup that is up to a week old, as long as etcd got fewer than 1500 writes a second. For an older backup, use a larger number.</li>
+      <li><code class="language-plaintext highlighter-rouge">--mark-compacted</code>, which belongs with it. Always use both.</li>
+    </ul>
+  </li>
+  <li><strong>The users and rights of etcd also come from the backup.</strong> Users that you removed later are there again: look at the list with <code class="language-plaintext highlighter-rouge">etcdctl user list</code>, and remove them again. Then do the <a href="prepare-storage.html#check">check of the storage</a>. That check does not find a user too many.</li>
+</ul>
+
+<h3 id="4-tell-the-nodes-that-this-is-right">4. Tell the nodes that this is right</h3>
+
+<p>The command in this step is called <code class="language-plaintext highlighter-rouge">mark-reset</code>. It tells a node that you restored the storage on purpose. Only a node with this mark begins the clean-up. First see on which nodes you need it:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Your nodes, Where to run mark-reset" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Your nodes</th>
+      <th scope="col" role="columnheader">Where to run <code class="language-plaintext highlighter-rouge">mark-reset</code></th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Your nodes">All of them ran with this cluster before</td>
+      <td role="cell" data-label="Where to run mark-reset">On <strong>every</strong> node</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Your nodes">Some ran before, some are new computers</td>
+      <td role="cell" data-label="Where to run mark-reset">On every node that ran before. Not on the new ones: do not unseal them before the clean-up is done, see step 5.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Your nodes"><strong>All of them are new computers,</strong> or have lost their state folder</td>
+      <td role="cell" data-label="Where to run mark-reset">On <strong>one</strong> node only. Do not unseal the others before the clean-up is done, see step 5. If this node has a <a href="../glossary.html#key-file">key file</a>, read <a href="#only-new-nodes-with-a-key-file">only new nodes with a key file</a> first.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<blockquote class="warning">
+  <p><strong>Unseal no node without the mark before the clean-up is done.</strong> A node that ran before could work with the old tokens and accounts from the backup. A new one serves nothing and only waits.</p>
+</blockquote>
+
+<p><strong>While the nodes are still stopped,</strong> look into the configuration file of every node. It must have the line <code class="language-plaintext highlighter-rouge">enable_unauthenticated_access = ["generate-root"]</code>, as in <a href="configuration-file.html#a-way-back-to-a-root-token">a way back to a root token</a>. Add it now if it is missing: later you would have to restart and unseal the node once more.</p>
+
+<p>Then do the rest of this step on each node that the table names. Start it, but do not unseal it yet:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo systemctl start sealward
+</code></pre></div></div>
+
+<p><strong>Look before you go on.</strong> Wait some seconds, so that the node can reach the storage. Then, on this node:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo journalctl -u sealward -n 100
+sudo -u sealward sealward status --address unix:///run/sealward/admin.sock
+</code></pre></div></div>
+
+<blockquote class="warning">
+  <p><strong>Stop if one of these texts appears:</strong> <code class="language-plaintext highlighter-rouge">storage holds no cluster but the local state of this node belongs to one</code>, <code class="language-plaintext highlighter-rouge">the init lock is missing</code>, or <code class="language-plaintext highlighter-rouge">The server is not set up yet.</code> Then the restore did not work, or the address of the storage is wrong. <strong>Do not run the next command, and never do the first setup here.</strong> Go back to step 3. The next command would remove the protection that still stops a new, empty cluster from taking the place of yours.</p>
+</blockquote>
+
+<p>The status must say <code class="language-plaintext highlighter-rouge">The server is locked: applications get no secrets from it.</code> The messages may hold a line such as <code class="language-plaintext highlighter-rouge">local state shows storage rollback: node sealed</code>. This is right after a restore. <code class="language-plaintext highlighter-rouge">cluster rollback</code> is right only if your restore made a new etcd cluster and you are sure of the address.</p>
+
+<p>A node that does not complain needs the next command too.</p>
+
+<blockquote class="warning">
+  <p><strong><code class="language-plaintext highlighter-rouge">mark-reset</code> cannot be undone.</strong> The node forgets how new the data was that it has seen, and trusts what is in the storage now. After the unseal <strong>all tokens end, and nobody can sign in</strong> until the holders of the recovery shares have made a root token. This happens also if there was no restore.</p>
+</blockquote>
+
+<p>Together with the witness, and with your own two names and your own reason:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward vault-bin mark-reset /etc/sealward/sealward.conf \
+  --mark all --operator amina --witness ben \
+  --reason "storage restored from the backup of 31 January 2030"
+</code></pre></div></div>
+
+<p>The answer must be <code class="language-plaintext highlighter-rouge">mark-reset: applied</code>. If it is <code class="language-plaintext highlighter-rouge">mark-reset: applied, storage check pending</code>, the node has not reached the storage yet. It looks again by itself; check that the storage runs.</p>
+
+<p>Neither a restart nor sealing and unsealing does the same as this command. A node that ran before and is left out normally stays locked.</p>
+
+<p><strong>A new computer</strong> that never belonged to this cluster has nothing to compare with, so it cannot notice that the storage is old. For this reason it trusts nothing: if you unseal it without <code class="language-plaintext highlighter-rouge">mark-reset</code>, it serves nothing, <a href="new-node.html#what-such-a-node-does">asks the active node</a>, and locks itself after 10 minutes without an answer. If there are only new computers, no node can answer, so one of them needs the command. The warning about <code class="language-plaintext highlighter-rouge">The server is not set up yet.</code> is true for a new computer too: if you see that text, stop.</p>
+
+<h4 id="only-new-nodes-with-a-key-file">Only new nodes with a key file</h4>
+
+<p>This part is for you only if <strong>all</strong> nodes are new computers, or have lost their state folder, and unseal themselves with a <a href="../glossary.html#key-file">key file</a>. If one node still has its state folder from before, use that node, as in the table above.</p>
+
+<p>A new node with a key file unseals itself at the start, before you can run <code class="language-plaintext highlighter-rouge">mark-reset</code>. That is safe: it serves nothing and waits. But <code class="language-plaintext highlighter-rouge">mark-reset</code> works only on a locked node. So let it lock itself:</p>
+
+<ol>
+  <li>Check that port 8200 is closed. Start <strong>one</strong> node only.</li>
+  <li>Let it run, and follow its messages with <code class="language-plaintext highlighter-rouge">sudo journalctl -u sealward -f</code>. After about 10 minutes the node must say <code class="language-plaintext highlighter-rouge">sealward: critical: no active node answered for 10 minutes: this node seals itself.</code>, with more text after it. <strong>Do not stop or restart it before that:</strong> it would unseal itself again, and the 10 minutes would begin again. Time in which it cannot read the storage does not count.</li>
+  <li>Now the node is locked and stays locked, also after a restart. Run <code class="language-plaintext highlighter-rouge">mark-reset</code> on it, as <a href="#4-tell-the-nodes-that-this-is-right">shown above</a>, with the <a href="#the-witness">witness</a>. <strong>From then on it is certain that all tokens end and the sign-in closes. Without enough holders of recovery shares nobody can sign in any more.</strong> The answer must be <code class="language-plaintext highlighter-rouge">mark-reset: applied</code>.</li>
+  <li>Unseal it with <code class="language-plaintext highlighter-rouge">keyfile-unseal</code>, as in <a href="#5-unseal-the-nodes">step 5</a>, again with the witness, and wait there for the clean-up.</li>
+  <li>Start the other nodes only when the clean-up is done.</li>
+</ol>
+
+<h3 id="5-unseal-the-nodes">5. Unseal the nodes</h3>
+
+<blockquote class="warning">
+  <p><strong>Unseal only the nodes on which <code class="language-plaintext highlighter-rouge">mark-reset</code> said <code class="language-plaintext highlighter-rouge">applied</code>.</strong> Leave any other node locked until the clean-up is done. Do not start another node with a <a href="../glossary.html#key-file">key file</a> before that, because it can unseal itself. Check once more that port 8200 is closed for everybody else.</p>
+</blockquote>
+
+<p>Let the key holders <a href="unseal-seal.html#unseal-a-node">unseal each of these nodes</a>, as after every start, with the unseal shares from the time of the backup. A node with a key file that stays locked needs <a href="#a-node-with-a-key-file"><code class="language-plaintext highlighter-rouge">keyfile-unseal</code></a> instead.</p>
+
+<p><strong>Then wait for the clean-up.</strong> Follow the messages on the nodes, and stop with Ctrl and C:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo journalctl -u sealward -f
+</code></pre></div></div>
+
+<p>The active node must say <code class="language-plaintext highlighter-rouge">sealward: restore clean-up done</code>. Before that you can see <code class="language-plaintext highlighter-rouge">sealward: critical: restore clean-up running: tokens from before the restore are ending</code>, and requests with a token get the code 503 and a text that begins with <code class="language-plaintext highlighter-rouge">Restore clean-up running.</code> After it the node says <code class="language-plaintext highlighter-rouge">sealward: critical: sign-in is closed after a restore until the accounts are checked</code>. This is right, and it comes again every hour until step 7. If the clean-up does not end, see <a href="#if-it-does-not-work">below</a>.</p>
+
+<p><strong>Now start and unseal the nodes that had to wait,</strong> without <code class="language-plaintext highlighter-rouge">mark-reset</code>. Leave the active node running. A new node serves nothing at first and joins when the active node has answered it, normally within some seconds.</p>
+
+<p>Then ask <strong>each</strong> node for its <a href="health.html">health</a>, at its own address and not through a load balancer. One must answer 200, the others 429. A node that still answers 503 after a minute is not ready: look at its messages. If a node locks itself again, look up its line <a href="#if-it-does-not-work">below</a>.</p>
+
+<h4 id="a-node-with-a-key-file">A node with a key file</h4>
+
+<p>A node with a key file can stay locked, also after a restart. On a node on which you ran <code class="language-plaintext highlighter-rouge">mark-reset</code>, do this right after it. On any other node, only when the clean-up is done. It needs the witness:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward vault-bin keyfile-unseal /etc/sealward/sealward.conf \
+  --operator amina --witness ben --reason "storage restored"
+</code></pre></div></div>
+
+<p>The answer must be <code class="language-plaintext highlighter-rouge">keyfile-unseal: applied</code>.</p>
+
+<h3 id="6-do-again-what-the-backup-does-not-know">6. Do again what the backup does not know</h3>
+
+<p>The sign-in stays closed until step 7, so take the time that you need. A root token lasts one hour. If that is not enough, make another one and go on.</p>
+
+<h4 id="make-a-root-token">Make a root token</h4>
+
+<p><a href="new-root-token.html">Make a new root token</a>, with the recovery shares <strong>from the time of the backup.</strong> Stop on that page at “Use the token”, and first <a href="#check-which-recovery-shares-count">check which recovery shares count</a>. Then go on there, up to the file <code class="language-plaintext highlighter-rouge">token-header.txt</code>, and do the rest here in the same terminal.</p>
+
+<p>If <code class="language-plaintext highlighter-rouge">sealward.example.com</code> leads to a load balancer, write the name of the active node in its place.</p>
+
+<h4 id="look-at-the-audit-log">Look at the audit log</h4>
+
+<p>Check that the <a href="audit-device.html">audit log</a> is written. If the backup is from before it was switched on, switch it on again: without it Sealward refuses nearly every request.</p>
+
+<h4 id="check-the-accounts-and-everything-else-that-was-changed">Check the accounts and everything else that was changed</h4>
+
+<blockquote class="warning">
+  <p><strong>Be thorough here.</strong> When you open the sign-in in step 7, every account that is still there can sign in again, also the one of a person who left or of a thief who knows an old password.</p>
+</blockquote>
+
+<p>Compare with your notes and with the audit log since the backup. Where a linked page uses the file <code class="language-plaintext highlighter-rouge">my-header.txt</code>, write <code class="language-plaintext highlighter-rouge">token-header.txt</code>: nobody can sign in with their own account yet. All of this is as it was at the time of the backup:</p>
+
+<ul>
+  <li><strong>Users and passwords:</strong> remove again the people who left, and change again every password that was changed, above all a stolen one.</li>
+  <li><strong>Administrators:</strong> read the <a href="administrator-report.html#get-the-report">report</a> with <code class="language-plaintext highlighter-rouge">sealward admin report --token-file root-token</code>, the address and <code class="language-plaintext highlighter-rouge">--ca-file ca.pem</code>. It names every account with a role. Each of them must still need it.</li>
+  <li><strong><a href="administrator-report.html#see-the-locks-of-administrators">Locked accounts</a>:</strong> lock again what was locked after the backup. An account that was unlocked after it is locked again.</li>
+  <li><strong><a href="../user/policies.html">Policies</a>:</strong> make them again as they were last, above all those that were made stricter.</li>
+  <li><strong>Key holders:</strong> if the recovery shares were replaced after the backup, <a href="#check-which-recovery-shares-count">replace them</a> once more, before step 7. That work needs a root token of its own in the folder <code class="language-plaintext highlighter-rouge">/run/sealward-ceremony</code>: make one as its page says. It ends that token at its end, and you go on here with your own.</li>
+  <li><strong>Ways to sign in and connected engines:</strong> switch off again what was switched off.</li>
+  <li><strong>Stored secrets:</strong> a changed secret has its old value again, and a deleted one is back.</li>
+  <li><strong>Accounts in other systems.</strong> If Sealward makes accounts for you, for example in a database: it does not know the ones that it made after the backup. They stay open until somebody removes them <strong>in that other system.</strong> Look there for them. Accounts that had already ended can be in Sealward’s list again.</li>
+</ul>
+
+<h3 id="7-open-the-sign-in">7. Open the sign-in</h3>
+
+<p>Do this only when <strong>everything</strong> in step 6 is done, and when <strong>every</strong> node on which you ran <code class="language-plaintext highlighter-rouge">mark-reset</code> answers 200 or 429 for its <a href="health.html">health</a>, as in step 5. If one of them still answers 503, it could later begin the clean-up again: all tokens would end and the sign-in would close once more.</p>
+
+<p>You need:</p>
+
+<ul>
+  <li>a root token that the holders of recovery shares made. The one from the first setup is refused.</li>
+  <li>an <a href="audit-device.html">audit log</a> that works, because this step is recorded.</li>
+</ul>
+
+<blockquote class="warning">
+  <p><strong>From now on every account that you kept can sign in.</strong> There is no command that only closes it again. If you find a problem later, <a href="administrator-report.html#lock-an-account-at-once">lock the account</a>.</p>
+</blockquote>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -i -H @token-header.txt --request POST \
+  https://sealward.example.com:8200/v1/sys/sealward/restore/accounts-checked
+</code></pre></div></div>
+
+<p>The code must be 204, without a text. The active node then says <code class="language-plaintext highlighter-rouge">sealward: restore: accounts checked, sign-in is open</code>. For another code:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Code, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Code</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Code">403</td>
+      <td role="cell" data-label="What to do">The token has ended, or it is not a root token from the holders of recovery shares. <a href="new-root-token.html">Make a new one</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">503</td>
+      <td role="cell" data-label="What to do">Nobody knows whether the sign-in is open. Look at the messages of the active node. If they do not say <code class="language-plaintext highlighter-rouge">sealward: restore clean-up done</code>, wait for it. Then send the command again: this does no harm, also if the sign-in is open already.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h4 id="hand-out-new-tokens-and-end-the-root-token">Hand out new tokens and end the root token</h4>
+
+<p>Make <a href="../user/tokens.html#make-a-token-for-a-task">new tokens</a> for the applications, each with its policies and with <code class="language-plaintext highlighter-rouge">"no_parent": true</code>. Without this they end together with the root token.</p>
+
+<p>Then <a href="new-root-token.html#when-the-task-is-done">end the root token</a>.</p>
+
+<h3 id="8-open-the-port-again">8. Open the port again</h3>
+
+<p>Do this only when steps 6 and 7 are done, and the recovery shares are in the right hands, see the next part. Open port 8200 in the firewall as it was before, and ask for the <a href="health.html">health</a> from the computer of an application.</p>
+
+<p>If you cannot finish step 6, leave the sign-in and the port closed.</p>
+
+<h2 id="check-which-recovery-shares-count">Check which recovery shares count</h2>
+
+<p>With the root token still in the file <code class="language-plaintext highlighter-rouge">/run/sealward-ceremony/root.token</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward custodian status \
+  --token-file /run/sealward-ceremony/root.token \
+  --address unix:///run/sealward/admin.sock
+</code></pre></div></div>
+
+<p>The tool says, for example, <code class="language-plaintext highlighter-rouge">Recovery set in use: 0a1b2c3d</code>. It must be the same as the line <code class="language-plaintext highlighter-rouge">Recovery set</code> that the holders saw in <a href="#1-be-sure-of-the-reason">step 1</a>.</p>
+
+<p><strong>If the recovery shares were replaced after the backup,</strong> the shares of the earlier holders count again, also those of somebody who has left. So <a href="replace-key-holder.html#replace-holders-of-recovery-shares">replace them</a> once more before you open the sign-in. Throw away no share, neither old nor new, until that page says so.</p>
+
+<h2 id="if-it-does-not-work">If it does not work</h2>
+
+<p>These lines come from the node. Each begins with <code class="language-plaintext highlighter-rouge">sealward: critical:</code>, unless it is shown in full.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The line says, What it means" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The line says</th>
+      <th scope="col" role="columnheader">What it means</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">local state shows storage rollback: node sealed</code></td>
+      <td role="cell" data-label="What it means">The storage holds older data than this node has seen.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">local state shows cluster rollback: node sealed</code></td>
+      <td role="cell" data-label="What it means">It is another storage, or one that was made anew. <strong>Go on with step 4 only if your own restore made a new etcd cluster and the address is right.</strong></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">local state shows sentinel rollback: node sealed</code></td>
+      <td role="cell" data-label="What it means">The marker with which Sealward notices old data is older than before, or it is missing. If <strong>every</strong> node says this after your restore, also a new one, the backup has <a href="#the-backup-has-no-marker">no marker</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says">the same with <code class="language-plaintext highlighter-rouge">recovery</code>, <code class="language-plaintext highlighter-rouge">keyring</code> or <code class="language-plaintext highlighter-rouge">seal-config</code></td>
+      <td role="cell" data-label="What it means">One of the most important records is older than before.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">storage holds no cluster but the local state of this node belongs to one</code></td>
+      <td role="cell" data-label="What it means"><strong>Stop.</strong> The storage is empty, or it is the wrong one. Check its address and <code class="language-plaintext highlighter-rouge">product_prefix</code>, or restore it again. Do not use <code class="language-plaintext highlighter-rouge">mark-reset</code>, and do not do the first setup.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">the init lock is missing but the cluster holds data</code></td>
+      <td role="cell" data-label="What it means"><strong>Stop.</strong> A part of the data is missing. Restore the whole backup again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">no local state found: this node serves nothing until the active node has proved the storage to it</code></td>
+      <td role="cell" data-label="What it means">Normal on a new computer. When the active node has answered, the node says <code class="language-plaintext highlighter-rouge">first use: this node took its marks over from the cluster</code>. <strong>On a node that ran before, its state folder was lost or removed.</strong> Stop it with <code class="language-plaintext highlighter-rouge">sudo systemctl stop sealward</code>, and find out why.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">sealward: this node has no sentinel mark of this cluster: it asks the active node and does not take the lead</code> (this is the full line)</td>
+      <td role="cell" data-label="What it means">A new node, or one without its state folder, waits for the active node. Normal for some seconds.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">no active node answers this new node:</code>, and what to do</td>
+      <td role="cell" data-label="What it means">Nobody has answered for a minute. If a node with <code class="language-plaintext highlighter-rouge">mark-reset</code> is still to be unsealed, do that: the waiting node then joins. If all nodes are new, see <a href="#4-tell-the-nodes-that-this-is-right">step 4</a>. If you restored nothing, see <a href="new-node.html#if-the-node-goes-on-waiting">if the node goes on waiting</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">no active node answered for 10 minutes: this node seals itself.</code>, and what is needed</td>
+      <td role="cell" data-label="What it means">The new node has locked itself. When a node is active, unseal it again; with a key file, use <a href="#a-node-with-a-key-file"><code class="language-plaintext highlighter-rouge">keyfile-unseal</code></a>. If all nodes are new, go on with <a href="#4-tell-the-nodes-that-this-is-right">step 4</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">local state unusable cause=decode; node stays sealed</code>, or with <code class="language-plaintext highlighter-rouge">cause=read</code> or <code class="language-plaintext highlighter-rouge">cause=newer-version</code></td>
+      <td role="cell" data-label="What it means">The node cannot read its own state file. See <a href="new-node.html#if-the-state-file-cannot-be-read">if the state file cannot be read</a>. <strong>Do not run <code class="language-plaintext highlighter-rouge">mark-reset</code> for this while another node is active or can become active:</strong> it ends all tokens.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">restore clean-up running: tokens from before the restore are ending</code></td>
+      <td role="cell" data-label="What it means">Normal after step 4. Wait for <code class="language-plaintext highlighter-rouge">sealward: restore clean-up done</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">sign-in is closed after a restore until the accounts are checked</code></td>
+      <td role="cell" data-label="What it means">Normal until <a href="#7-open-the-sign-in">step 7</a>. The line comes at every start and once an hour.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">the restore clean-up stopped and is tried again:</code>, with a cause</td>
+      <td role="cell" data-label="What it means">The node tries again by itself. If the line <code class="language-plaintext highlighter-rouge">sealward: restore clean-up done</code> does not come, remove the cause that it names. Most often the storage does not answer.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">restore clean-up cannot start:</code>, with a cause</td>
+      <td role="cell" data-label="What it means">The same. Check the storage first, then the disk of the node.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">restore clean-up did not start in time: leadership given up</code></td>
+      <td role="cell" data-label="What it means">The clean-up could not begin for a minute, so this node lets another one become active. It leaves a note in the storage, and the next active node then does the clean-up, also one without <code class="language-plaintext highlighter-rouge">mark-reset</code>. But the note cannot be left while the storage takes no writes. <strong>So keep every node locked that ran before and on which you did not run <code class="language-plaintext highlighter-rouge">mark-reset</code>,</strong> otherwise it could take over and work with the old data. Then remove the cause.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">this node was marked for a restore and another node is active without the clean-up: not ready</code></td>
+      <td role="cell" data-label="What it means">Look at the active node. <strong>If it has not said <code class="language-plaintext highlighter-rouge">sealward: restore clean-up done</code>,</strong> a node without the mark was unsealed too early, and it may be working with the old data. Stop all nodes, and begin again with step 4. <strong>If it has said so</strong> and the line does not end within a minute, this node was marked although it was new or had lost its state folder. Then <a href="new-node.html#move-the-state-folder-aside">move its state folder aside</a>, and unseal it again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">the rollback sentinel does not open: restore clean-up cannot start: node sealed</code></td>
+      <td role="cell" data-label="What it means">The marker in the storage is damaged. Restore a good backup.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>After a restore that you made on purpose, steps 4 and 5 are the answer to the first four. If you did not restore anything, go to <a href="#1-be-sure-of-the-reason">step 1</a>. No command skips the clean-up.</p>
+
+<h3 id="the-backup-has-no-marker">The backup has no marker</h3>
+
+<p>Sealward writes a marker into the storage at the first setup, and renews it all the time. With it, a node notices old data. If the marker is missing, for example in a backup from a build before this version, <strong>every</strong> node refuses the storage with <code class="language-plaintext highlighter-rouge">sealward: critical: local state shows sentinel rollback: node sealed</code>. No node makes a new marker by itself.</p>
+
+<p><strong>The best way back is another, good backup.</strong> If you have none, and you are sure that nobody else has changed the storage:</p>
+
+<blockquote class="warning">
+  <p><strong>This ends all tokens and closes the sign-in,</strong> as after every restore. You need the holders of the recovery shares, and the line <code class="language-plaintext highlighter-rouge">enable_unauthenticated_access = ["generate-root"]</code> in the configuration file. Without them nobody can sign in any more.</p>
+</blockquote>
+
+<ol>
+  <li>
+    <p>Close port 8200, as in <a href="#2-close-the-port-then-stop-all-nodes">step 2</a>, and leave all nodes locked. On <strong>one</strong> node only, together with the <a href="#the-witness">witness</a>:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward vault-bin mark-reset /etc/sealward/sealward.conf \
+  --mark storage --operator amina --witness ben \
+  --reason "the backup of 31 January 2030 has no marker"
+</code></pre></div>    </div>
+  </li>
+  <li>Unseal this node, and wait until it says <code class="language-plaintext highlighter-rouge">sealward: restore clean-up done</code>. It has now made a new marker.</li>
+  <li>Only then restart the other nodes and unseal them, <strong>without</strong> <code class="language-plaintext highlighter-rouge">mark-reset</code>. A node with a key file needs <code class="language-plaintext highlighter-rouge">keyfile-unseal</code>, as in <a href="#5-unseal-the-nodes">step 5</a>.</li>
+  <li>Go on with <a href="#6-do-again-what-the-backup-does-not-know">step 6</a>.</li>
+</ol>
+
+<h3 id="answers-of-the-tools-and-of-the-server">Answers of the tools and of the server</h3>
+
+<div class="scroll stack" role="group" aria-label="Table: What you see, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">What you see</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">Sign-in is closed after a restore until an administrator has checked the accounts. Your password was not looked at.</code> from the server, or <code class="language-plaintext highlighter-rouge">Nobody can sign in now: the data of this server was restored from a backup, ...</code> from the program <code class="language-plaintext highlighter-rouge">sealward</code></td>
+      <td role="cell" data-label="What to do">Do steps 6 and 7. The code is 503, also with a right password.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">Restore clean-up running. Tokens from before the restore do not work. Sign in again when the clean-up is done.</code> from the server, or <code class="language-plaintext highlighter-rouge">The data of this server was restored from a backup, and the server is still cleaning up. ...</code> from the program <code class="language-plaintext highlighter-rouge">sealward</code></td>
+      <td role="cell" data-label="What to do">Wait for <code class="language-plaintext highlighter-rouge">sealward: restore clean-up done</code> in the messages of the active node.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">the storage holds another cluster</code>, and two long numbers</td>
+      <td role="cell" data-label="What to do">The address of the storage is wrong, or it is not the backup of this cluster. Nothing was changed. Check the address.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see">An unseal ends with <code class="language-plaintext highlighter-rouge">Your share is not the cause: the server has a problem of its own and stayed locked.</code></td>
+      <td role="cell" data-label="What to do">Give no more shares. Look for one of the lines above. Step 4 is probably missing on this node.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">mark-reset works only while the node is sealed</code></td>
+      <td role="cell" data-label="What to do">The node is unsealed. <strong>If it ran before, it accepted the storage, and after a restore it may be working with the old data:</strong> stop all nodes, and begin again with step 4. If it is new and waits, it serves nothing. With key holders, restart it: it is then locked, and you can run the command. With a key file, <a href="#only-new-nodes-with-a-key-file">let it lock itself</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">the server does not answer on its admin unix socket, or it is not run by this user</code></td>
+      <td role="cell" data-label="What to do">Check that the node runs, and begin the command with <code class="language-plaintext highlighter-rouge">sudo -u sealward</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see">The witness is refused</td>
+      <td role="cell" data-label="What to do">Name a <a href="#the-witness">real second person</a>. The word <code class="language-plaintext highlighter-rouge">none</code> and your own name are not accepted. Write both names without accents or other special letters.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">the outcome of the reset is unknown</code></td>
+      <td role="cell" data-label="What to do">Check the disk of the state folder. Then restart the node and run the command again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">reset applied, outcome not recorded</code></td>
+      <td role="cell" data-label="What to do">It was done, but the node could not write that down. Check the disk of the state folder, then restart the node.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">the local state blocks unseal; see "Restore the storage" (install/restore-storage)</code></td>
+      <td role="cell" data-label="What to do">Step 4 is missing on this node.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+</main>
+</div>
+</body>
+</html>

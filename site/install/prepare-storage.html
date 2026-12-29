@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Prepare the storage</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html" aria-current="page">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html" aria-current="page">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="prepare-the-storage">Prepare the storage</h1>
+
+<p>Sealward keeps its encrypted data in etcd, a separate open-source database. In these pages it is called the <a href="../glossary.html#storage">storage</a>. This page sets the storage up so that only your nodes can use it, and so that each node can touch only Sealward’s own data.</p>
+
+<p>The page describes one storage computer. That is enough to try Sealward out. If its disk fails, all secrets are lost, also with a cluster of several nodes. For real use, etcd can run on three or more computers. How to do that is described in the documentation of etcd.</p>
+
+<h2 id="what-must-be-true">What must be true</h2>
+
+<p>If you already run etcd, check these points. A node needs all of them:</p>
+
+<ul>
+  <li>etcd answers only over TLS and asks every caller for a certificate.</li>
+  <li>The access control of etcd is on.</li>
+  <li>The certificate of the node has the name of an etcd user, here <code class="language-plaintext highlighter-rouge">sealward-node</code>. This user may read and write the names that begin with <code class="language-plaintext highlighter-rouge">rv/</code>, and nothing else.</li>
+  <li>etcd accepts requests of at least 2 MiB. Its normal limit is lower.</li>
+  <li>No proxy and no load balancer stands between the node and etcd.</li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">rv/</code> is the normal value of the setting <code class="language-plaintext highlighter-rouge">product_prefix</code>. If you change the setting, use the same text here.</p>
+
+<h2 id="what-you-need">What you need</h2>
+
+<ul>
+  <li>The programs <code class="language-plaintext highlighter-rouge">etcd</code> and <code class="language-plaintext highlighter-rouge">etcdctl</code>, installed on the storage computer as the documentation of etcd says.</li>
+  <li>The files from <a href="certificates.html#carry-the-files-to-the-computers">make the certificates</a>, on the storage computer: <code class="language-plaintext highlighter-rouge">ca.pem</code>, <code class="language-plaintext highlighter-rouge">etcd-server.crt</code>, <code class="language-plaintext highlighter-rouge">etcd-server.key</code>, <code class="language-plaintext highlighter-rouge">etcd-root.crt</code> and <code class="language-plaintext highlighter-rouge">etcd-root.key</code>. On this page, <code class="language-plaintext highlighter-rouge">ca.pem</code> is always the one of the folder <code class="language-plaintext highlighter-rouge">storage-authority</code>.</li>
+  <li>Access to the storage computer as its administrator.</li>
+</ul>
+
+<blockquote class="warning">
+  <p><strong>Do these steps on a new, empty etcd.</strong> Switching the access control on in an etcd that other programs use shuts these programs out until they have users of their own.</p>
+</blockquote>
+
+<h2 id="steps">Steps</h2>
+
+<h3 id="1-make-the-account-and-the-folders">1. Make the account and the folders</h3>
+
+<p>etcd gets an account of its own, here <code class="language-plaintext highlighter-rouge">etcd</code>. If you installed it as a package of your Linux system, the account may be there already. Look with <code class="language-plaintext highlighter-rouge">id etcd</code>. If it says <code class="language-plaintext highlighter-rouge">no such user</code>, make it:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo useradd --system --user-group --no-create-home \
+  --home-dir /var/lib/etcd --shell /usr/sbin/nologin etcd
+</code></pre></div></div>
+
+<p>Then make the data folder. All data of Sealward will be in it, so use a disk that you trust and that has room.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo install -d -m 0700 -o etcd -g etcd /var/lib/etcd
+</code></pre></div></div>
+
+<p>In the folder with the files from the authority, put the ones for etcd in place:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo install -d -m 0700 -o etcd /etc/etcd-tls
+sudo install -m 0600 -o etcd ca.pem etcd-server.crt etcd-server.key \
+  /etc/etcd-tls/
+</code></pre></div></div>
+
+<h3 id="2-start-etcd-with-tls">2. Start etcd with TLS</h3>
+
+<p>Give etcd these options in the way in which it is started on your computer. Replace the address and the data folder.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>etcd --name=storage1 \
+  --data-dir=/var/lib/etcd \
+  --listen-client-urls=https://192.0.2.20:2379,https://127.0.0.1:2379 \
+  --advertise-client-urls=https://storage.example.com:2379 \
+  --cert-file=/etc/etcd-tls/etcd-server.crt \
+  --key-file=/etc/etcd-tls/etcd-server.key \
+  --trusted-ca-file=/etc/etcd-tls/ca.pem \
+  --client-cert-auth \
+  --tls-min-version=TLS1.3 \
+  --max-request-bytes=4194304
+</code></pre></div></div>
+
+<p>To try it by hand, put <code class="language-plaintext highlighter-rouge">sudo -u etcd</code> before the command. etcd then runs until you close the terminal or press Ctrl+C, so do the next steps in a second terminal. For real use, let the service manager of the computer start it as the account <code class="language-plaintext highlighter-rouge">etcd</code>. The documentation of etcd shows how.</p>
+
+<p><code class="language-plaintext highlighter-rouge">--client-cert-auth</code> is the option that refuses callers without a certificate. Never leave it out.</p>
+
+<p>Let a firewall allow port 2379 only for your nodes.</p>
+
+<h3 id="3-tell-etcdctl-who-you-are">3. Tell <code class="language-plaintext highlighter-rouge">etcdctl</code> who you are</h3>
+
+<p>In the folder with the files <code class="language-plaintext highlighter-rouge">etcd-root.crt</code> and <code class="language-plaintext highlighter-rouge">etcd-root.key</code>, as a user who may read them:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>export ETCDCTL_ENDPOINTS=https://127.0.0.1:2379
+export ETCDCTL_CACERT=ca.pem
+export ETCDCTL_CERT=etcd-root.crt
+export ETCDCTL_KEY=etcd-root.key
+etcdctl endpoint health
+</code></pre></div></div>
+
+<p>The last command must say that the address is healthy. These settings count until you close the terminal.</p>
+
+<h3 id="4-make-the-administrator">4. Make the administrator</h3>
+
+<p>etcd needs an administrator named <code class="language-plaintext highlighter-rouge">root</code> before its access control can be switched on:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>etcdctl user add root --no-password
+etcdctl role add root
+etcdctl user grant-role root root
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">--no-password</code> means that this user can prove who he is only with a certificate.</p>
+
+<h3 id="5-make-the-user-of-the-nodes">5. Make the user of the nodes</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>etcdctl user add sealward-node --no-password
+etcdctl role add sealward-node
+etcdctl role grant-permission sealward-node readwrite rv/ --prefix=true
+etcdctl user grant-role sealward-node sealward-node
+</code></pre></div></div>
+
+<p>All nodes of a cluster use this user.</p>
+
+<h3 id="6-switch-the-access-control-on">6. Switch the access control on</h3>
+
+<blockquote class="warning">
+  <p><strong>From now on, only the certificate with the name <code class="language-plaintext highlighter-rouge">root</code> can administer this etcd.</strong> Keep <code class="language-plaintext highlighter-rouge">etcd-root.crt</code>, <code class="language-plaintext highlighter-rouge">etcd-root.key</code> and the key of the authority safe. Without them you cannot change its users any more.</p>
+</blockquote>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>etcdctl auth enable
+</code></pre></div></div>
+
+<h2 id="check">Check</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>etcdctl role get sealward-node
+</code></pre></div></div>
+
+<p>The answer must show <code class="language-plaintext highlighter-rouge">rv/</code> for reading and for writing, and nothing else.</p>
+
+<p>Then try it as a node would. Copy <code class="language-plaintext highlighter-rouge">storage.crt</code> and <code class="language-plaintext highlighter-rouge">storage.key</code> into the folder for a moment and open a new terminal in it:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>export ETCDCTL_ENDPOINTS=https://127.0.0.1:2379
+export ETCDCTL_CACERT=ca.pem
+export ETCDCTL_CERT=storage.crt
+export ETCDCTL_KEY=storage.key
+etcdctl get rv/ --prefix --keys-only
+etcdctl get other
+</code></pre></div></div>
+
+<ul>
+  <li>The first <code class="language-plaintext highlighter-rouge">get</code> must end without an error. It shows nothing, because there is no data yet.</li>
+  <li>The second one must fail with <code class="language-plaintext highlighter-rouge">permission denied</code>. If it does not, the access control is off or the user has too many rights.</li>
+</ul>
+
+<p>Then remove the copies of <code class="language-plaintext highlighter-rouge">storage.crt</code> and <code class="language-plaintext highlighter-rouge">storage.key</code>, and also <code class="language-plaintext highlighter-rouge">etcd-root.crt</code> and <code class="language-plaintext highlighter-rouge">etcd-root.key</code>, from the storage computer. Keep the originals in the safe place of the authority.</p>
+
+<h2 id="if-it-does-not-work">If it does not work</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: What you see, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">What you see</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">etcdctl</code> cannot connect</td>
+      <td role="cell" data-label="What to do">Check that etcd runs, and look at its messages. Check that the names and addresses in <code class="language-plaintext highlighter-rouge">etcd-server.ext</code> are right.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">context deadline exceeded</code> or <code class="language-plaintext highlighter-rouge">unhealthy cluster</code></td>
+      <td role="cell" data-label="What to do"><code class="language-plaintext highlighter-rouge">etcdctl</code> got no good answer in time. The text does not say why. Either etcd does not run, or it refuses your certificate because another authority signed it. Check with <code class="language-plaintext highlighter-rouge">openssl verify -CAfile ca.pem etcd-root.crt</code> in the same folder: it must say <code class="language-plaintext highlighter-rouge">OK</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">certificate required</code></td>
+      <td role="cell" data-label="What to do"><code class="language-plaintext highlighter-rouge">etcdctl</code> showed no certificate. Do the <code class="language-plaintext highlighter-rouge">export</code> lines again in this terminal.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see">Later, the node says <code class="language-plaintext highlighter-rouge">the storage member cannot be reached</code></td>
+      <td role="cell" data-label="What to do">The text has several causes: a wrong address or <code class="language-plaintext highlighter-rouge">server_name</code>, a wrong certificate, access control that is off, or a node that uses the certificate of the administrator. Do the check above with the files of the node.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="next-step">Next step</h2>
+
+<p>Write <a href="configuration-file.html">the configuration file</a>. Its group <code class="language-plaintext highlighter-rouge">storage</code> needs the address and the name of this computer: <code class="language-plaintext highlighter-rouge">https://storage.example.com:2379</code> and <code class="language-plaintext highlighter-rouge">storage.example.com</code>.</p>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Is the server healthy?</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html" aria-current="page">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html" aria-current="page">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="is-the-server-healthy">Is the server healthy?</h1>
+
+<p>This page shows how to ask a <a href="../glossary.html#node">node</a> for its state, what the answers mean, and how to connect a monitoring system or a load balancer. You need no <a href="../glossary.html#token">token</a> for any of it.</p>
+
+<p>The answers say whether a node works, not whether it is well protected. For that, <a href="administrator-report.html">read the administrator report</a>.</p>
+
+<h2 id="ask-a-node">Ask a node</h2>
+
+<p>You need the address of the <code class="language-plaintext highlighter-rouge">api</code> <a href="../glossary.html#listener">listener</a> and the certificate of the authority that signed the node’s certificate.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -i https://sealward.example.com:8200/v1/sys/health
+</code></pre></div></div>
+
+<p>The first line of the answer holds a number, the status code. It is the quickest way to know the state:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Code, State, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Code</th>
+      <th scope="col" role="columnheader">State</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Code">200</td>
+      <td role="cell" data-label="State">The node is unsealed and <a href="../glossary.html#active-node">active</a>. It answers requests.</td>
+      <td role="cell" data-label="What to do">Nothing.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">429</td>
+      <td role="cell" data-label="State">The node is unsealed and on <a href="../glossary.html#standby-node">standby</a>.</td>
+      <td role="cell" data-label="What to do">Nothing. Send requests to the active node.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">474</td>
+      <td role="cell" data-label="State">The node is on standby and has no good connection to the active node.</td>
+      <td role="cell" data-label="What to do">Check the active node, the storage and the network.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">501</td>
+      <td role="cell" data-label="State">The cluster is not set up yet.</td>
+      <td role="cell" data-label="What to do">Do the <a href="first-setup.html">first setup</a>. If it was set up before, do <strong>not</strong> do that: look at the <a href="service.html#check">messages of the node</a> and check the storage.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">503</td>
+      <td role="cell" data-label="State">The node is not ready: it is <a href="../glossary.html#seal">sealed</a>, or it has just started.</td>
+      <td role="cell" data-label="What to do">See <a href="#when-the-answer-is-503">below</a>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>No answer at all means that the node does not run, or that the network, the address or the certificate is wrong.</p>
+
+<h2 id="what-the-answer-holds">What the answer holds</h2>
+
+<p>The rest of the answer is JSON. A healthy active node answers like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>{
+  "initialized": true,
+  "sealed": false,
+  "standby": false,
+  "performance_standby": false,
+  "replication_performance_mode": "disabled",
+  "replication_dr_mode": "disabled",
+  "server_time_utc": 1767225600,
+  "version": "0.0.0",
+  "enterprise": false,
+  "cluster_name": "example",
+  "echo_duration_ms": 0,
+  "clock_skew_ms": 0,
+  "removed_from_cluster": false
+}
+</code></pre></div></div>
+
+<p>The useful parts:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Name, Meaning" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Name</th>
+      <th scope="col" role="columnheader">Meaning</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">initialized</code></td>
+      <td role="cell" data-label="Meaning">The first setup is done.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">sealed</code></td>
+      <td role="cell" data-label="Meaning">The node is locked.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">standby</code></td>
+      <td role="cell" data-label="Meaning">The node is on standby.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">server_time_utc</code></td>
+      <td role="cell" data-label="Meaning">The clock of the node, in seconds since 1 January 1970.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">version</code></td>
+      <td role="cell" data-label="Meaning">The version of the program.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">cluster_name</code></td>
+      <td role="cell" data-label="Meaning">The name of the cluster from the configuration file. It is left out if there is none.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">ha_connection_healthy</code></td>
+      <td role="cell" data-label="Meaning">Only on standby: whether the connection to the active node is good.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The other parts are for programs that expect them. They always have the values shown here.</p>
+
+<h2 id="when-the-answer-is-503">When the answer is 503</h2>
+
+<p>Look at <code class="language-plaintext highlighter-rouge">sealed</code> in the answer.</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">"sealed": true</code>:</strong> the node is locked, or it is still starting. A node is locked after every start, unless it has a <a href="../glossary.html#key-file">key file</a>. If <code class="language-plaintext highlighter-rouge">initialized</code> is <code class="language-plaintext highlighter-rouge">true</code>, its key holders must <a href="unseal-seal.html#unseal-a-node">unseal it</a>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">"sealed": false</code>:</strong> the node is unsealed, but not ready to serve. This is normal for a short time after an unseal. If it stays so, look at the messages that the node prints, and check that it can reach the storage. A new node, or one that lost its state folder, stays so until an active node has answered it: see <a href="new-node.html">when a node is new</a>.</li>
+</ul>
+
+<p><strong>After a <a href="restore-storage.html">restore of the storage</a></strong> a node also answers 503 while it ends the old tokens. Its messages then say <code class="language-plaintext highlighter-rouge">restore clean-up running</code>. When this is done, the node is healthy again, although the sign-in stays closed until an administrator has <a href="restore-storage.html#7-open-the-sign-in">checked the accounts</a>. So a healthy answer does not mean that people can sign in.</p>
+
+<p>The next question tells you more about the seal.</p>
+
+<h2 id="ask-about-the-seal">Ask about the seal</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem https://sealward.example.com:8200/v1/sys/seal-status
+</code></pre></div></div>
+
+<p>This works in every state of the node. The useful parts of the answer:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Name, Meaning" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Name</th>
+      <th scope="col" role="columnheader">Meaning</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">type</code></td>
+      <td role="cell" data-label="Meaning">The kind of seal.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">initialized</code></td>
+      <td role="cell" data-label="Meaning">The first setup is done.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">sealed</code></td>
+      <td role="cell" data-label="Meaning">The node is locked.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">t</code></td>
+      <td role="cell" data-label="Meaning">The <a href="../glossary.html#threshold">threshold</a>: how many shares are needed.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">n</code></td>
+      <td role="cell" data-label="Meaning">How many shares there are.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">progress</code></td>
+      <td role="cell" data-label="Meaning">How many shares have been entered in the unseal that is going on.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">version</code>, <code class="language-plaintext highlighter-rouge">build_date</code></td>
+      <td role="cell" data-label="Meaning">The version of the program.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">cluster_id</code></td>
+      <td role="cell" data-label="Meaning">The number that Sealward gave to the cluster at the first setup. All nodes of a cluster show the same.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="which-node-is-active">Which node is active?</h2>
+
+<p>Ask each node:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem https://sealward.example.com:8200/v1/sys/leader
+</code></pre></div></div>
+
+<p>The node that answers <code class="language-plaintext highlighter-rouge">"is_self": true</code> is the active one. The part <code class="language-plaintext highlighter-rouge">leader_address</code> is always empty in this version, so a standby node cannot tell you where the active node is.</p>
+
+<h2 id="connect-a-load-balancer">Connect a load balancer</h2>
+
+<p>In this version a standby node does not pass requests on. It answers them with 503 and <code class="language-plaintext highlighter-rouge">request forwarding is not available</code>. So the load balancer must send every request to the active node:</p>
+
+<ol>
+  <li>Let it ask every node for <code class="language-plaintext highlighter-rouge">/v1/sys/health</code> every few seconds, over TLS.</li>
+  <li>Let it treat only the code 200 as good.</li>
+  <li>Let it take every other code, and no answer, as “send nothing here”.</li>
+</ol>
+
+<p>Do not add <code class="language-plaintext highlighter-rouge">standbyok</code> (see below) for this purpose. Standby nodes would then get requests that they cannot answer.</p>
+
+<h2 id="connect-a-monitoring-system">Connect a monitoring system</h2>
+
+<p>Some systems take every code other than 200 for a failure. You can choose other codes in the question. This one gives 200 for the active node and for a healthy standby node:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>https://sealward.example.com:8200/v1/sys/health?standbyok=true
+</code></pre></div></div>
+
+<div class="scroll stack" role="group" aria-label="Table: Add this, It sets" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Add this</th>
+      <th scope="col" role="columnheader">It sets</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Add this"><code class="language-plaintext highlighter-rouge">standbyok=true</code></td>
+      <td role="cell" data-label="It sets">A healthy standby node answers 200</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Add this"><code class="language-plaintext highlighter-rouge">activecode=</code></td>
+      <td role="cell" data-label="It sets">The code for active</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Add this"><code class="language-plaintext highlighter-rouge">standbycode=</code></td>
+      <td role="cell" data-label="It sets">The code for standby</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Add this"><code class="language-plaintext highlighter-rouge">haunhealthycode=</code></td>
+      <td role="cell" data-label="It sets">The code for standby without a good connection</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Add this"><code class="language-plaintext highlighter-rouge">sealedcode=</code></td>
+      <td role="cell" data-label="It sets">The code for sealed</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Add this"><code class="language-plaintext highlighter-rouge">uninitcode=</code></td>
+      <td role="cell" data-label="It sets">The code for not set up</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>After <code class="language-plaintext highlighter-rouge">=</code> comes a number from 200 to 599. Any other value is answered with 400.</p>
+
+<p>Raise an alarm when</p>
+
+<ul>
+  <li>a node gives no answer,</li>
+  <li>a node answers 503 for longer than a restart and an unseal take,</li>
+  <li>no node of the cluster answers 200.</li>
+</ul>
+
+<p>Too many questions from one address are answered with 429, just as standby is. The answer to too many questions also has a <code class="language-plaintext highlighter-rouge">Retry-After</code> header and the text <code class="language-plaintext highlighter-rouge">too many requests; try again later</code>. The limit is 100 a second from one address, so normal monitoring does not reach it.</p>
+
+</main>
+</div>
+</body>
+</html>

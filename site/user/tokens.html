@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tokens explained</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html" aria-current="page">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html" aria-current="page">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="tokens-explained">Tokens explained</h1>
+
+<p>A <a href="../glossary.html#token">token</a> is a long random text that shows Sealward who is asking. A person or a program sends it with each request. The <a href="policies.html">policies</a> of the token say what it may do.</p>
+
+<blockquote class="warning">
+  <p><strong>Treat a token like a password.</strong> Whoever has it can use it. Do not write it into e-mails, chats, source code or a command line.</p>
+</blockquote>
+
+<p>There are three ways to get a token:</p>
+
+<ul>
+  <li><strong>You <a href="sign-in.html">sign in with a name and a password</a>.</strong> This is the normal way for a person.</li>
+  <li><strong>Somebody who has a token <a href="#make-a-token-for-a-task">makes one for you</a>,</strong> for example for a program.</li>
+  <li><strong>A <a href="../glossary.html#root-token">root token</a></strong> is made at the <a href="../install/first-setup.html">first setup</a>. When it has ended, the holders of recovery shares can <a href="../install/new-root-token.html">make a new one</a>.</li>
+</ul>
+
+<h2 id="send-your-token-safely">Send your token safely</h2>
+
+<p>The examples on this page use the program <code class="language-plaintext highlighter-rouge">curl</code>. A token that you type into a command can be seen by others on the same computer, and it stays in the history of the shell. So put it into a file that only you can read, in a folder that is only in memory. On Linux the variable <code class="language-plaintext highlighter-rouge">XDG_RUNTIME_DIR</code> names this folder.</p>
+
+<ol>
+  <li>
+    <p>In the folder with your <code class="language-plaintext highlighter-rouge">ca.pem</code>, make the file and go to the new place:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>echo "$XDG_RUNTIME_DIR"
+cp ca.pem "$XDG_RUNTIME_DIR/"
+install -m 0600 /dev/null "$XDG_RUNTIME_DIR/token-header.txt"
+cd "$XDG_RUNTIME_DIR"
+</code></pre></div>    </div>
+
+    <p>The first command must show a folder, for example <code class="language-plaintext highlighter-rouge">/run/user/1000</code>. If it shows an empty line, stop, and sign in directly instead of with <code class="language-plaintext highlighter-rouge">su</code>. If you already have a <code class="language-plaintext highlighter-rouge">token-header.txt</code> there, these commands empty it.</p>
+  </li>
+  <li>
+    <p>Open <code class="language-plaintext highlighter-rouge">token-header.txt</code> with a text editor and write one line, with your token after the colon:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>X-Vault-Token: YOUR-TOKEN
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Tell <code class="language-plaintext highlighter-rouge">curl</code> to read it with <code class="language-plaintext highlighter-rouge">-H @token-header.txt</code>, as shown below. Do this in the same terminal, so that you stay in this folder.</p>
+  </li>
+</ol>
+
+<p>Delete the file when you no longer need it: <code class="language-plaintext highlighter-rouge">rm "$XDG_RUNTIME_DIR/token-header.txt"</code>. The folder is normally emptied when you sign out everywhere.</p>
+
+<h2 id="look-at-your-token">Look at your token</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -H @token-header.txt \
+  https://sealward.example.com:8200/v1/auth/token/lookup-self
+</code></pre></div></div>
+
+<p>The interesting parts stand under <code class="language-plaintext highlighter-rouge">data</code>:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Name, Meaning" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Name</th>
+      <th scope="col" role="columnheader">Meaning</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">policies</code></td>
+      <td role="cell" data-label="Meaning">What the token may do, as a list of policy names</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">ttl</code></td>
+      <td role="cell" data-label="Meaning">How many seconds are left</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">expire_time</code></td>
+      <td role="cell" data-label="Meaning">When it ends</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">renewable</code></td>
+      <td role="cell" data-label="Meaning">Whether you can ask for more time</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">explicit_max_ttl</code></td>
+      <td role="cell" data-label="Meaning">The longest life in seconds that was set for it; 0 means none was set</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">num_uses</code></td>
+      <td role="cell" data-label="Meaning">How many requests are left; 0 means no limit</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">accessor</code></td>
+      <td role="cell" data-label="Meaning">A reference to the token that is not secret in the same way: see <a href="#the-accessor">below</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">type</code></td>
+      <td role="cell" data-label="Meaning"><code class="language-plaintext highlighter-rouge">service</code> or <code class="language-plaintext highlighter-rouge">batch</code>: see <a href="#two-kinds-of-tokens">below</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td role="cell" data-label="Meaning">The token itself. So keep this answer to yourself.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>If you get the code 403 and <code class="language-plaintext highlighter-rouge">permission denied</code>, the token has ended, was mistyped, or has no policy that allows this. Sealward does not say which, so that a stranger learns nothing.</p>
+
+<h2 id="how-long-a-token-lasts">How long a token lasts</h2>
+
+<p>Every token has an end. How long it lasts is called its <a href="../glossary.html#ttl">TTL</a>.</p>
+
+<ul>
+  <li>If nobody chooses a TTL, a token lasts <strong>32 days</strong>. That is also the longest possible time. A longer wish is cut to 32 days, and the answer holds a warning about it.</li>
+  <li>A root token ends <strong>after one hour</strong> and cannot be renewed.</li>
+</ul>
+
+<blockquote class="warning">
+  <p><strong>Always choose a short time.</strong> A lost token is then of little use to a thief. For a task of an hour, <code class="language-plaintext highlighter-rouge">1h</code> is enough.</p>
+</blockquote>
+
+<h2 id="get-more-time">Get more time</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -H @token-header.txt --data '{}' \
+  https://sealward.example.com:8200/v1/auth/token/renew-self
+</code></pre></div></div>
+
+<p>The answer has the new time in seconds in <code class="language-plaintext highlighter-rouge">auth</code>, <code class="language-plaintext highlighter-rouge">lease_duration</code>. You can ask for a certain time with <code class="language-plaintext highlighter-rouge">{"increment": "30m"}</code>.</p>
+
+<ul>
+  <li><a href="../glossary.html#renew">Renewing</a> never goes beyond 32 days from the day the token was made, nor beyond its <code class="language-plaintext highlighter-rouge">explicit_max_ttl</code>.</li>
+  <li>A token that was made with a <code class="language-plaintext highlighter-rouge">period</code> is different: each renewal gives it that period again. It can live on as long as somebody renews it in time.</li>
+  <li>A token that has ended cannot be renewed. Ask for more time early, for example when two thirds of the time is over.</li>
+</ul>
+
+<p>If the answer is 400 and <code class="language-plaintext highlighter-rouge">lease is not renewable</code>, the token was made without this possibility. For a root token the text is <code class="language-plaintext highlighter-rouge">invalid lease ID</code>.</p>
+
+<h2 id="make-a-token-for-a-task">Make a token for a task</h2>
+
+<p>You can make a new token from your own, if a policy allows you to use the path <code class="language-plaintext highlighter-rouge">auth/token/create</code>. The new one is called the <em>child</em>, and yours the <em>parent</em>. A child can have the same policies as its parent or fewer. Only a root token can give policies that it does not have itself.</p>
+
+<blockquote class="warning">
+  <p><strong>With a root token, always name the policies.</strong> Without them the new token is a root token too, and can do everything.</p>
+</blockquote>
+
+<p>The example gives the token the policy <code class="language-plaintext highlighter-rouge">report-reader</code>. <a href="policies.html#write-a-policy">Policies explained</a> shows how to write that policy. Do this first: a policy that does not exist gives no rights, and nothing warns you.</p>
+
+<p>Write to a file <code class="language-plaintext highlighter-rouge">new-token.json</code> what the token should be, for example:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>{
+  "display_name": "report",
+  "policies": ["report-reader"],
+  "ttl": "1h",
+  "renewable": false
+}
+</code></pre></div></div>
+
+<p>The answer holds the new token. So do not let it appear on the screen: send it straight into a file that only you can read.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>install -m 0600 /dev/null new-token-answer.json
+curl --cacert ca.pem -H @token-header.txt --data @new-token.json \
+  --output new-token-answer.json \
+  https://sealward.example.com:8200/v1/auth/token/create
+</code></pre></div></div>
+
+<p>Open the file with a text editor. The new token stands in <code class="language-plaintext highlighter-rouge">auth</code>, <code class="language-plaintext highlighter-rouge">client_token</code>. If the file holds <code class="language-plaintext highlighter-rouge">errors</code> instead, see the table below. Give the token to the program that needs it, note its <a href="#the-accessor">accessor</a>, and then delete the file.</p>
+
+<p><strong>You get the token only this once.</strong> Sealward keeps no copy that could be read, so a lost token cannot be looked up. Make a new one instead.</p>
+
+<blockquote class="warning">
+  <p><strong>A child ends together with its parent,</strong> no matter how much time it seems to have left. A child of a root token therefore ends within the hour. If the new token must live longer than yours, add <code class="language-plaintext highlighter-rouge">"no_parent": true</code>. Only a root token may do this.</p>
+</blockquote>
+
+<p>What you can choose:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Name, If you leave it out, Meaning" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Name</th>
+      <th scope="col" role="columnheader">If you leave it out</th>
+      <th scope="col" role="columnheader">Meaning</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">policies</code></td>
+      <td role="cell" data-label="If you leave it out">those of the parent; for a root token that means a new root token</td>
+      <td role="cell" data-label="Meaning">A list of policy names. The policy <code class="language-plaintext highlighter-rouge">default</code> is added.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">no_default_policy</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td role="cell" data-label="Meaning">Do not add <code class="language-plaintext highlighter-rouge">default</code>. The token then cannot look at itself, renew itself or end itself.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">ttl</code></td>
+      <td role="cell" data-label="If you leave it out">32 days</td>
+      <td role="cell" data-label="Meaning">How long it lasts, for example <code class="language-plaintext highlighter-rouge">"30m"</code>, <code class="language-plaintext highlighter-rouge">"8h"</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">explicit_max_ttl</code></td>
+      <td role="cell" data-label="If you leave it out">none</td>
+      <td role="cell" data-label="Meaning">The longest life, also with renewals.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">period</code></td>
+      <td role="cell" data-label="If you leave it out">none</td>
+      <td role="cell" data-label="Meaning">The token lasts this long, and each renewal gives this time again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">renewable</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">true</code></td>
+      <td role="cell" data-label="Meaning">Whether it can be renewed.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">num_uses</code></td>
+      <td role="cell" data-label="If you leave it out">no limit</td>
+      <td role="cell" data-label="Meaning">After so many requests it ends.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">no_parent</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td role="cell" data-label="Meaning">Make a token that does not end with yours.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">display_name</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">token</code></td>
+      <td role="cell" data-label="Meaning">A name for people. You see it when you look at the token, with <code class="language-plaintext highlighter-rouge">token-</code> before it. Each character that is not a plain letter or digit becomes <code class="language-plaintext highlighter-rouge">-</code>. Do not write secrets here: the name is readable in the <a href="../install/audit-device.html#what-is-in-the-log">audit log</a>, at each request with this token.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">meta</code></td>
+      <td role="cell" data-label="If you leave it out">none</td>
+      <td role="cell" data-label="Meaning">Notes about the token, as names and texts. Do not write secrets here: they are readable in the audit log.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">type</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">service</code></td>
+      <td role="cell" data-label="Meaning"><code class="language-plaintext highlighter-rouge">service</code> or <code class="language-plaintext highlighter-rouge">batch</code>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>If a wish is refused, the code is 400 and the text says why:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Text, Meaning" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Text</th>
+      <th scope="col" role="columnheader">Meaning</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">child policies must be subset of parent</code></td>
+      <td role="cell" data-label="Meaning">You asked for a policy that your own token does not have.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">root or sudo privileges required to create orphan token</code></td>
+      <td role="cell" data-label="Meaning">Only a root token can make a token without a parent.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">the parent token has too many children</code></td>
+      <td role="cell" data-label="Meaning">One token can have at most 10000 living children.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">batch tokens cannot create child tokens</code></td>
+      <td role="cell" data-label="Meaning">Use a <code class="language-plaintext highlighter-rouge">service</code> token for this.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="end-a-token">End a token</h2>
+
+<p>End a token as soon as it is no longer needed, and at once if somebody else may have seen it. This is called <a href="../glossary.html#revoke">revoking</a>.</p>
+
+<blockquote class="warning">
+  <p><strong>This cannot be undone, and it also ends every token that was made from it,</strong> and those made from these. Programs that use one of them stop working.</p>
+</blockquote>
+
+<p>If you signed in with a name and a password, <a href="sign-in.html#sign-out">sign out</a> with <code class="language-plaintext highlighter-rouge">sealward logout</code>. A root token is ended with <a href="../install/new-root-token.html#when-the-task-is-done"><code class="language-plaintext highlighter-rouge">sealward root-token revoke</code></a>. For every other token of your own:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -i -H @token-header.txt --request POST \
+  https://sealward.example.com:8200/v1/auth/token/revoke-self
+</code></pre></div></div>
+
+<p>The code 204 means that it is done. To check, ask for <code class="language-plaintext highlighter-rouge">lookup-self</code> again: you get 403.</p>
+
+<p>Another token, by its <a href="../glossary.html#accessor">accessor</a>, if a policy allows you to use <code class="language-plaintext highlighter-rouge">auth/token/revoke-accessor</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -i -H @token-header.txt \
+  --data '{"accessor": "THE-ACCESSOR"}' \
+  https://sealward.example.com:8200/v1/auth/token/revoke-accessor
+</code></pre></div></div>
+
+<blockquote class="warning">
+  <p><strong>This path ends any token whose accessor you know,</strong> not only tokens that you made. Allow it only to people who should have that power.</p>
+</blockquote>
+
+<p>The code 204 means that it is done. The code 200 with the warning <code class="language-plaintext highlighter-rouge">the token was already revoked, or no token has this accessor</code> means that there was nothing to end. Check that you wrote the accessor correctly.</p>
+
+<h2 id="the-accessor">The accessor</h2>
+
+<p>Each <code class="language-plaintext highlighter-rouge">service</code> token has an accessor. With it, somebody who is allowed to can look at the token, renew it or end it, but cannot use it in place of the token, or find out the token. When you make a token for a program, write down the accessor. You can then end the token later, even if you no longer have it.</p>
+
+<h2 id="two-kinds-of-tokens">Two kinds of tokens</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: service, batch" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader"> </th>
+      <th scope="col" role="columnheader"><code class="language-plaintext highlighter-rouge">service</code></th>
+      <th scope="col" role="columnheader"><code class="language-plaintext highlighter-rouge">batch</code></th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell">Kept by Sealward</td>
+      <td role="cell" data-label="service">Yes</td>
+      <td role="cell" data-label="batch">No, everything is in the token itself</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Longest life</td>
+      <td role="cell" data-label="service">32 days, or longer with a <code class="language-plaintext highlighter-rouge">period</code></td>
+      <td role="cell" data-label="batch">24 hours</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Can be renewed</td>
+      <td role="cell" data-label="service">Yes</td>
+      <td role="cell" data-label="batch">No</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Can be ended early</td>
+      <td role="cell" data-label="service">Yes</td>
+      <td role="cell" data-label="batch">No, only by ending its parent. Without a parent, not at all.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Has an accessor</td>
+      <td role="cell" data-label="service">Yes</td>
+      <td role="cell" data-label="batch">No</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Can make other tokens</td>
+      <td role="cell" data-label="service">Yes</td>
+      <td role="cell" data-label="batch">No</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Good for</td>
+      <td role="cell" data-label="service">Nearly everything</td>
+      <td role="cell" data-label="batch">Very many short tasks</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>If you are not sure, use <code class="language-plaintext highlighter-rouge">service</code>, the normal kind. You can end it at any time.</p>
+
+<h2 id="limits">Limits</h2>
+
+<ul>
+  <li>A cluster holds up to 100000 <code class="language-plaintext highlighter-rouge">service</code> tokens in the normal settings. New ones are refused when 90% is reached. Many forgotten tokens with a long life fill this up, which is one more reason for short times.</li>
+  <li>A token has at most 64 policies and 64 notes.</li>
+  <li>A program that sends a token that is not good, again and again, is slowed down with the code 429.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

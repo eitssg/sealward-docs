@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>How requests work</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html" aria-current="page">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html" aria-current="page">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="how-requests-work">How requests work</h1>
+
+<p>A program talks to Sealward over HTTPS. It sends a request with a <a href="../glossary.html#token">token</a>, and gets JSON back. This page explains the parts that all requests have in common. The page <a href="errors.html">errors and trying again</a> explains what to do when something goes wrong.</p>
+
+<p>Reading secrets and signing in an application do not work yet. Pages about them are coming in this guide. What is written here is true for all requests, so you can already build on it.</p>
+
+<h2 id="a-first-request">A first request</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -H @token-header.txt \
+  https://sealward.example.com:8200/v1/auth/token/lookup-self
+</code></pre></div></div>
+
+<p>The file <code class="language-plaintext highlighter-rouge">token-header.txt</code> holds the token in one line. <a href="../user/tokens.html#send-your-token-safely">Send your token safely</a> shows how to make it.</p>
+
+<h2 id="the-address">The address</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>https://sealward.example.com:8200/v1/auth/token/lookup-self
+        host and port            |  path
+</code></pre></div></div>
+
+<ul>
+  <li>Every path begins with <code class="language-plaintext highlighter-rouge">/v1/</code>. Without it the answer is 404 and <code class="language-plaintext highlighter-rouge">unsupported path</code>.</li>
+  <li>Send requests to the <code class="language-plaintext highlighter-rouge">api</code> <a href="../glossary.html#listener">listener</a>. A few paths, such as the one that seals a node, are only on the <code class="language-plaintext highlighter-rouge">admin</code> listener. On the wrong one you get 403 and <code class="language-plaintext highlighter-rouge">this route is not served on this listener</code>.</li>
+  <li>Send requests to the <a href="../glossary.html#active-node">active node</a>. A <a href="../glossary.html#standby-node">standby node</a> does not pass them on in this version. Your administrator normally gives you the address of a load balancer that knows which node is active.</li>
+  <li>Always check the certificate of the server. Give your HTTP library the certificate of your authority. Never switch the check off: a stranger could then read your token.</li>
+</ul>
+
+<p>Do not use <code class="language-plaintext highlighter-rouge">..</code> as a part of a path, and do not write a slash as <code class="language-plaintext highlighter-rouge">%2F</code>. Such requests are refused with 400. A double slash <code class="language-plaintext highlighter-rouge">//</code> and a part that is only <code class="language-plaintext highlighter-rouge">.</code> are removed before Sealward looks at the path. Do not rely on them.</p>
+
+<h2 id="methods">Methods</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Method, What it does" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Method</th>
+      <th scope="col" role="columnheader">What it does</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Method">GET</td>
+      <td role="cell" data-label="What it does">Read</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Method">LIST, or GET with <code class="language-plaintext highlighter-rouge">?list=true</code></td>
+      <td role="cell" data-label="What it does">List the names below a path</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Method">POST or PUT</td>
+      <td role="cell" data-label="What it does">Write, or start an action. Both mean the same.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Method">PATCH</td>
+      <td role="cell" data-label="What it does">Change a part</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Method">DELETE</td>
+      <td role="cell" data-label="What it does">Delete</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Method">HEAD</td>
+      <td role="cell" data-label="What it does">Like GET, without a body. Use it only for the health check, <code class="language-plaintext highlighter-rouge">/v1/sys/health</code>. Other paths answer 405.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>LIST is not a method that every HTTP library knows. Use <code class="language-plaintext highlighter-rouge">?list=true</code> if yours does not.</p>
+
+<p>A method that a path does not have is answered with 405 and <code class="language-plaintext highlighter-rouge">unsupported operation</code>. If the token may not use the path at all, the answer is 403 instead.</p>
+
+<h2 id="headers-to-send">Headers to send</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Header, When" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Header</th>
+      <th scope="col" role="columnheader">When</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Header"><code class="language-plaintext highlighter-rouge">X-Vault-Token: YOUR-TOKEN</code></td>
+      <td role="cell" data-label="When">With every request that needs a token. <code class="language-plaintext highlighter-rouge">Authorization: Bearer YOUR-TOKEN</code> works as well. Use one of the two. Two different tokens are refused with 400.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Header"><code class="language-plaintext highlighter-rouge">Content-Type: application/json</code></td>
+      <td role="cell" data-label="When">With a body</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Keep the token in the header. Never put it into the address: addresses end up in many logs.</p>
+
+<p>Some headers of the interface belong to parts that are not built yet:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">X-Vault-Wrap-TTL</code> is refused with 400.</li>
+  <li><code class="language-plaintext highlighter-rouge">X-Vault-Namespace</code> with a name other than <code class="language-plaintext highlighter-rouge">root</code> is refused with 403 on most paths.</li>
+  <li><code class="language-plaintext highlighter-rouge">X-Vault-Index</code> is refused with 412 on most paths.</li>
+</ul>
+
+<p>Leave them out.</p>
+
+<h2 id="the-body">The body</h2>
+
+<p>The body is one JSON object:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>{ "increment": "30m" }
+</code></pre></div></div>
+
+<ul>
+  <li>Lengths of time are whole seconds, <code class="language-plaintext highlighter-rouge">3600</code>, or a text such as <code class="language-plaintext highlighter-rouge">"30m"</code>, <code class="language-plaintext highlighter-rouge">"8h"</code>.</li>
+  <li>Do not compress the body. A <code class="language-plaintext highlighter-rouge">Content-Encoding</code> is refused with 415.</li>
+  <li>A name that stands twice in the address, <code class="language-plaintext highlighter-rouge">?list=true&amp;list=true</code>, is refused with 400.</li>
+</ul>
+
+<h2 id="the-answer">The answer</h2>
+
+<p>A successful answer has one of these codes:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Code, Meaning" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Code</th>
+      <th scope="col" role="columnheader">Meaning</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Code">200</td>
+      <td role="cell" data-label="Meaning">Done. The body holds the answer.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">202</td>
+      <td role="cell" data-label="Meaning">Accepted. The work goes on in the background.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">204</td>
+      <td role="cell" data-label="Meaning">Done. There is no body.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Do not test for 200 only. A write that has nothing to say answers with 204, and the same write answers with 200 when it has a warning.</p>
+
+<p>Most answers with a body have the same form:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>{
+  "request_id": "00000000-0000-0000-0000-000000000000",
+  "lease_id": "",
+  "renewable": false,
+  "lease_duration": 0,
+  "data": { "keys": ["default", "default-ceiling", "root"] },
+  "wrap_info": null,
+  "warnings": null,
+  "auth": null,
+  "mount_type": "system"
+}
+</code></pre></div></div>
+
+<div class="scroll stack" role="group" aria-label="Table: Name, Meaning" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Name</th>
+      <th scope="col" role="columnheader">Meaning</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">request_id</code></td>
+      <td role="cell" data-label="Meaning">The number of this request. Write it into your own log: an administrator can find the request with it in the audit log.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">data</code></td>
+      <td role="cell" data-label="Meaning">What you asked for</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">auth</code></td>
+      <td role="cell" data-label="Meaning">A new or renewed token, or <code class="language-plaintext highlighter-rouge">null</code></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">warnings</code></td>
+      <td role="cell" data-label="Meaning">A list of texts, or <code class="language-plaintext highlighter-rouge">null</code>. Write them to your log and read them.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">lease_id</code>, <code class="language-plaintext highlighter-rouge">renewable</code>, <code class="language-plaintext highlighter-rouge">lease_duration</code></td>
+      <td role="cell" data-label="Meaning">About a <a href="../glossary.html#lease">lease</a>, if the answer has one</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">mount_type</code></td>
+      <td role="cell" data-label="Meaning">The kind of the part that answered</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">wrap_info</code></td>
+      <td role="cell" data-label="Meaning">Always <code class="language-plaintext highlighter-rouge">null</code> in this version</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Some paths about the state of a node answer in a form of their own, without these names. <a href="../install/health.html">Is the server healthy?</a> shows them.</p>
+
+<p>When you get a token, it is in <code class="language-plaintext highlighter-rouge">auth</code>:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Name, Meaning" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Name</th>
+      <th scope="col" role="columnheader">Meaning</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">client_token</code></td>
+      <td role="cell" data-label="Meaning">The token</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">accessor</code></td>
+      <td role="cell" data-label="Meaning">Its <a href="../glossary.html#accessor">accessor</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">lease_duration</code></td>
+      <td role="cell" data-label="Meaning">How many seconds it lasts</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">renewable</code></td>
+      <td role="cell" data-label="Meaning">Whether it can be renewed</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">policies</code></td>
+      <td role="cell" data-label="Meaning">The names of its policies</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">token_type</code></td>
+      <td role="cell" data-label="Meaning"><code class="language-plaintext highlighter-rouge">service</code> or <code class="language-plaintext highlighter-rouge">batch</code></td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Ignore names that you do not know. Later versions may add some.</p>
+
+<p>No answer may be kept in a cache. Each one says so with <code class="language-plaintext highlighter-rouge">Cache-Control: no-store</code>.</p>
+
+<h2 id="limits">Limits</h2>
+
+<p>These are the normal values. An administrator can lower most of them.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: What, Limit, Answer if you go over it" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">What</th>
+      <th scope="col" role="columnheader">Limit</th>
+      <th scope="col" role="columnheader">Answer if you go over it</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="What">The address with its question part</td>
+      <td role="cell" data-label="Limit">8192 bytes</td>
+      <td role="cell" data-label="Answer if you go over it">414</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What">The header with the token</td>
+      <td role="cell" data-label="Limit">8192 bytes</td>
+      <td role="cell" data-label="Answer if you go over it">431</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What">All headers together</td>
+      <td role="cell" data-label="Limit">16384 bytes, 100 headers</td>
+      <td role="cell" data-label="Answer if you go over it">431 or 400</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What">The parts after <code class="language-plaintext highlighter-rouge">?</code></td>
+      <td role="cell" data-label="Limit">100</td>
+      <td role="cell" data-label="Answer if you go over it">400</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What">The body</td>
+      <td role="cell" data-label="Limit">32 MiB</td>
+      <td role="cell" data-label="Answer if you go over it">413</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What">The body of a request that ends tokens or leases, or that seals a node or makes it hand over its active role</td>
+      <td role="cell" data-label="Limit">1 MiB</td>
+      <td role="cell" data-label="Answer if you go over it">413</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What">Levels in the JSON</td>
+      <td role="cell" data-label="Limit">127</td>
+      <td role="cell" data-label="Answer if you go over it">400</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What">One text in the JSON</td>
+      <td role="cell" data-label="Limit">1048576 bytes</td>
+      <td role="cell" data-label="Answer if you go over it">400</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What">Members of one object, or entries of one list</td>
+      <td role="cell" data-label="Limit">10000</td>
+      <td role="cell" data-label="Answer if you go over it">400</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What">Time to send the body</td>
+      <td role="cell" data-label="Limit">30 seconds</td>
+      <td role="cell" data-label="Answer if you go over it">408</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What">Speed of the body</td>
+      <td role="cell" data-label="Limit">at least 1024 bytes a second, measured over 10 seconds</td>
+      <td role="cell" data-label="Answer if you go over it">408</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What">Time for a whole request</td>
+      <td role="cell" data-label="Limit">90 seconds</td>
+      <td role="cell" data-label="Answer if you go over it">503</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What">Connections from one address</td>
+      <td role="cell" data-label="Limit">128 on an <code class="language-plaintext highlighter-rouge">api</code> listener, 8 on <code class="language-plaintext highlighter-rouge">admin</code>, 4 on <code class="language-plaintext highlighter-rouge">diag</code></td>
+      <td role="cell" data-label="Answer if you go over it">The connection is closed</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>So a body that stops on its way is refused after about 10 seconds, not only after 30. Prepare the whole body before you begin to send it.</p>
+
+<p>A connection without a request is closed after 10 seconds. So your program must be ready to open a new one. Most HTTP libraries do this by themselves.</p>
+
+<h2 id="good-habits">Good habits</h2>
+
+<ul>
+  <li>Set a time limit for each request in your program, so that it does not wait for ever.</li>
+  <li>Renew the token long before it ends: see <a href="../user/tokens.html#get-more-time">get more time</a>.</li>
+  <li>End the token when your program stops, if it no longer needs it.</li>
+  <li>Do not write tokens, bodies or answers into logs.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

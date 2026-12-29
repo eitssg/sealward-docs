@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Errors and trying again</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html" aria-current="page">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html" aria-current="page">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="errors-and-trying-again">Errors and trying again</h1>
+
+<p>This page tells your program what an error means, when it may send a request again, and when it must not.</p>
+
+<h2 id="what-an-error-looks-like">What an error looks like</h2>
+
+<p>An error has a code from 400 to 599 and a body with one or more texts:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>{"errors":["permission denied"]}
+</code></pre></div></div>
+
+<p>Decide by the <strong>code</strong> first. Use the text for people and logs, and only where this page says so to tell two cases apart.</p>
+
+<h2 id="the-short-version">The short version</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Code, Meaning, Send it again?" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Code</th>
+      <th scope="col" role="columnheader">Meaning</th>
+      <th scope="col" role="columnheader">Send it again?</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Code">400</td>
+      <td role="cell" data-label="Meaning">The request is wrong.</td>
+      <td role="cell" data-label="Send it again?">No. Correct it.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">403</td>
+      <td role="cell" data-label="Meaning">Not allowed, or the token is not good.</td>
+      <td role="cell" data-label="Send it again?">No. Get a new token or ask your administrator.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">404</td>
+      <td role="cell" data-label="Meaning">There is nothing at this path.</td>
+      <td role="cell" data-label="Send it again?">No</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">405</td>
+      <td role="cell" data-label="Meaning">The path does not have this method, or no path has it.</td>
+      <td role="cell" data-label="Send it again?">No</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">408</td>
+      <td role="cell" data-label="Meaning">The body came too slowly.</td>
+      <td role="cell" data-label="Send it again?">Yes</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">412</td>
+      <td role="cell" data-label="Meaning">A header asks for something that is not built yet.</td>
+      <td role="cell" data-label="Send it again?">No. Leave out <code class="language-plaintext highlighter-rouge">X-Vault-Index</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">413, 414, 431</td>
+      <td role="cell" data-label="Meaning">The body, the address or a header is too large.</td>
+      <td role="cell" data-label="Send it again?">No. Make it smaller.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">415</td>
+      <td role="cell" data-label="Meaning">The body is compressed.</td>
+      <td role="cell" data-label="Send it again?">No. Send it as it is.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">429</td>
+      <td role="cell" data-label="Meaning">Too many requests.</td>
+      <td role="cell" data-label="Send it again?">Yes, after the time in <code class="language-plaintext highlighter-rouge">Retry-After</code></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">500</td>
+      <td role="cell" data-label="Meaning">An error in the server, or an answer that could not be recorded.</td>
+      <td role="cell" data-label="Send it again?">Careful: see <a href="#code-500">below</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">501</td>
+      <td role="cell" data-label="Meaning">The function is not built yet.</td>
+      <td role="cell" data-label="Send it again?">No</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">503</td>
+      <td role="cell" data-label="Meaning">The server cannot do it now.</td>
+      <td role="cell" data-label="Send it again?">Yes, after a pause. For a write, see <a href="#writes-with-an-unknown-result">below</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Code">No answer</td>
+      <td role="cell" data-label="Meaning">The connection was closed or the time was over.</td>
+      <td role="cell" data-label="Send it again?">Reads: yes. Writes: see <a href="#writes-with-an-unknown-result">below</a>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="how-to-try-again">How to try again</h2>
+
+<ol>
+  <li>If the answer has the header <code class="language-plaintext highlighter-rouge">Retry-After</code>, wait at least that many seconds.</li>
+  <li>If not, a good start is half a second. Double the time after each failure, up to about 30 seconds.</li>
+  <li>Add a random part to each pause. If many programs wait for exactly the same time, they all come back at once.</li>
+  <li>Give up after a limit that suits your program, and tell a person.</li>
+</ol>
+
+<p>Never try again in a loop without a pause.</p>
+
+<h2 id="code-403">Code 403</h2>
+
+<p>The text is nearly always <code class="language-plaintext highlighter-rouge">permission denied</code>. It does not say which of these is true:</p>
+
+<ul>
+  <li>there was no token in the request,</li>
+  <li>the token is unknown, was mistyped, has ended or was revoked,</li>
+  <li>no policy of the token allows this path with this method,</li>
+  <li>there is nothing at this path, and the token may not know that.</li>
+</ul>
+
+<p>To find the cause, ask for <code class="language-plaintext highlighter-rouge">/v1/auth/token/lookup-self</code> with the same token. If the answer is 200, the token is good and a <a href="../user/policies.html">policy</a> is missing. If it is 403 too, the token has most likely ended.</p>
+
+<blockquote class="warning">
+  <p><strong>Do not repeat a request that got 403.</strong> Requests with a token that is not good are counted. After about 50 at once from one address, or more than 10 a second for a longer time, that address gets 429 for a while. Other programs behind the same address are then slowed down as well when their tokens are not good.</p>
+</blockquote>
+
+<p>One other text can come with 403: <code class="language-plaintext highlighter-rouge">this route is not served on this listener</code>. The request went to the wrong <a href="../glossary.html#listener">listener</a>.</p>
+
+<h2 id="code-429">Code 429</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Text, Meaning" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Text</th>
+      <th scope="col" role="columnheader">Meaning</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">too many requests; try again later</code></td>
+      <td role="cell" data-label="Meaning">Too many requests without a good token from your address, or too many at the same time</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">rate limit quota exceeded</code></td>
+      <td role="cell" data-label="Meaning">Too many changes in a short time</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>There is a <code class="language-plaintext highlighter-rouge">Retry-After</code> header. Wait that long.</p>
+
+<p>The health check uses 429 with a different meaning: the node is on standby. See <a href="../install/health.html">Is the server healthy?</a></p>
+
+<h2 id="code-503">Code 503</h2>
+
+<p>In most cases nothing was done. Where that is not certain, the table says so.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Text, Meaning, What helps" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Text</th>
+      <th scope="col" role="columnheader">Meaning</th>
+      <th scope="col" role="columnheader">What helps</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">Vault is sealed</code></td>
+      <td role="cell" data-label="Meaning">The node is locked, or it is still starting.</td>
+      <td role="cell" data-label="What helps">Wait a few seconds. If it stays so, key holders must unseal it.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">Vault is not initialized</code></td>
+      <td role="cell" data-label="Meaning">The cluster is not set up.</td>
+      <td role="cell" data-label="What helps">The first setup</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">Vault is not ready</code>, <code class="language-plaintext highlighter-rouge">not ready, retry</code></td>
+      <td role="cell" data-label="Meaning">The node has just started or is catching up.</td>
+      <td role="cell" data-label="What helps">Wait a few seconds</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">Restore clean-up running. Tokens from before the restore do not work. Sign in again when the clean-up is done.</code></td>
+      <td role="cell" data-label="Meaning">The storage was <a href="../install/restore-storage.html">restored from a backup</a>. Your old token has ended or is ending.</td>
+      <td role="cell" data-label="What helps">Wait. Then you need a new token.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">Sign-in is closed after a restore until an administrator has checked the accounts. Your password was not looked at.</code></td>
+      <td role="cell" data-label="Meaning">The clean-up after a restore is done, but nobody can sign in yet.</td>
+      <td role="cell" data-label="What helps">Trying again soon does not help. Wait until the administrator has <a href="../install/restore-storage.html#7-open-the-sign-in">opened the sign-in</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">request forwarding is not available</code></td>
+      <td role="cell" data-label="Meaning">This is a <a href="../glossary.html#standby-node">standby node</a>.</td>
+      <td role="cell" data-label="What helps">Send the request to the active node</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">server is busy</code></td>
+      <td role="cell" data-label="Meaning">Too much work at the moment</td>
+      <td role="cell" data-label="What helps">Wait for the time in <code class="language-plaintext highlighter-rouge">Retry-After</code></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">request took too long</code></td>
+      <td role="cell" data-label="Meaning">The time for the request was over.</td>
+      <td role="cell" data-label="What helps">For a write, treat the result as <a href="#writes-with-an-unknown-result">unknown</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">storage unavailable</code></td>
+      <td role="cell" data-label="Meaning">The storage does not answer.</td>
+      <td role="cell" data-label="What helps">Wait. For a write, read first to be sure. Tell the administrator if it lasts.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">audit system internal error</code></td>
+      <td role="cell" data-label="Meaning">The request could not be recorded, so it was not done.</td>
+      <td role="cell" data-label="What helps">Wait for the time in <code class="language-plaintext highlighter-rouge">Retry-After</code>. If it lasts, the administrator must look at the <a href="../install/audit-device.html">audit log</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">mount changed, retry</code></td>
+      <td role="cell" data-label="Meaning">This part of the server was being changed.</td>
+      <td role="cell" data-label="What helps">Try again</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">mount unavailable</code></td>
+      <td role="cell" data-label="Meaning">This part of the server has failed.</td>
+      <td role="cell" data-label="What helps">Tell the administrator</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><strong><code class="language-plaintext highlighter-rouge">outcome unknown: the write may have been stored; read before you retry</code></strong></td>
+      <td role="cell" data-label="Meaning"><strong>The write may have been done.</strong></td>
+      <td role="cell" data-label="What helps">See <a href="#writes-with-an-unknown-result">below</a></td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The word “Vault” in some texts is a fixed part of the interface. It means Sealward.</p>
+
+<h2 id="code-500">Code 500</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Text, Meaning, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Text</th>
+      <th scope="col" role="columnheader">Meaning</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">audit system internal error</code></td>
+      <td role="cell" data-label="Meaning"><strong>The request was done,</strong> but the answer could not be recorded, so Sealward does not show it.</td>
+      <td role="cell" data-label="What to do">Do not simply send a write again. Read first what the state is.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">internal error</code></td>
+      <td role="cell" data-label="Meaning">An error in the server</td>
+      <td role="cell" data-label="What to do">For a write, read first. Tell the administrator if it happens again.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The same text <code class="language-plaintext highlighter-rouge">audit system internal error</code> comes with 503 and with 500. Only the code tells you whether the request was done:</p>
+
+<ul>
+  <li><strong>503:</strong> it was not done. You may send it again.</li>
+  <li><strong>500:</strong> it was done.</li>
+</ul>
+
+<p>If you made a token and got 500, the token exists, but you cannot see it. Make another one. The first ends by itself when its time is over, which is one more reason to choose short times.</p>
+
+<h2 id="writes-with-an-unknown-result">Writes with an unknown result</h2>
+
+<p>After some errors nobody can say whether a write was done:</p>
+
+<ul>
+  <li>your program got no answer,</li>
+  <li>code 503 with the text <code class="language-plaintext highlighter-rouge">outcome unknown: the write may have been stored; read before you retry</code>,</li>
+  <li>code 503 with the text <code class="language-plaintext highlighter-rouge">request took too long</code>,</li>
+  <li>code 500.</li>
+</ul>
+
+<p>Do this:</p>
+
+<ol>
+  <li>Read the thing that you wanted to change.</li>
+  <li>If it is as you want it, you are done.</li>
+  <li>If not, write again.</li>
+</ol>
+
+<p>Some requests can be sent again without reading first, because doing them twice has the same result as doing them once: reading, writing a policy with the same text, deleting a policy, and ending a token. If you end a token twice, the second answer is an error or a warning, but the token is ended.</p>
+
+<p>Making a token is different. Each request makes a new one.</p>
+
+<h2 id="code-400">Code 400</h2>
+
+<p>The text says what is wrong with the request. Common ones:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Text, Meaning" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Text</th>
+      <th scope="col" role="columnheader">Meaning</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">bad request</code></td>
+      <td role="cell" data-label="Meaning">The address, a header or the form of the request is not allowed. Look for <code class="language-plaintext highlighter-rouge">..</code> or <code class="language-plaintext highlighter-rouge">%2F</code> in the path, or two different tokens in the headers.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">duplicate parameter in query string</code></td>
+      <td role="cell" data-label="Meaning">A name stands twice after <code class="language-plaintext highlighter-rouge">?</code> in the address.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">error parsing JSON</code></td>
+      <td role="cell" data-label="Meaning">The body is not good JSON.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">response wrapping is not available yet; the request was not served</code></td>
+      <td role="cell" data-label="Meaning">Leave out the header <code class="language-plaintext highlighter-rouge">X-Vault-Wrap-TTL</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">the namespace header is repeated</code></td>
+      <td role="cell" data-label="Meaning">Leave out the header <code class="language-plaintext highlighter-rouge">X-Vault-Namespace</code>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Texts about tokens are on the page <a href="../user/tokens.html#make-a-token-for-a-task">tokens explained</a>, those about policies on the page <a href="../user/policies.html#if-a-policy-is-refused">policies explained</a>.</p>
+
+<h2 id="tell-the-administrator">Tell the administrator</h2>
+
+<p>When you report an error, give the time, the path, the code, the text, and the <code class="language-plaintext highlighter-rouge">request_id</code> if there was one. Never send your token.</p>
+
+</main>
+</div>
+</body>
+</html>

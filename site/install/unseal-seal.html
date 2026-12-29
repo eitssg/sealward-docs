@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Unseal, seal and look at the state</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html" aria-current="page">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html" aria-current="page">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="unseal-seal-and-look-at-the-state">Unseal, seal and look at the state</h1>
+
+<blockquote class="warning">
+  <p><strong>Draft.</strong> The commands on this page are built, but nobody has followed the page from beginning to end yet. There is no release so far, so use test data only.</p>
+</blockquote>
+
+<p>A <a href="../glossary.html#node">node</a> is locked after every start. To <a href="../glossary.html#unseal">unseal</a> it, several <a href="../glossary.html#key-holder">key holders</a> each give one <a href="../glossary.html#share">share</a>. To <a href="../glossary.html#seal">seal</a> it means to lock it again. Each node is unsealed and sealed on its own.</p>
+
+<p>Two kinds of people do this:</p>
+
+<ul>
+  <li><strong>Key holders</strong> unseal the node, normally from their own computers. Each has a login of their own on the node, best one that can only give a share, and never with <code class="language-plaintext highlighter-rouge">sudo</code> rights.</li>
+  <li><strong>The administrator</strong> seals the node, on the node itself. This one person has full <code class="language-plaintext highlighter-rouge">sudo</code> rights. The commands for it begin with <code class="language-plaintext highlighter-rouge">sudo -u sealward</code>, because they use the socket file of the <code class="language-plaintext highlighter-rouge">admin</code> listener, which answers only the <a href="requirements.html#linux-and-a-user-account">service account</a>. The administrator can also be one of the key holders.</li>
+</ul>
+
+<blockquote class="warning">
+  <p><strong>Do not give key holders <code class="language-plaintext highlighter-rouge">sudo</code> rights.</strong> They do not need them, and whoever may use <code class="language-plaintext highlighter-rouge">sudo</code> freely controls the whole computer.</p>
+</blockquote>
+
+<h2 id="look-at-the-state">Look at the state</h2>
+
+<p>Ask from any computer that reaches the node, at the address that applications use:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward status --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">ca.pem</code> is the certificate of the <a href="certificates.html#which-file-goes-where">authority for users</a>. If you have several nodes, use the name of the one that you mean, not an address that they share.</p>
+
+<p>This needs no token and changes nothing. The first line says how things are:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, Meaning, Exit code" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">Meaning</th>
+      <th scope="col" role="columnheader">Exit code</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server is ready. This node is the active one.</code></td>
+      <td role="cell" data-label="Meaning">All is well.</td>
+      <td role="cell" data-label="Exit code">0</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server is unlocked. This node is on standby: it takes over when no node is active.</code></td>
+      <td role="cell" data-label="Meaning">All is well, if another node is active. Right after an unseal, wait some seconds and look again. A <a href="new-node.html">new node, or one that lost its state folder</a>, says this also while it still waits and serves nothing: its <a href="health.html">health</a> is 429 only when it is ready.</td>
+      <td role="cell" data-label="Exit code">0</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server is locked: applications get no secrets from it.</code></td>
+      <td role="cell" data-label="Meaning">It must be unsealed. The next line says how many shares have been given.</td>
+      <td role="cell" data-label="Exit code">5</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server is not set up yet.</code> and <code class="language-plaintext highlighter-rouge">If it was set up before, do not set it up again: look at the log of the node.</code></td>
+      <td role="cell" data-label="Meaning">A new server: do the <a href="first-setup.html">first setup</a>. <strong>If it was set up before, never do that.</strong> The storage may be empty, or its address wrong: look at the <a href="service.html#check">messages of the node</a>.</td>
+      <td role="cell" data-label="Exit code">5</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>On the node itself you can also use <code class="language-plaintext highlighter-rouge">--address https://127.0.0.1:8210</code>.</p>
+
+<h2 id="unseal-a-node">Unseal a node</h2>
+
+<h3 id="what-you-need">What you need</h3>
+
+<ul>
+  <li>As many key holders as the <a href="../glossary.html#threshold">threshold</a> says, for example two of three. They must be there at the same time: <strong>between two shares there may be at most 60 seconds.</strong> After a longer pause Sealward forgets the shares that were given.</li>
+  <li>For each of them, <a href="#make-a-login-for-each-key-holder">a login on the node</a> that was made and tried before.</li>
+  <li>For each of them, a computer of their own with Linux (<a href="requirements.html#linux-and-a-user-account">other systems</a> are not ready yet) and the programs <code class="language-plaintext highlighter-rouge">sealward</code> and <code class="language-plaintext highlighter-rouge">ssh</code>, their private key, their file <code class="language-plaintext highlighter-rouge">NAME.sealward.json</code> from the <a href="first-setup.html">first setup</a>, and the <a href="certificates.html#which-file-goes-where"><code class="language-plaintext highlighter-rouge">ca.pem</code> for users</a>.</li>
+  <li>On the node, a running <code class="language-plaintext highlighter-rouge">ssh</code> server that lets these logins in.</li>
+  <li>In the configuration file, the second <code class="language-plaintext highlighter-rouge">api</code> listener on <code class="language-plaintext highlighter-rouge">127.0.0.1:8210</code> from the <a href="configuration-file.html#a-small-file-to-start-from">small file to start from</a>.</li>
+</ul>
+
+<h3 id="before-you-give-your-share">Before you give your share</h3>
+
+<p>These rules are for every key holder:</p>
+
+<ul>
+  <li><strong>First call the person who asks you, at a number that you already know.</strong> Never unseal because of a message.</li>
+  <li><strong>Never hand over your private key, your share or your login,</strong> also not to the administrator. The one exception is when you leave: then you seal your key into an envelope <a href="replace-key-holder.html#the-old-keys-in-the-safe">for the safe</a> yourself, in person and in front of two people whom you know. Never do it because of a call or a message, and never send the key.</li>
+  <li><strong>Do not unseal a node that you suspect.</strong> Whoever controls the computer at that moment can take the shares that are given, and with enough of them all data. If somebody may have broken in, the computer must be set up again from nothing first.</li>
+</ul>
+
+<p>Unseal shares cannot be replaced in this version.</p>
+
+<h3 id="make-a-login-for-each-key-holder">Make a login for each key holder</h3>
+
+<p>This login can do one thing only: give a share to this node. It has no password and gives no command line. <strong>For a person outside your team it is a must. We recommend it for every key holder.</strong> Make it when you set the node up and leave it there. In an emergency there is no time to make it and to check it calmly.</p>
+
+<ol>
+  <li>
+    <p>Each key holder makes a key for <code class="language-plaintext highlighter-rouge">ssh</code> on their own computer, with a passphrase. It is another key than the private key from the first setup. Here for Ben:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>ssh-keygen -t ed25519 -C ben -f ~/.ssh/sealward-node
+</code></pre></div>    </div>
+
+    <p>Ben sends only the file <code class="language-plaintext highlighter-rouge">sealward-node.pub</code> to the administrator. Both compare the fingerprint that the command showed, by telephone.</p>
+  </li>
+  <li>
+    <p>The administrator makes the login on the node, in the folder with <code class="language-plaintext highlighter-rouge">ca.pem</code>:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo useradd --create-home ben
+sudo install -m 0644 -o ben -g ben ca.pem ~ben/ca.pem
+sudo install -d -m 0700 -o ben -g ben ~ben/.ssh
+sudo install -m 0600 -o ben -g ben /dev/null ~ben/.ssh/authorized_keys
+sudoedit ~ben/.ssh/authorized_keys
+</code></pre></div>    </div>
+
+    <p>The commands fit a Linux on which each new user gets a group with the same name. Do not give the login a password.</p>
+  </li>
+  <li>
+    <p>The last command opens a file. Write <strong>one single line</strong> into it: first the text below, then a space, then the whole content of <code class="language-plaintext highlighter-rouge">sealward-node.pub</code>, which begins with <code class="language-plaintext highlighter-rouge">ssh-ed25519</code>:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>restrict,command="/usr/local/bin/sealward unseal --share-stdin --address https://127.0.0.1:8210 --ca-file ca.pem"
+</code></pre></div>    </div>
+
+    <p>Whatever Ben asks for with this key, the node runs only this command.</p>
+  </li>
+</ol>
+
+<h3 id="try-the-connection-once">Try the connection once</h3>
+
+<p>Do this in a quiet hour, without a share. Each key holder runs this on their own computer, with their own login and the name of the node:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>ssh -T -a -x -i ~/.ssh/sealward-node -l ben sealward.example.com &lt; /dev/null
+</code></pre></div></div>
+
+<p>The first time, <code class="language-plaintext highlighter-rouge">ssh</code> shows the fingerprint of the computer and asks whether to go on. <strong>Compare it by telephone with the administrator before you type <code class="language-plaintext highlighter-rouge">yes</code>.</strong> Otherwise your share could go to a computer that only pretends to be the node. The administrator sees the fingerprint on the node, here for the usual kind of key:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+</code></pre></div></div>
+
+<p>One of these two answers shows that the way works. Nothing was given:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">The server is already unlocked. No share is needed.</code></li>
+  <li><code class="language-plaintext highlighter-rouge">The value is empty.</code>, if the node is locked.</li>
+</ul>
+
+<h3 id="steps">Steps</h3>
+
+<p>In this way <strong>your private key never leaves your own computer.</strong> You open your share there, and only the share travels through the encrypted <code class="language-plaintext highlighter-rouge">ssh</code> connection to the node.</p>
+
+<ol>
+  <li>All key holders call each other, so that they can give their shares shortly one after the other. Type the command, but do not start it yet.</li>
+  <li>
+    <p>The first key holder runs this on their own computer, in the folder with their two files, with their own name and the name of the node:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward custodian open --item unseal-share \
+  --holder-file ben.sealward.json --key-file ben-key.pem \
+  --to-pipe |
+ssh -T -a -x -o StrictHostKeyChecking=yes \
+  -i ~/.ssh/sealward-node -l ben sealward.example.com \
+  sealward unseal --share-stdin \
+  --address https://127.0.0.1:8210 --ca-file ca.pem
+</code></pre></div>    </div>
+
+    <p>Do not leave out the options of <code class="language-plaintext highlighter-rouge">ssh</code>. <code class="language-plaintext highlighter-rouge">-T</code> keeps the share off your screen, <code class="language-plaintext highlighter-rouge">-a</code> and <code class="language-plaintext highlighter-rouge">-x</code> give the node no access to your own computer, and <code class="language-plaintext highlighter-rouge">StrictHostKeyChecking=yes</code> stops at once if the node is unknown or its key has changed.</p>
+
+    <p>Type <code class="language-plaintext highlighter-rouge">https://127.0.0.1:8210</code> exactly so. It means the node itself, because the last part of the command runs there. If <code class="language-plaintext highlighter-rouge">ssh</code> asks for a passphrase, it is the one of your <code class="language-plaintext highlighter-rouge">ssh</code> key.</p>
+  </li>
+  <li>
+    <p>The tool answers, for example:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Share taken: 1 of the 2 needed.
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>The next key holder does the same on their own computer, within 60 seconds. When enough shares are in, the tool says:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Success! The server is unlocked.
+</code></pre></div>    </div>
+  </li>
+  <li><a href="#look-at-the-state">Look at the state</a> again.</li>
+</ol>
+
+<p><strong>If the connection breaks before you see an answer,</strong> your share may have been taken all the same. First <a href="#look-at-the-state">look at the state</a>: it shows how many shares are in. Only then decide whether to give it again. A share that is given twice is refused and does no harm.</p>
+
+<p>If you have several nodes, do the same for each of them. <strong>If all of them were stopped, begin with one that ran before,</strong> not with a new one: a <a href="new-node.html">new node</a> serves nothing until another node is active.</p>
+
+<p>The share is readable for a moment in the memory of your computer and of the node. So use only a computer that you trust. Do not write the share into a file, and never send it by e-mail or in a chat.</p>
+
+<h3 id="if-you-cannot-use-your-own-computer">If you cannot use your own computer</h3>
+
+<p>This is the second choice. You bring your private key to the node and open your share there. It needs a login with a command line, here Chi’s; the login that can only give a share is not enough.</p>
+
+<blockquote class="warning">
+  <p><strong>Your private key then passes through the memory of the node.</strong> Whoever controls the node at that moment can take the key, and with it everything in your file, not only this one share.</p>
+</blockquote>
+
+<ol>
+  <li>Bring an encrypted stick of your own with your private key, your file <code class="language-plaintext highlighter-rouge">NAME.sealward.json</code> and <code class="language-plaintext highlighter-rouge">ca.pem</code>.</li>
+  <li>
+    <p>Sign in on the node with your own login, open a terminal in the folder of the stick, and run this with your own name:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward unseal --address https://127.0.0.1:8210 --ca-file ca.pem \
+  --holder-file chi.sealward.json --key-stdin &lt; chi-key.pem
+</code></pre></div>    </div>
+  </li>
+  <li>Take the stick away and sign out. No private key stays on the node.</li>
+</ol>
+
+<p>If the node turns out to have been under foreign control, treat a private key that was used there as stolen, and read the next part.</p>
+
+<h3 id="if-a-private-key-is-lost">If a private key is lost</h3>
+
+<p>The cluster goes on running, but it bears fewer further losses. <strong>This version cannot replace the unseal key of a person, and there is no built-in way to move the data to another cluster.</strong> What you can do is keep the other keys safe.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Key holders, Needed to unseal, After one lost key, the data is lost with" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Key holders</th>
+      <th scope="col" role="columnheader">Needed to unseal</th>
+      <th scope="col" role="columnheader">After one lost key, the data is lost with</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Key holders">3</td>
+      <td role="cell" data-label="Needed to unseal">2</td>
+      <td role="cell" data-label="After one lost key, the data is lost with">1 more</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Key holders">4</td>
+      <td role="cell" data-label="Needed to unseal">3</td>
+      <td role="cell" data-label="After one lost key, the data is lost with">1 more</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Key holders">5</td>
+      <td role="cell" data-label="Needed to unseal">3</td>
+      <td role="cell" data-label="After one lost key, the data is lost with">2 more</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<ol>
+  <li>Look for the second copy of the lost key.</li>
+  <li>If there is none, <strong>every other key holder makes a second copy of their own private key today,</strong> and keeps it in another safe place.</li>
+  <li>Do not put any more data into this cluster that you cannot make again. Make sure that you could replace what is already in it.</li>
+</ol>
+
+<p>A backup of the storage does not help here. A cluster that is <a href="restore-storage.html">restored from it</a> opens with the unseal shares from the time of the backup.</p>
+
+<p>If you do not know where the lost key is, somebody may have it. Then the next part is for you too.</p>
+
+<h3 id="if-a-private-key-is-stolen">If a private key is stolen</h3>
+
+<p>Act in the same way if a key only <em>may</em> be stolen. A stolen private key opens everything in the file of that person, <strong>also the unseal share. That old share stays valid for as long as the cluster exists.</strong> It cannot be replaced or blocked in this version, and new recovery shares do not change that.</p>
+
+<p><strong>If the person also holds a recovery share, replace the recovery shares now.</strong> The stolen key opens that one too, and it is the one that can be replaced. The person needs a new key for it. See <a href="replace-key-holder.html#replace-holders-of-recovery-shares">replace holders of recovery shares</a>.</p>
+
+<ul>
+  <li><strong>Fewer stolen keys than the threshold:</strong> they do not open anything by themselves. But every further stolen key counts. Find out how the key was stolen, and protect the others better. If the person has no other copy, the key is lost for you too: do the steps <a href="#if-a-private-key-is-lost">above</a>.</li>
+  <li><strong>As many as the threshold, or more:</strong> treat all secrets as known to the thief. Set up a new cluster with new keys, and put <strong>new</strong> secrets into it. Change every old secret in the place where it is used, for example the password in the database itself. Do not take the old values with you. Restoring a backup does not help either: it opens with the stolen shares.</li>
+</ul>
+
+<p>If you do not know how many were stolen, assume the second case.</p>
+
+<h3 id="put-a-new-person-in-the-place-of-a-lost-one">Put a new person in the place of a lost one</h3>
+
+<p>Today this works <strong>for the recovery shares only</strong>. The steps, and what to do when somebody leaves, are on the page <a href="replace-key-holder.html">when a key holder leaves, or a key is lost</a>.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: After the change" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader"> </th>
+      <th scope="col" role="columnheader">After the change</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell">Make a new root token</td>
+      <td role="cell" data-label="After the change">The new person can help. The old recovery share no longer counts.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Unseal a node</td>
+      <td role="cell" data-label="After the change">The new person cannot help.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">A lost or stolen unseal share</td>
+      <td role="cell" data-label="After the change">Nothing changes. A stolen one stays valid.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">How many more unseal keys may be lost</td>
+      <td role="cell" data-label="After the change">As few as before the change.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>So the change does not replace the other steps: <strong>make second copies of the remaining keys now,</strong> and if enough keys to unseal may be stolen, <a href="#if-a-private-key-is-stolen">treat all secrets as known</a>.</p>
+
+<h3 id="begin-again">Begin again</h3>
+
+<p>If somebody was too late or made a mistake, wait a little more than 60 seconds. Sealward then forgets the earlier shares when the next one is given. Somebody with a command line on the node can also drop them at once. This gives no share:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward unseal --reset --address https://127.0.0.1:8210 --ca-file ca.pem
+</code></pre></div></div>
+
+<h3 id="if-it-does-not-work">If it does not work</h3>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">more than 60 seconds passed since the last share</code></td>
+      <td role="cell" data-label="What to do">Your share was taken and counts as the first one. The others give theirs again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This share was not accepted: it was already given, it is damaged, or it belongs to another server.</code></td>
+      <td role="cell" data-label="What to do">If you gave it before, let the next person go on. If not, check that you use the file of this cluster.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">One of the shares was wrong, so the server dropped them all.</code></td>
+      <td role="cell" data-label="What to do">Everybody begins again, one after the other. If it happens again, let each person check their file with <code class="language-plaintext highlighter-rouge">custodian open --check</code>, as in the <a href="first-setup.html#6-everybody-checks">first setup</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This share was made for a different key than the one you gave.</code></td>
+      <td role="cell" data-label="What to do">The private key does not belong to this file.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Your share is not the cause: the server has a problem of its own and stayed locked.</code></td>
+      <td role="cell" data-label="What to do">Do not give shares again now. Let the administrator read the messages of the node. Often <a href="stop-restart.html#if-the-unseal-is-refused">a safety setting was changed</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server takes no share from here now.</code></td>
+      <td role="cell" data-label="What to do">The tool advises the socket file, but key holders cannot use it. There are three usual causes. Somebody began to give shares over the socket file: wait 60 seconds and begin again. Or your address is not in <a href="configuration-file.html#from-where-shares-are-accepted"><code class="language-plaintext highlighter-rouge">unseal_allowed_sources</code></a>: use <code class="language-plaintext highlighter-rouge">https://127.0.0.1:8210</code> as shown. Or this setting is missing on the listener, and there were several wrong shares: then Sealward takes no more from the same address for up to an hour, and all key holders have the same address there. Find out which share was wrong before you go on. If nobody of you gave a wrong one, see <a href="#if-the-unseal-fails-again-and-again">below</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">A share is given only on the server itself, never over the network.</code></td>
+      <td role="cell" data-label="What to do">Write the address as <code class="language-plaintext highlighter-rouge">https://127.0.0.1:8210</code>, not with a name, and let <code class="language-plaintext highlighter-rouge">sealward unseal</code> run on the node, as shown.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The value is empty.</code></td>
+      <td role="cell" data-label="What to do">Your share was not opened. The message of the first half of the command, above this one, says why.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">ssh</code> says that the key of the computer is unknown or has changed</td>
+      <td role="cell" data-label="What to do">Stop. Nothing was given. Call the administrator and compare the fingerprint, as in <a href="#try-the-connection-once">try the connection once</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">ssh</code> says <code class="language-plaintext highlighter-rouge">Permission denied</code></td>
+      <td role="cell" data-label="What to do">Check the name of the login and the file after <code class="language-plaintext highlighter-rouge">-i</code>. The administrator checks the one line in <code class="language-plaintext highlighter-rouge">authorized_keys</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Could not connect to the server.</code></td>
+      <td role="cell" data-label="What to do">Check that the node runs and that the second <code class="language-plaintext highlighter-rouge">api</code> listener is in its configuration file.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The certificate of the server is not trusted.</code></td>
+      <td role="cell" data-label="What to do">Check that <code class="language-plaintext highlighter-rouge">ca.pem</code> is the one for users, and that the certificate of the node holds <a href="certificates.html#6-make-the-authority-and-the-certificate-for-users">the address 127.0.0.1</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The file can be read or changed by other users.</code></td>
+      <td role="cell" data-label="What to do">Close the file, for example with <code class="language-plaintext highlighter-rouge">chmod 600 chi-key.pem</code>. A shared folder and many sticks cannot store this. Then copy the file into a folder of your own on your own computer, and close the copy. For a private key on a stick you can also write <code class="language-plaintext highlighter-rouge">--key-stdin &lt; chi-key.pem</code> in place of <code class="language-plaintext highlighter-rouge">--key-file chi-key.pem</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The file belongs to another user.</code></td>
+      <td role="cell" data-label="What to do">Use your own login and your own files.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This server unlocks with its key file, not with shares.</code></td>
+      <td role="cell" data-label="What to do">Check the <a href="../glossary.html#key-file">key file</a> on the node, then start the node again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The request was sent but its result is not known.</code></td>
+      <td role="cell" data-label="What to do">Do not give the share again yet. First look at the state: it shows how many shares are in.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Give your private key too</code></td>
+      <td role="cell" data-label="What to do"><code class="language-plaintext highlighter-rouge">--key-file</code> with your private key is missing.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>If too few key holders can be found, the node stays locked. There is no way around it. Only if the cluster was just set up and nobody has used it yet, you can <a href="first-setup.html#take-back-a-setup-that-nobody-has-used">take the setup back</a> and do it again.</p>
+
+<h3 id="if-the-unseal-fails-again-and-again">If the unseal fails again and again</h3>
+
+<p>Every share is right, and still the server drops them all, or it refuses requests because there are too many (code 429). Then a program or a person on the node may be sending wrong shares or very many requests. They learn no secret in this way, but they can hold up the unseal for as long as they go on.</p>
+
+<ol>
+  <li><strong>All key holders stop.</strong> Nobody gives a share for now.</li>
+  <li>
+    <p>The administrator looks at who is signed in, and which programs talk to the port:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>who
+sudo ss -tnp 'dport = :8210'
+ps aux
+</code></pre></div>    </div>
+
+    <p>The second command shows only connections that are open at that moment, so repeat it a few times.</p>
+  </li>
+  <li>Do you know what it is and why it runs, for example a script of your own with a mistake? Stop it, wait a little more than a minute, and begin again.</li>
+  <li><strong>Do you not know it, or do you suspect that somebody has broken in? Then nobody unseals this node.</strong> Set the computer up again from nothing first.</li>
+</ol>
+
+<blockquote class="warning">
+  <p><strong>The socket file is not a good way around this.</strong> An unseal over the socket file cannot be disturbed from the port. But then <em>all</em> shares must go that way, and only the administrator with full <code class="language-plaintext highlighter-rouge">sudo</code> rights can use it. So every share passes through the hands of this one person, who could keep them and would then have enough to open all data. Do it only if all key holders accept that, and never on a node that you suspect.</p>
+</blockquote>
+
+<h2 id="seal-a-node">Seal a node</h2>
+
+<p>Seal a node when you must shut it at once, for example because you believe that somebody has broken in.</p>
+
+<blockquote class="warning">
+  <p><strong>Applications get no secrets from a sealed node</strong> until enough key holders have unsealed it. Sealing locks only this one node; the others go on answering. If you must close everything, see <a href="stop-restart.html#stop-all-nodes-in-an-emergency">stop all nodes in an emergency</a>.</p>
+</blockquote>
+
+<p>The administrator does this. It needs a token that may seal, such as a <a href="../glossary.html#root-token">root token</a>.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward seal --address unix:///run/sealward/admin.sock
+</code></pre></div></div>
+
+<p>The tool asks <code class="language-plaintext highlighter-rouge">Applications on this node stop getting secrets. Lock it? [y/N]</code>. After <code class="language-plaintext highlighter-rouge">y</code> it asks for the token. What you type is not shown. Never write the token into the command itself.</p>
+
+<p>The answer is <code class="language-plaintext highlighter-rouge">Success! the server is sealed.</code></p>
+
+<p><strong>If you have no such token, stop the node instead:</strong> <code class="language-plaintext highlighter-rouge">sudo systemctl stop sealward</code>. That locks it too, because the keys are only in its memory. This is also right if sealing fails and you are in a hurry.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server is already locked. Nothing was sent.</code></td>
+      <td role="cell" data-label="What to do">Nothing.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The token is wrong or has ended, or it may not lock the server.</code></td>
+      <td role="cell" data-label="What to do">Use another token, or stop the node. A root token ends after one hour.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server did not judge the token: it is not ready, and it may be locked already.</code></td>
+      <td role="cell" data-label="What to do">Look at the state.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The request was sent but its result is not known.</code></td>
+      <td role="cell" data-label="What to do">Look at the state before you try again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This socket answers only the user the server runs as</code></td>
+      <td role="cell" data-label="What to do">Begin the command with <code class="language-plaintext highlighter-rouge">sudo -u sealward</code>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+</main>
+</div>
+</body>
+</html>

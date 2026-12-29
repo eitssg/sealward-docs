@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The configuration file</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html" aria-current="page">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html" aria-current="page">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="the-configuration-file">The configuration file</h1>
+
+<p>A <a href="../glossary.html#node">node</a> reads one text file when it starts. The file says where the storage is, at which addresses the node answers, and how it is unsealed. This page shows a small file that you can start from, how to check it, and then every setting.</p>
+
+<p>Before you begin, <a href="prepare-computer.html">prepare the computer</a>, <a href="certificates.html">make the certificates</a> and <a href="prepare-storage.html">prepare the storage</a>.</p>
+
+<h2 id="a-small-file-to-start-from">A small file to start from</h2>
+
+<p>First make an empty file that already belongs to the service account and is closed to everybody else. Then open it with <code class="language-plaintext highlighter-rouge">sudoedit</code>, which keeps the owner:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo test ! -e /etc/sealward/sealward.conf &amp;&amp;
+sudo install -m 0600 -o sealward -g sealward /dev/null \
+  /etc/sealward/sealward.conf
+sudoedit /etc/sealward/sealward.conf
+</code></pre></div></div>
+
+<p>The first line makes sure that a file that is already there is not emptied. Write this into the file, with your own names, addresses and paths:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>cluster_name = "example"
+
+# Lets the holders of recovery shares make a new root token.
+enable_unauthenticated_access = ["generate-root"]
+
+# For applications and users.
+listener "tcp" {
+  purpose       = "api"
+  address       = "192.0.2.10:8200"
+  tls_cert_file = "/etc/sealward/server.crt"
+  tls_key_file  = "/etc/sealward/server.key"
+
+  # Shares for an unseal are accepted only from this computer itself.
+  unseal_allowed_sources = ["127.0.0.1/32", "::1/128"]
+}
+
+# For the administrator. Only the service account on this computer reaches it.
+listener "unix" {
+  purpose = "admin"
+  address = "/run/sealward/admin.sock"
+}
+
+# For the key holders, who unseal the node on this computer.
+listener "tcp" {
+  purpose       = "api"
+  address       = "127.0.0.1:8210"
+  tls_cert_file = "/etc/sealward/server.crt"
+  tls_key_file  = "/etc/sealward/server.key"
+
+  unseal_allowed_sources = ["127.0.0.1/32", "::1/128"]
+}
+
+storage "etcd" {
+  endpoints   = ["https://storage.example.com:2379"]
+  server_name = "storage.example.com"
+  ca_file     = "/etc/sealward/storage-ca.pem"
+  cert_file   = "/etc/sealward/storage.crt"
+  key_file    = "/etc/sealward/storage.key"
+}
+
+seal "shamir" {}
+</code></pre></div></div>
+
+<p>What the parts mean:</p>
+
+<ul>
+  <li><strong>listener</strong> is an address at which the node answers. You need one for <code class="language-plaintext highlighter-rouge">api</code> and one for <code class="language-plaintext highlighter-rouge">admin</code>. The second <code class="language-plaintext highlighter-rouge">api</code> listener, on <code class="language-plaintext highlighter-rouge">127.0.0.1</code>, can be reached only from this computer. With it, <a href="unseal-seal.html#unseal-a-node">key holders can unseal the node</a> with a normal login. Its certificate must also hold the address <code class="language-plaintext highlighter-rouge">127.0.0.1</code>, as in <a href="certificates.html#6-make-the-authority-and-the-certificate-for-users">make the certificates</a>.</li>
+  <li><strong>unseal_allowed_sources</strong> says from where shares are accepted. Keep it in both <code class="language-plaintext highlighter-rouge">api</code> listeners; see <a href="#from-where-shares-are-accepted">from where shares are accepted</a>.</li>
+  <li><strong>storage</strong> is the etcd database that keeps the encrypted data.</li>
+  <li><strong>seal</strong> says how the node is unlocked after a start. <code class="language-plaintext highlighter-rouge">shamir</code> is the normal way: several <a href="../glossary.html#key-holder">key holders</a> each bring a <a href="../glossary.html#share">share</a>.</li>
+</ul>
+
+<p>Keep this file, the keys and the certificates in <code class="language-plaintext highlighter-rouge">/etc/sealward</code>, and nothing else there. The <a href="audit-device.html#1-make-a-folder-on-every-node">audit log</a> must not lie in the same folder or in a folder below it.</p>
+
+<p>What you do not write has a safe normal value. Change a setting only when you have a reason.</p>
+
+<h2 id="protect-the-file">Protect the file</h2>
+
+<p>The node refuses a configuration file that others could read or change. The file must</p>
+
+<ul>
+  <li>belong to the <a href="requirements.html#linux-and-a-user-account">service account</a>,</li>
+  <li>have the mode <code class="language-plaintext highlighter-rouge">0600</code> or <code class="language-plaintext highlighter-rouge">0400</code>,</li>
+  <li>be a real file, not a link,</li>
+  <li>be at most 1 MiB large.</li>
+</ul>
+
+<p>If you made the file as shown above, this is already so. If you saved it in another way, it probably belongs to <code class="language-plaintext highlighter-rouge">root</code>, and the node says <code class="language-plaintext highlighter-rouge">the configuration file is not owned by the service account</code>. Then do this, for a service account with the name <code class="language-plaintext highlighter-rouge">sealward</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo chown sealward /etc/sealward/sealward.conf
+sudo chmod 0600 /etc/sealward/sealward.conf
+</code></pre></div></div>
+
+<p>Do the same for the certificate and key files. The file holds no password and no key, only the places of the files that do.</p>
+
+<h2 id="check-the-file">Check the file</h2>
+
+<p>The server program is called <code class="language-plaintext highlighter-rouge">vault-bin</code>. It can check the file without starting a node. Run it as the service account:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward vault-bin check-config /etc/sealward/sealward.conf
+</code></pre></div></div>
+
+<p>If the file is good, it prints:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>configuration ok
+</code></pre></div></div>
+
+<p>If not, it prints one line that begins with <code class="language-plaintext highlighter-rouge">sealward:</code> and says what is wrong, and for a mistake in the text also where:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward: unknown or unsupported setting (line 3, column 1)
+</code></pre></div></div>
+
+<blockquote class="warning">
+  <p><strong><code class="language-plaintext highlighter-rouge">configuration ok</code> is about the file only.</strong> The check does not open the certificates, the storage or the state folder, and it does not look at the memory of the computer. The node checks these when it starts. The check also does not see that a <a href="#settings-that-must-stay-the-same">safety setting has changed</a> since the first setup.</p>
+</blockquote>
+
+<p>When the file is good, go on with <a href="service.html">run Sealward as a service</a>.</p>
+
+<h2 id="change-a-setting-later">Change a setting later</h2>
+
+<p>A node reads the file only when it starts. To change a setting, or to use a new certificate, edit the file, check it, and <a href="stop-restart.html">restart the node</a>. A restarted node is sealed until it is unsealed again.</p>
+
+<h2 id="how-the-file-is-written">How the file is written</h2>
+
+<ul>
+  <li>One setting on a line: <code class="language-plaintext highlighter-rouge">name = value</code>.</li>
+  <li>A group of settings stands between <code class="language-plaintext highlighter-rouge">{</code> and <code class="language-plaintext highlighter-rouge">}</code>, with its kind and type before it: <code class="language-plaintext highlighter-rouge">listener "tcp" { ... }</code>.</li>
+  <li>Text stands between double quotes. Numbers, <code class="language-plaintext highlighter-rouge">true</code> and <code class="language-plaintext highlighter-rouge">false</code> do not. A list stands between <code class="language-plaintext highlighter-rouge">[</code> and <code class="language-plaintext highlighter-rouge">]</code>.</li>
+  <li>Everything after <code class="language-plaintext highlighter-rouge">#</code> or <code class="language-plaintext highlighter-rouge">//</code> on a line is a comment, and so is everything between <code class="language-plaintext highlighter-rouge">/*</code> and <code class="language-plaintext highlighter-rouge">*/</code>.</li>
+  <li>Each name may appear once in its group.</li>
+  <li>Variables and calculations are not possible.</li>
+</ul>
+
+<p>A name that the node does not know is an error, not a warning. So a spelling mistake can never switch a protection off without your noticing.</p>
+
+<h2 id="settings-at-the-top-of-the-file">Settings at the top of the file</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Setting, If you leave it out, What it does" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Setting</th>
+      <th scope="col" role="columnheader">If you leave it out</th>
+      <th scope="col" role="columnheader">What it does</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">cluster_name</code></td>
+      <td role="cell" data-label="If you leave it out">empty</td>
+      <td role="cell" data-label="What it does">A name for people. It is shown in the health answer.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">environment</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">production</code></td>
+      <td role="cell" data-label="What it does"><code class="language-plaintext highlighter-rouge">test</code>, <code class="language-plaintext highlighter-rouge">staging</code> or <code class="language-plaintext highlighter-rouge">production</code>. It is recorded at the first setup and must stay the same.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">profile</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">hardened</code></td>
+      <td role="cell" data-label="What it does">The set of safety rules. <code class="language-plaintext highlighter-rouge">dev</code> is for trying things out on one computer; see <a href="#the-dev-profile">below</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">flags</code></td>
+      <td role="cell" data-label="If you leave it out">none</td>
+      <td role="cell" data-label="What it does">A list of <a href="#unsafe-flags">unsafe flags</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">high_availability</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">true</code></td>
+      <td role="cell" data-label="What it does">Keeps the port after each <code class="language-plaintext highlighter-rouge">api</code> port free for later use.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">state_dir</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">/var/lib/sealward/state</code></td>
+      <td role="cell" data-label="What it does">The <a href="requirements.html#two-folders">state folder</a>. The path begins with <code class="language-plaintext highlighter-rouge">/</code>. It must be on a disk or volume that lasts. Do not change it later without need: with an empty folder the node <a href="new-node.html">waits like a new one</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">runtime_dir</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">/run/sealward</code></td>
+      <td role="cell" data-label="What it does">The run folder.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">product_prefix</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">rv/</code></td>
+      <td role="cell" data-label="What it does">How the names of all data in the storage begin. It ends with <code class="language-plaintext highlighter-rouge">/</code>. Do not change it after the first setup: the node would not find its data.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">log_level</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">info</code></td>
+      <td role="cell" data-label="What it does">How much the node prints: <code class="language-plaintext highlighter-rouge">trace</code>, <code class="language-plaintext highlighter-rouge">debug</code>, <code class="language-plaintext highlighter-rouge">info</code>, <code class="language-plaintext highlighter-rouge">warn</code> or <code class="language-plaintext highlighter-rouge">error</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">enable_unauthenticated_access</code></td>
+      <td role="cell" data-label="If you leave it out">none</td>
+      <td role="cell" data-label="What it does">A list of ceremonies that can begin without a token, on the <code class="language-plaintext highlighter-rouge">admin</code> socket file only. List <code class="language-plaintext highlighter-rouge">generate-root</code> from the start; see <a href="#a-way-back-to-a-root-token">below</a>. Leave out <code class="language-plaintext highlighter-rouge">rekey</code>: to <a href="replace-key-holder.html">replace recovery shares</a>, a root token is the safer way and needs no restart.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">disable_mlock</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td role="cell" data-label="What it does">Works only in the <code class="language-plaintext highlighter-rouge">dev</code> profile. It turns off the locking of memory.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">bootstrap_log</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">/var/lib/sealward/bootstrap.log</code></td>
+      <td role="cell" data-label="What it does">Only for finding a log of an early version. Leave it out.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h3 id="settings-that-must-stay-the-same">Settings that must stay the same</h3>
+
+<p><code class="language-plaintext highlighter-rouge">environment</code>, <code class="language-plaintext highlighter-rouge">profile</code> and those unsafe flags that matter for the setup are recorded at the first setup. If one of them differs later, the node cannot be unsealed:</p>
+
+<ul>
+  <li><strong>With key holders:</strong> the node starts, but the unseal is refused with the code 500 and <code class="language-plaintext highlighter-rouge">the posture of the configuration differs from the one recorded at init</code>. The node stays sealed. The answer does not say which setting it is; the messages that the node prints name it.</li>
+  <li><strong>With a key file:</strong> the node does not start. The line that it prints names the setting.</li>
+</ul>
+
+<blockquote class="warning">
+  <p><strong>Compare these settings before you restart a node.</strong> <code class="language-plaintext highlighter-rouge">check-config</code> does not see the difference, and the key holders would come for nothing.</p>
+</blockquote>
+
+<h3 id="a-way-back-to-a-root-token">A way back to a root token</h3>
+
+<p>A <a href="../glossary.html#root-token">root token</a> ends after one hour. When none is left, the holders of <a href="../glossary.html#recovery-share">recovery shares</a> can make a new one together. For that, the node must let them begin without a token:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>enable_unauthenticated_access = ["generate-root"]
+</code></pre></div></div>
+
+<p>This works only on the socket file of the <code class="language-plaintext highlighter-rouge">admin</code> listener, so it needs access to the computer, and enough recovery shares as well. Without this line, making a new root token needs a root token. You could still add the line later, but then you must restart the node, and it is locked until enough holders of unseal shares have unsealed it. If too few unseal keys are left, do not restart.</p>
+
+<p>Leave <code class="language-plaintext highlighter-rouge">generate-root</code> in this list: it works without a token only on the server’s own socket, still needs enough recovery shares, and is your way back when no root token is left; only <code class="language-plaintext highlighter-rouge">rekey</code> must be removed after use.</p>
+
+<p>The steps are on the page <a href="new-root-token.html">make a new root token</a>.</p>
+
+<p>A program that runs as the service account could also begin such a step. So before a holder enters a share, the holder and the person who began compare the code of the step (the <code class="language-plaintext highlighter-rouge">nonce</code>) in another way, for example on the telephone.</p>
+
+<h3 id="sizes-and-memory">Sizes and memory</h3>
+
+<div class="scroll wide" role="group" aria-label="Table: Setting, If you leave it out, Allowed, What it does" tabindex="0"><table>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>If you leave it out</th>
+      <th>Allowed</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">cache_max_bytes</code></td>
+      <td>268435456 (256 MiB)</td>
+      <td>1 MiB to 64 GiB</td>
+      <td>The most memory for the copy of the stored data.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">cache_max_entries</code></td>
+      <td>1000000</td>
+      <td>1000 to 100000000</td>
+      <td>The most entries in that copy.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">token_index_max_entries</code></td>
+      <td>100000</td>
+      <td>1000 to 100000000</td>
+      <td>How many tokens can exist at one time. No new tokens are made when 90% is reached.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">token_index_max_bytes</code></td>
+      <td>67108864 (64 MiB)</td>
+      <td>1 MiB to 64 GiB</td>
+      <td>The most memory for the list of tokens.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">token_dead_set_max_entries</code></td>
+      <td>300000</td>
+      <td>1000 to 1000000000</td>
+      <td>How many ended tokens the node remembers.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sealed_log_max_bytes</code></td>
+      <td>16777216 (16 MiB)</td>
+      <td>1 MiB to 256 MiB</td>
+      <td>The size of the <a href="../glossary.html#sealed-state-log">sealed-state log</a>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Sizes are written in bytes, as whole numbers.</p>
+
+<p>In a container with a memory limit the node checks at the start that the copy fits. It needs twice the sum of <code class="language-plaintext highlighter-rouge">cache_max_bytes</code> and 100 bytes for each of <code class="language-plaintext highlighter-rouge">cache_max_entries</code>, and 128 MiB more. For a small container, for example with 256 MiB, these values fit:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>cache_max_bytes             = 33554432
+cache_max_entries           = 100000
+token_index_max_entries     = 10000
+token_index_max_bytes       = 8388608
+token_dead_set_max_entries  = 30000
+</code></pre></div></div>
+
+<p><strong>Change these five settings together.</strong> All tokens, also the ended ones that the node remembers, must fit into the copy. So if you make only the copy smaller, or only a token value much larger, the node refuses the file, and <code class="language-plaintext highlighter-rouge">check-config</code> does too. The line begins with <code class="language-plaintext highlighter-rouge">token_dead_set_max_entries is</code> and names the largest value that fits. If it says <code class="language-plaintext highlighter-rouge">at most 0</code>, lower <code class="language-plaintext highlighter-rouge">token_index_max_entries</code> and <code class="language-plaintext highlighter-rouge">token_index_max_bytes</code> as well.</p>
+
+<h3 id="audit-settings">Audit settings</h3>
+
+<div class="scroll wide" role="group" aria-label="Table: Setting, If you leave it out, Allowed, What it does" tabindex="0"><table>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>If you leave it out</th>
+      <th>Allowed</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">audit_flush_max_lag_ms</code></td>
+      <td>5000</td>
+      <td>1000 to 10000</td>
+      <td>How many milliseconds an audit record may wait for the disk before the node refuses requests.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">audit_collector_gids</code></td>
+      <td>none</td>
+      <td>up to 16 group numbers from 1000</td>
+      <td>Groups that may be allowed to read an audit file.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The page <a href="audit-device.html">switch on the audit log</a> explains both.</p>
+
+<h2 id="the-storage">The storage</h2>
+
+<p>There is exactly one group <code class="language-plaintext highlighter-rouge">storage "etcd"</code>.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Setting, If you leave it out, What it does" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Setting</th>
+      <th scope="col" role="columnheader">If you leave it out</th>
+      <th scope="col" role="columnheader">What it does</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">endpoints</code></td>
+      <td role="cell" data-label="If you leave it out">required</td>
+      <td role="cell" data-label="What it does">A list of addresses. Each begins with <code class="language-plaintext highlighter-rouge">https://</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">server_name</code></td>
+      <td role="cell" data-label="If you leave it out">required</td>
+      <td role="cell" data-label="What it does">The name that the certificate of the storage must have.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">ca_file</code></td>
+      <td role="cell" data-label="If you leave it out">required</td>
+      <td role="cell" data-label="What it does">The certificate of the authority that signed the certificate of the storage.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">cert_file</code></td>
+      <td role="cell" data-label="If you leave it out">required</td>
+      <td role="cell" data-label="What it does">The certificate of this node.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">key_file</code></td>
+      <td role="cell" data-label="If you leave it out">required</td>
+      <td role="cell" data-label="What it does">The private key of that certificate.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">connect_timeout_secs</code></td>
+      <td role="cell" data-label="If you leave it out">5</td>
+      <td role="cell" data-label="What it does">Seconds to wait for a connection, 1 to 3600.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">request_timeout_secs</code></td>
+      <td role="cell" data-label="If you leave it out">10</td>
+      <td role="cell" data-label="What it does">Seconds to wait for an answer, 1 to 3600.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="the-seal">The seal</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Group, Setting, What it does" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Group</th>
+      <th scope="col" role="columnheader">Setting</th>
+      <th scope="col" role="columnheader">What it does</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Group"><code class="language-plaintext highlighter-rouge">seal "shamir"</code></td>
+      <td role="cell" data-label="Setting">none</td>
+      <td role="cell" data-label="What it does">The node is unsealed with shares. This is also what you get without a <code class="language-plaintext highlighter-rouge">seal</code> group.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Group"><code class="language-plaintext highlighter-rouge">seal "keyfile"</code></td>
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">key_file</code>, required</td>
+      <td role="cell" data-label="What it does">The node unseals itself with the key in this file. Only for test and staging systems.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<blockquote class="warning">
+  <p><strong>Choose the seal before the first setup.</strong> A node refuses to start when the seal in the file is not the seal of the cluster. Do not use a key file for real secrets: whoever can read the file can open the data. Sealward refuses it for a cluster whose <code class="language-plaintext highlighter-rouge">environment</code> is <code class="language-plaintext highlighter-rouge">production</code>.</p>
+</blockquote>
+
+<h2 id="the-listeners">The listeners</h2>
+
+<p>Each <code class="language-plaintext highlighter-rouge">listener</code> group is <code class="language-plaintext highlighter-rouge">"tcp"</code>, for a network address, or <code class="language-plaintext highlighter-rouge">"unix"</code>, for a socket file on the computer.</p>
+
+<div class="scroll wide" role="group" aria-label="Table: Setting, For, If you leave it out, What it does" tabindex="0"><table>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>For</th>
+      <th>If you leave it out</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">purpose</code></td>
+      <td>both</td>
+      <td>required</td>
+      <td><code class="language-plaintext highlighter-rouge">api</code> for applications and users, <code class="language-plaintext highlighter-rouge">admin</code> for the people who run Sealward, <code class="language-plaintext highlighter-rouge">diag</code> for measurements.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">address</code></td>
+      <td>both</td>
+      <td><code class="language-plaintext highlighter-rouge">127.0.0.1:8200</code> or <code class="language-plaintext highlighter-rouge">/run/vault.sock</code></td>
+      <td>For <code class="language-plaintext highlighter-rouge">tcp</code> an IP address and a port, not a name. For <code class="language-plaintext highlighter-rouge">unix</code> the path of the socket file.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">socket_mode</code></td>
+      <td>unix</td>
+      <td><code class="language-plaintext highlighter-rouge">"0600"</code></td>
+      <td>The file mode of the socket. Only the service account may have access.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tls_cert_file</code>, <code class="language-plaintext highlighter-rouge">tls_key_file</code></td>
+      <td>tcp</td>
+      <td>required</td>
+      <td>The certificate and its private key.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tls_min_version</code>, <code class="language-plaintext highlighter-rouge">tls_max_version</code></td>
+      <td>tcp</td>
+      <td><code class="language-plaintext highlighter-rouge">tls12</code>, <code class="language-plaintext highlighter-rouge">tls13</code></td>
+      <td>The oldest and the newest TLS version. Older ones than <code class="language-plaintext highlighter-rouge">tls12</code> are refused.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tls_require_hybrid_key_exchange</code></td>
+      <td>tcp</td>
+      <td>on for <code class="language-plaintext highlighter-rouge">admin</code></td>
+      <td>Accept only connections that also resist future quantum computers. An <code class="language-plaintext highlighter-rouge">api</code> listener prefers them, but accepts others.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tls_client_ca_file</code></td>
+      <td>tcp</td>
+      <td>none</td>
+      <td>The authorities whose certificates callers may show.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tls_require_and_verify_client_cert</code></td>
+      <td>tcp</td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Every caller must show a certificate from one of these authorities.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">unseal_allowed_sources</code></td>
+      <td>tcp</td>
+      <td>any address</td>
+      <td>A list of address ranges, such as <code class="language-plaintext highlighter-rouge">["192.0.2.0/24"]</code>, from which shares for an unseal are accepted. See <a href="#from-where-shares-are-accepted">below</a>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tls_disable</code></td>
+      <td>tcp</td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td>Answers without encryption. See the warning.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<blockquote class="warning">
+  <p><strong>Do not use <code class="language-plaintext highlighter-rouge">tls_disable</code> where real secrets are.</strong> Everything, also tokens, then travels in readable form. Sealward allows it only for addresses on the same computer, such as <code class="language-plaintext highlighter-rouge">127.0.0.1</code>.</p>
+</blockquote>
+
+<p>Rules for the whole set:</p>
+
+<ul>
+  <li>There is at least one <code class="language-plaintext highlighter-rouge">api</code> and one <code class="language-plaintext highlighter-rouge">admin</code> listener.</li>
+  <li>No two listeners have the same address.</li>
+  <li>An <code class="language-plaintext highlighter-rouge">admin</code> listener may not use <code class="language-plaintext highlighter-rouge">0.0.0.0</code>, which means “every address of this computer”. Name one address.</li>
+  <li>A <code class="language-plaintext highlighter-rouge">diag</code> listener is always a <code class="language-plaintext highlighter-rouge">unix</code> listener.</li>
+  <li>The port after an <code class="language-plaintext highlighter-rouge">api</code> port stays free: with <code class="language-plaintext highlighter-rouge">api</code> on 8200, no listener may use 8201.</li>
+  <li>Only programs that run as the service account can connect to a <code class="language-plaintext highlighter-rouge">unix</code> listener.</li>
+</ul>
+
+<h3 id="from-where-shares-are-accepted">From where shares are accepted</h3>
+
+<p>All shares that a node receives go into one common attempt, no matter at which listener they arrive. So without a limit, somebody on another computer could send wrong shares to port 8200 and spoil the attempt of your key holders on port 8210. They would learn nothing, but the node would stay locked.</p>
+
+<p>Therefore write this line into <strong>every</strong> <code class="language-plaintext highlighter-rouge">api</code> listener, also into the one for applications:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>unseal_allowed_sources = ["127.0.0.1/32", "::1/128"]
+</code></pre></div></div>
+
+<p>These are the two addresses with which a computer reaches itself. Shares from everywhere else are then refused before they are read. Applications and users notice nothing, because the line is only about shares for an unseal.</p>
+
+<p>For the addresses in the list, the pause of up to an hour after several wrong shares does not apply. So a mistake of one key holder does not shut out the others.</p>
+
+<blockquote class="warning">
+  <p><strong>Do not write this line into a listener that is reached through a proxy or a port forwarding on the node itself.</strong> Requests from other computers then look as if they came from this computer. They would be accepted, and never be paused for wrong shares. Leave the line out on that listener only.</p>
+
+  <p>Know what remains: shares from other computers still count on that listener, so somebody there can spoil the attempt of your key holders on this computer. It is better if no proxy runs on the node itself.</p>
+</blockquote>
+
+<h3 id="limits-for-requests">Limits for requests</h3>
+
+<p>These belong into a <code class="language-plaintext highlighter-rouge">listener</code> group. The normal values suit nearly everybody.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Setting, Normal value, Allowed" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Setting</th>
+      <th scope="col" role="columnheader">Normal value</th>
+      <th scope="col" role="columnheader">Allowed</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">max_request_size</code></td>
+      <td role="cell" data-label="Normal value">33554432 bytes (32 MiB)</td>
+      <td role="cell" data-label="Allowed">not more</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">max_request_duration</code></td>
+      <td role="cell" data-label="Normal value">90 seconds</td>
+      <td role="cell" data-label="Allowed">not more</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">max_token_header_size</code></td>
+      <td role="cell" data-label="Normal value">8192 bytes</td>
+      <td role="cell" data-label="Allowed">not more</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">http_write_timeout</code></td>
+      <td role="cell" data-label="Normal value">60 seconds</td>
+      <td role="cell" data-label="Allowed">any</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">max_preauth_body</code></td>
+      <td role="cell" data-label="Normal value">65536 bytes</td>
+      <td role="cell" data-label="Allowed">up to 1048576</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">max_json_depth</code></td>
+      <td role="cell" data-label="Normal value">127</td>
+      <td role="cell" data-label="Allowed">8 to 127</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">max_json_string_value_length</code></td>
+      <td role="cell" data-label="Normal value">1048576</td>
+      <td role="cell" data-label="Allowed">from 65536, not more</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">max_json_object_entry_count</code></td>
+      <td role="cell" data-label="Normal value">10000</td>
+      <td role="cell" data-label="Allowed">from 64, not more</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">max_json_array_element_count</code></td>
+      <td role="cell" data-label="Normal value">10000</td>
+      <td role="cell" data-label="Allowed">from 256, not more</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">max_json_token</code></td>
+      <td role="cell" data-label="Normal value">500000</td>
+      <td role="cell" data-label="Allowed">from 4096, not more</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><code class="language-plaintext highlighter-rouge">max_preauth_body</code> is for requests that need no token. “Not more” means that you can lower the value, but not raise it. The value 0 means the normal value.</p>
+
+<h3 id="limits-against-floods">Limits against floods</h3>
+
+<p>Requests without a good token are counted, so that nobody can keep the node busy with them. One limit counts the requests of one caller address, the other those of all callers together.</p>
+
+<div class="scroll wide" role="group" aria-label="Table: Settings, Counts, One address, All together" tabindex="0"><table>
+  <thead>
+    <tr>
+      <th>Settings</th>
+      <th>Counts</th>
+      <th>One address</th>
+      <th>All together</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">preauth_status_rate</code>, <code class="language-plaintext highlighter-rouge">preauth_status_global_rate</code></td>
+      <td>Questions about the state of the node</td>
+      <td>100 a second</td>
+      <td>2000 a second</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">preauth_login_rate</code>, <code class="language-plaintext highlighter-rouge">preauth_login_global_rate</code></td>
+      <td>Attempts to sign in</td>
+      <td>10 a second</td>
+      <td>500 a second</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">preauth_unseal_api_rate</code>, <code class="language-plaintext highlighter-rouge">preauth_unseal_api_global_rate</code></td>
+      <td>Shares for an unseal</td>
+      <td>30 a minute</td>
+      <td>120 a minute</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">preauth_share_rate</code>, <code class="language-plaintext highlighter-rouge">preauth_share_global_rate</code></td>
+      <td>Shares for a ceremony</td>
+      <td>30 a minute</td>
+      <td>300 a minute</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">preauth_open_rate</code>, <code class="language-plaintext highlighter-rouge">preauth_open_global_rate</code></td>
+      <td>Other requests without a token</td>
+      <td>20 a second</td>
+      <td>1000 a second</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">preauth_authfail_rate</code>, <code class="language-plaintext highlighter-rouge">preauth_authfail_global_rate</code></td>
+      <td>Requests with a token that is not good</td>
+      <td>10 a second</td>
+      <td>500 a second</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>A value may be from 1 up to 100 times the normal value; <code class="language-plaintext highlighter-rouge">preauth_share_rate</code> may not be below 30. Be careful with low values: they can shut out your own users.</p>
+
+<p><strong>Do not lower <code class="language-plaintext highlighter-rouge">preauth_status_rate</code> without need.</strong> It counts the questions with which a monitoring system or a load balancer asks for the <a href="health.html">health</a> of the node. The node keeps count of only so many addresses at a time, and with a lower value each address stays in that list longer. So strangers need fewer requests to fill the list, and then the questions of your own systems are refused with the code 429, although the node is healthy.</p>
+
+<p>The value for all callers must be at least twice the value for one address. Listeners with the same purpose must have the same values. The values for one address do not exist for a <code class="language-plaintext highlighter-rouge">unix</code> listener.</p>
+
+<h2 id="the-lockout">The lockout</h2>
+
+<p>The group <code class="language-plaintext highlighter-rouge">user_lockout</code> belongs to signing in with a password. It says when a name is paused after wrong passwords. The <a href="administrator-report.html#stop-the-guessing-of-passwords">administrator report</a> shows where this protection is off or weaker than normal.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Setting, If you leave it out, What it does" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Setting</th>
+      <th scope="col" role="columnheader">If you leave it out</th>
+      <th scope="col" role="columnheader">What it does</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">lockout_threshold</code></td>
+      <td role="cell" data-label="If you leave it out">5</td>
+      <td role="cell" data-label="What it does">Wrong passwords before the pause. At most 100.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">lockout_duration</code></td>
+      <td role="cell" data-label="If you leave it out">900 seconds</td>
+      <td role="cell" data-label="What it does">How long the pause lasts. At least 300.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">lockout_counter_reset</code></td>
+      <td role="cell" data-label="If you leave it out">900 seconds</td>
+      <td role="cell" data-label="What it does">After how much time without an error the count begins again. At least 300.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Setting"><code class="language-plaintext highlighter-rouge">disable_lockout</code></td>
+      <td role="cell" data-label="If you leave it out"><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td role="cell" data-label="What it does">Switches the pause off. Refused without an unsafe flag.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The label is <code class="language-plaintext highlighter-rouge">all</code>, <code class="language-plaintext highlighter-rouge">userpass</code>, <code class="language-plaintext highlighter-rouge">approle</code> or <code class="language-plaintext highlighter-rouge">ldap</code>, for example <code class="language-plaintext highlighter-rouge">user_lockout "all" { ... }</code>.</p>
+
+<h2 id="the-dev-profile">The dev profile</h2>
+
+<p><code class="language-plaintext highlighter-rouge">profile = "dev"</code> loosens the protections, so that you can try things out on your own computer. It is never for real secrets, and the node says so at every start:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward: critical: development profile: not for real secrets
+</code></pre></div></div>
+
+<p>It works only if every listener and the storage are on the same computer. With a key file, <code class="language-plaintext highlighter-rouge">environment</code> must also be <code class="language-plaintext highlighter-rouge">test</code>.</p>
+
+<h2 id="unsafe-flags">Unsafe flags</h2>
+
+<p>Each flag turns one protection off. They exist for tests and for rare cases in which an expert has decided so.</p>
+
+<blockquote class="warning">
+  <p><strong>Do not use an unsafe flag on a system with real secrets.</strong> The node prints a warning for each flag at every start: <code class="language-plaintext highlighter-rouge">sealward: warning: unsafe flag on:</code> with the name and the meaning.</p>
+</blockquote>
+
+<p>There is <strong>one exception</strong>: <code class="language-plaintext highlighter-rouge">unsafe-custodian-overlap</code>, for one person who runs Sealward really alone. Read first what that person gives up: <a href="first-setup.html#one-or-two-people">one or two people</a>. For a team it is not an exception.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Flag, What you lose" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Flag</th>
+      <th scope="col" role="columnheader">What you lose</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-all-listener-roles</code></td>
+      <td role="cell" data-label="What you lose">The separation of the listeners by purpose.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-plain-listener</code></td>
+      <td role="cell" data-label="What you lose">Encryption on network addresses.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-diag-unauthenticated</code></td>
+      <td role="cell" data-label="What you lose">Nothing in this version; the flag has no effect yet.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-forwarding-trust-broad</code></td>
+      <td role="cell" data-label="What you lose">The limits on which proxies are believed.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-unbounded-limits</code></td>
+      <td role="cell" data-label="What you lose">The upper limits for requests.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-unix-socket-mode</code></td>
+      <td role="cell" data-label="What you lose">The rule that only the service account has access to a socket file.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-weak-response-headers</code></td>
+      <td role="cell" data-label="What you lose">Protective headers in the answers.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-unseal-reset-any-source</code></td>
+      <td role="cell" data-label="What you lose">The rule about who may join or cancel an unseal that others have begun.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-log-raw</code></td>
+      <td role="cell" data-label="What you lose">One of the two rules that keep readable secret values out of the audit log. The other one, an approval, stays.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-audit-hash-open</code></td>
+      <td role="cell" data-label="What you lose">The need for a special right, and the limit on the number of tries, in the search for hidden values in the audit log.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-audit-sync-sinks</code></td>
+      <td role="cell" data-label="What you lose">Nothing in this version; the flag is recorded, but has no effect yet.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-audit-plain-socket</code></td>
+      <td role="cell" data-label="What you lose">The rule that audit records do not leave the computer unencrypted.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-classical-key-exchange</code></td>
+      <td role="cell" data-label="What you lose">The protection of <code class="language-plaintext highlighter-rouge">admin</code> connections against future quantum computers.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-standing-root</code></td>
+      <td role="cell" data-label="What you lose">The rule that every root token has an end. This version still refuses a token without an end when it is used.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-weak-user-password</code></td>
+      <td role="cell" data-label="What you lose">The rules for good passwords. Even an empty password is taken.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-weak-user-lockout</code></td>
+      <td role="cell" data-label="What you lose">The limits of the lockout. It may then be switched off, or allow very many wrong passwords.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-small-init</code></td>
+      <td role="cell" data-label="What you lose">The smallest number of shares at the first setup.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-custodian-overlap</code></td>
+      <td role="cell" data-label="What you lose">The rule that one person does not hold several kinds of shares.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-no-escrow</code></td>
+      <td role="cell" data-label="What you lose">The <a href="../glossary.html#escrow-package">escrow package</a>, the way back after the loss of a key file.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-single-operator</code></td>
+      <td role="cell" data-label="What you lose">The need for a second person.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-fips-software-seal</code></td>
+      <td role="cell" data-label="What you lose">A rule of a special build of the program.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Flag"><code class="language-plaintext highlighter-rouge">unsafe-open-init</code></td>
+      <td role="cell" data-label="What you lose">The proof that the person who does the first setup has access to the computer.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>A name that is not in this list is refused with <code class="language-plaintext highlighter-rouge">unknown flag</code>.</p>
+
+<h2 id="if-the-node-refuses-the-file">If the node refuses the file</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: The line says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The line says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">unknown or unsupported setting</code></td>
+      <td role="cell" data-label="What to do">Look for a spelling mistake at the line and column. The setting may also stand in the wrong group.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">missing</code> and a name</td>
+      <td role="cell" data-label="What to do">Add this setting or group.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">this block may appear only once</code></td>
+      <td role="cell" data-label="What to do">Remove the second <code class="language-plaintext highlighter-rouge">storage</code> or <code class="language-plaintext highlighter-rouge">seal</code> group.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">this setting does not belong to this listener type</code></td>
+      <td role="cell" data-label="What to do">A <code class="language-plaintext highlighter-rouge">tcp</code> setting stands in a <code class="language-plaintext highlighter-rouge">unix</code> listener, or the other way round.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says">ends with <code class="language-plaintext highlighter-rouge">is not built in this version</code></td>
+      <td role="cell" data-label="What to do">Remove the setting. It is known, but does nothing yet.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">the configuration path is a symbolic link</code></td>
+      <td role="cell" data-label="What to do">Give the path of the real file.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">the configuration file is not owned by the service account</code></td>
+      <td role="cell" data-label="What to do">Change the owner, or run the command as the service account.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">the configuration file is readable or writable by group or others</code></td>
+      <td role="cell" data-label="What to do">Set the mode to <code class="language-plaintext highlighter-rouge">0600</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">a storage certificate or key file cannot be read</code></td>
+      <td role="cell" data-label="What to do">Check that all three storage files exist, belong to the service account and have the mode <code class="language-plaintext highlighter-rouge">0600</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">cache_max_bytes and cache_max_entries need more memory</code></td>
+      <td role="cell" data-label="What to do">See <a href="#sizes-and-memory">sizes and memory</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says">begins with <code class="language-plaintext highlighter-rouge">token_dead_set_max_entries is</code></td>
+      <td role="cell" data-label="What to do">The sizes do not fit each other. See <a href="#sizes-and-memory">sizes and memory</a>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>A line that begins with <code class="language-plaintext highlighter-rouge">listener check failed:</code> gives a short name for the problem. If the problem is in one listener, its number follows, counted from 1 in the order of the file:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Name, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Name</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">NoListener</code>, <code class="language-plaintext highlighter-rouge">NoApiListener</code>, <code class="language-plaintext highlighter-rouge">NoAdminListener</code></td>
+      <td role="cell" data-label="What to do">Add the listener that is missing.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">MissingPurpose</code></td>
+      <td role="cell" data-label="What to do">Add <code class="language-plaintext highlighter-rouge">purpose</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">DuplicateAddress</code></td>
+      <td role="cell" data-label="What to do">Give each listener an address of its own.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">ClusterPortCollision</code></td>
+      <td role="cell" data-label="What to do">The listener uses the port right after an <code class="language-plaintext highlighter-rouge">api</code> port. Choose another one, for example 8220.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">WildcardBind</code></td>
+      <td role="cell" data-label="What to do">Name one address in place of <code class="language-plaintext highlighter-rouge">0.0.0.0</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">DiagTcpPhase1</code></td>
+      <td role="cell" data-label="What to do">Make the <code class="language-plaintext highlighter-rouge">diag</code> listener a <code class="language-plaintext highlighter-rouge">unix</code> listener.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">TlsFilesMissing</code></td>
+      <td role="cell" data-label="What to do">Add <code class="language-plaintext highlighter-rouge">tls_cert_file</code> and <code class="language-plaintext highlighter-rouge">tls_key_file</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">PlainNonLoopback</code></td>
+      <td role="cell" data-label="What to do">Remove <code class="language-plaintext highlighter-rouge">tls_disable</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">TlsVersionOrder</code>, <code class="language-plaintext highlighter-rouge">TlsLegacyVersion</code></td>
+      <td role="cell" data-label="What to do">Use <code class="language-plaintext highlighter-rouge">tls12</code> or <code class="language-plaintext highlighter-rouge">tls13</code>, with the smaller one as <code class="language-plaintext highlighter-rouge">tls_min_version</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">SocketModeLoose</code></td>
+      <td role="cell" data-label="What to do">Set <code class="language-plaintext highlighter-rouge">socket_mode</code> to <code class="language-plaintext highlighter-rouge">"0600"</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">LimitAboveCeiling</code>, <code class="language-plaintext highlighter-rouge">JsonLimitBelowFloor</code>, <code class="language-plaintext highlighter-rouge">JsonDepthTooLarge</code>, <code class="language-plaintext highlighter-rouge">JsonDepthNotSupported</code>, <code class="language-plaintext highlighter-rouge">PreauthBodyTooLarge</code>, <code class="language-plaintext highlighter-rouge">UnboundedLimit</code></td>
+      <td role="cell" data-label="What to do">Bring the limit back into the allowed range.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">RoleNotBuilt</code>, <code class="language-plaintext highlighter-rouge">UnixCannotBe</code></td>
+      <td role="cell" data-label="What to do">Use <code class="language-plaintext highlighter-rouge">api</code>, <code class="language-plaintext highlighter-rouge">admin</code> or <code class="language-plaintext highlighter-rouge">diag</code> as the purpose.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name"><code class="language-plaintext highlighter-rouge">DevNotLoopback</code></td>
+      <td role="cell" data-label="What to do">In the <code class="language-plaintext highlighter-rouge">dev</code> profile, use addresses of the same computer only.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+</main>
+</div>
+</body>
+</html>

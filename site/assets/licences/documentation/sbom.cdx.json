@@ -1,0 +1,63 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:generic/Atkinson%20Hyperlegible@1.006",
+      "licenses": [
+        {
+          "expression": "OFL-1.1"
+        }
+      ],
+      "name": "Atkinson Hyperlegible",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "OFL-1.1"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "font"
+        }
+      ],
+      "purl": "pkg:generic/Atkinson%20Hyperlegible@1.006",
+      "type": "library",
+      "version": "1.006"
+    },
+    {
+      "bom-ref": "pkg:generic/Atkinson%20Hyperlegible%20Mono@2.001",
+      "licenses": [
+        {
+          "expression": "OFL-1.1"
+        }
+      ],
+      "name": "Atkinson Hyperlegible Mono",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "OFL-1.1"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "font"
+        }
+      ],
+      "purl": "pkg:generic/Atkinson%20Hyperlegible%20Mono@2.001",
+      "type": "library",
+      "version": "2.001"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "Sealward documentation",
+      "type": "application",
+      "version": "0.0.0"
+    }
+  },
+  "specVersion": "1.5",
+  "version": 1
+}

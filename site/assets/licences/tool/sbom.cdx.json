@@ -1,0 +1,1337 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:generic/AWS-LC@5.11.0",
+      "licenses": [
+        {
+          "expression": "ISC AND Apache-2.0 AND MIT AND BSD-3-Clause"
+        }
+      ],
+      "name": "AWS-LC",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "native"
+        }
+      ],
+      "purl": "pkg:generic/AWS-LC@5.11.0",
+      "type": "library",
+      "version": "5.11.0"
+    },
+    {
+      "bom-ref": "pkg:generic/Rust%20standard%20library@1.98.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND Unicode-3.0"
+        }
+      ],
+      "name": "Rust standard library",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "(Apache-2.0 OR MIT) AND Unicode-3.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "toolchain"
+        }
+      ],
+      "purl": "pkg:generic/Rust%20standard%20library@1.98.1",
+      "type": "library",
+      "version": "1.98.1"
+    },
+    {
+      "bom-ref": "pkg:cargo/anstyle@1.0.14",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "anstyle",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/anstyle@1.0.14",
+      "type": "library",
+      "version": "1.0.14"
+    },
+    {
+      "bom-ref": "pkg:cargo/argon2@0.6.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "argon2",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/argon2@0.6.0",
+      "type": "library",
+      "version": "0.6.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/atomic-waker@1.1.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "atomic-waker",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "Apache-2.0 OR MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/atomic-waker@1.1.2",
+      "type": "library",
+      "version": "1.1.2"
+    },
+    {
+      "bom-ref": "pkg:cargo/aws-lc-rs@1.18.2",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "name": "aws-lc-rs",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "ISC AND (Apache-2.0 OR ISC)"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/aws-lc-rs@1.18.2",
+      "type": "library",
+      "version": "1.18.2"
+    },
+    {
+      "bom-ref": "pkg:cargo/aws-lc-sys@0.46.0",
+      "licenses": [
+        {
+          "expression": "ISC AND Apache-2.0 AND MIT AND BSD-3-Clause"
+        }
+      ],
+      "name": "aws-lc-sys",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/aws-lc-sys@0.46.0",
+      "type": "library",
+      "version": "0.46.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/base64ct@1.8.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "base64ct",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "Apache-2.0 OR MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/base64ct@1.8.3",
+      "type": "library",
+      "version": "1.8.3"
+    },
+    {
+      "bom-ref": "pkg:cargo/bitflags@2.13.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "bitflags",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        },
+        {
+          "name": "sealward:platforms",
+          "value": "x86_64-unknown-linux-gnu, aarch64-unknown-linux-gnu, aarch64-apple-darwin, x86_64-apple-darwin"
+        }
+      ],
+      "purl": "pkg:cargo/bitflags@2.13.2",
+      "type": "library",
+      "version": "2.13.2"
+    },
+    {
+      "bom-ref": "pkg:cargo/blake2@0.11.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "blake2",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/blake2@0.11.0",
+      "type": "library",
+      "version": "0.11.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/block-buffer@0.12.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "block-buffer",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/block-buffer@0.12.3",
+      "type": "library",
+      "version": "0.12.3"
+    },
+    {
+      "bom-ref": "pkg:cargo/bytes@1.12.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "bytes",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/bytes@1.12.1",
+      "type": "library",
+      "version": "1.12.1"
+    },
+    {
+      "bom-ref": "pkg:cargo/clap@4.6.7",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "clap",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/clap@4.6.7",
+      "type": "library",
+      "version": "4.6.7"
+    },
+    {
+      "bom-ref": "pkg:cargo/clap_builder@4.6.7",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "clap_builder",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/clap_builder@4.6.7",
+      "type": "library",
+      "version": "4.6.7"
+    },
+    {
+      "bom-ref": "pkg:cargo/clap_complete@4.6.11",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "clap_complete",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/clap_complete@4.6.11",
+      "type": "library",
+      "version": "4.6.11"
+    },
+    {
+      "bom-ref": "pkg:cargo/clap_lex@1.1.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "clap_lex",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/clap_lex@1.1.1",
+      "type": "library",
+      "version": "1.1.1"
+    },
+    {
+      "bom-ref": "pkg:cargo/cmov@0.5.4",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "cmov",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "Apache-2.0 OR MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/cmov@0.5.4",
+      "type": "library",
+      "version": "0.5.4"
+    },
+    {
+      "bom-ref": "pkg:cargo/cpufeatures@0.3.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "cpufeatures",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        },
+        {
+          "name": "sealward:platforms",
+          "value": "x86_64-unknown-linux-gnu, x86_64-pc-windows-msvc, x86_64-apple-darwin"
+        }
+      ],
+      "purl": "pkg:cargo/cpufeatures@0.3.2",
+      "type": "library",
+      "version": "0.3.2"
+    },
+    {
+      "bom-ref": "pkg:cargo/crypto-common@0.2.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "crypto-common",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/crypto-common@0.2.2",
+      "type": "library",
+      "version": "0.2.2"
+    },
+    {
+      "bom-ref": "pkg:cargo/ctutils@0.4.9",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "ctutils",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "Apache-2.0 OR MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/ctutils@0.4.9",
+      "type": "library",
+      "version": "0.4.9"
+    },
+    {
+      "bom-ref": "pkg:cargo/digest@0.11.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "digest",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/digest@0.11.3",
+      "type": "library",
+      "version": "0.11.3"
+    },
+    {
+      "bom-ref": "pkg:cargo/errno@0.3.14",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "errno",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        },
+        {
+          "name": "sealward:platforms",
+          "value": "x86_64-unknown-linux-gnu, aarch64-unknown-linux-gnu, aarch64-apple-darwin, x86_64-apple-darwin"
+        }
+      ],
+      "purl": "pkg:cargo/errno@0.3.14",
+      "type": "library",
+      "version": "0.3.14"
+    },
+    {
+      "bom-ref": "pkg:cargo/futures-core@0.3.34",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "futures-core",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/futures-core@0.3.34",
+      "type": "library",
+      "version": "0.3.34"
+    },
+    {
+      "bom-ref": "pkg:cargo/http@1.5.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "http",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/http@1.5.0",
+      "type": "library",
+      "version": "1.5.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/http-body@1.1.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "http-body",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/http-body@1.1.0",
+      "type": "library",
+      "version": "1.1.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/http-body-util@0.1.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "http-body-util",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/http-body-util@0.1.5",
+      "type": "library",
+      "version": "0.1.5"
+    },
+    {
+      "bom-ref": "pkg:cargo/httparse@1.10.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "httparse",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/httparse@1.10.1",
+      "type": "library",
+      "version": "1.10.1"
+    },
+    {
+      "bom-ref": "pkg:cargo/hybrid-array@0.4.16",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "hybrid-array",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/hybrid-array@0.4.16",
+      "type": "library",
+      "version": "0.4.16"
+    },
+    {
+      "bom-ref": "pkg:cargo/hyper@1.12.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "hyper",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/hyper@1.12.0",
+      "type": "library",
+      "version": "1.12.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/hyper-util@0.1.21",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "hyper-util",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/hyper-util@0.1.21",
+      "type": "library",
+      "version": "0.1.21"
+    },
+    {
+      "bom-ref": "pkg:cargo/itoa@1.0.18",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "itoa",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/itoa@1.0.18",
+      "type": "library",
+      "version": "1.0.18"
+    },
+    {
+      "bom-ref": "pkg:cargo/libc@0.2.191",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "libc",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        },
+        {
+          "name": "sealward:platforms",
+          "value": "x86_64-unknown-linux-gnu, aarch64-unknown-linux-gnu, aarch64-apple-darwin, x86_64-apple-darwin"
+        }
+      ],
+      "purl": "pkg:cargo/libc@0.2.191",
+      "type": "library",
+      "version": "0.2.191"
+    },
+    {
+      "bom-ref": "pkg:cargo/linux-raw-sys@0.12.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "linux-raw-sys",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        },
+        {
+          "name": "sealward:platforms",
+          "value": "x86_64-unknown-linux-gnu, aarch64-unknown-linux-gnu"
+        }
+      ],
+      "purl": "pkg:cargo/linux-raw-sys@0.12.1",
+      "type": "library",
+      "version": "0.12.1"
+    },
+    {
+      "bom-ref": "pkg:cargo/memchr@2.8.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "memchr",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "Unlicense OR MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/memchr@2.8.3",
+      "type": "library",
+      "version": "2.8.3"
+    },
+    {
+      "bom-ref": "pkg:cargo/mio@1.2.4",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "mio",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/mio@1.2.4",
+      "type": "library",
+      "version": "1.2.4"
+    },
+    {
+      "bom-ref": "pkg:cargo/once_cell@1.21.4",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "once_cell",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/once_cell@1.21.4",
+      "type": "library",
+      "version": "1.21.4"
+    },
+    {
+      "bom-ref": "pkg:cargo/pin-project-lite@0.2.19",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "pin-project-lite",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "Apache-2.0 OR MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/pin-project-lite@0.2.19",
+      "type": "library",
+      "version": "0.2.19"
+    },
+    {
+      "bom-ref": "pkg:cargo/rustix@1.1.6",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "rustix",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        },
+        {
+          "name": "sealward:platforms",
+          "value": "x86_64-unknown-linux-gnu, aarch64-unknown-linux-gnu, aarch64-apple-darwin, x86_64-apple-darwin"
+        }
+      ],
+      "purl": "pkg:cargo/rustix@1.1.6",
+      "type": "library",
+      "version": "1.1.6"
+    },
+    {
+      "bom-ref": "pkg:cargo/rustls@0.23.46",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "rustls",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "Apache-2.0 OR ISC OR MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/rustls@0.23.46",
+      "type": "library",
+      "version": "0.23.46"
+    },
+    {
+      "bom-ref": "pkg:cargo/rustls-pki-types@1.15.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "rustls-pki-types",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/rustls-pki-types@1.15.1",
+      "type": "library",
+      "version": "1.15.1"
+    },
+    {
+      "bom-ref": "pkg:cargo/rustls-webpki@0.103.16",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "name": "rustls-webpki",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "ISC"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/rustls-webpki@0.103.16",
+      "type": "library",
+      "version": "0.103.16"
+    },
+    {
+      "bom-ref": "pkg:cargo/serde_core@1.0.230",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "serde_core",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/serde_core@1.0.230",
+      "type": "library",
+      "version": "1.0.230"
+    },
+    {
+      "bom-ref": "pkg:cargo/serde_json@1.0.157",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "serde_json",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/serde_json@1.0.157",
+      "type": "library",
+      "version": "1.0.157"
+    },
+    {
+      "bom-ref": "pkg:cargo/signal-hook-registry@1.4.8",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "signal-hook-registry",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        },
+        {
+          "name": "sealward:platforms",
+          "value": "x86_64-unknown-linux-gnu, aarch64-unknown-linux-gnu, aarch64-apple-darwin, x86_64-apple-darwin"
+        }
+      ],
+      "purl": "pkg:cargo/signal-hook-registry@1.4.8",
+      "type": "library",
+      "version": "1.4.8"
+    },
+    {
+      "bom-ref": "pkg:cargo/smallvec@1.16.4",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "smallvec",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/smallvec@1.16.4",
+      "type": "library",
+      "version": "1.16.4"
+    },
+    {
+      "bom-ref": "pkg:cargo/socket2@0.6.5",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "socket2",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/socket2@0.6.5",
+      "type": "library",
+      "version": "0.6.5"
+    },
+    {
+      "bom-ref": "pkg:cargo/strsim@0.11.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "strsim",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/strsim@0.11.1",
+      "type": "library",
+      "version": "0.11.1"
+    },
+    {
+      "bom-ref": "pkg:cargo/subtle@2.6.1",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "subtle",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/subtle@2.6.1",
+      "type": "library",
+      "version": "2.6.1"
+    },
+    {
+      "bom-ref": "pkg:cargo/tokio@1.54.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "tokio",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/tokio@1.54.1",
+      "type": "library",
+      "version": "1.54.1"
+    },
+    {
+      "bom-ref": "pkg:cargo/tokio-rustls@0.26.6",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "tokio-rustls",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/tokio-rustls@0.26.6",
+      "type": "library",
+      "version": "0.26.6"
+    },
+    {
+      "bom-ref": "pkg:cargo/try-lock@0.2.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "try-lock",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/try-lock@0.2.5",
+      "type": "library",
+      "version": "0.2.5"
+    },
+    {
+      "bom-ref": "pkg:cargo/typenum@1.20.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "typenum",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/typenum@1.20.1",
+      "type": "library",
+      "version": "1.20.1"
+    },
+    {
+      "bom-ref": "pkg:cargo/untrusted@0.9.0",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "name": "untrusted",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "ISC"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/untrusted@0.9.0",
+      "type": "library",
+      "version": "0.9.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/want@0.3.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "want",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/want@0.3.2",
+      "type": "library",
+      "version": "0.3.2"
+    },
+    {
+      "bom-ref": "pkg:cargo/windows-link@0.2.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "windows-link",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        },
+        {
+          "name": "sealward:platforms",
+          "value": "x86_64-pc-windows-msvc"
+        }
+      ],
+      "purl": "pkg:cargo/windows-link@0.2.1",
+      "type": "library",
+      "version": "0.2.1"
+    },
+    {
+      "bom-ref": "pkg:cargo/windows-sys@0.61.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "windows-sys",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        },
+        {
+          "name": "sealward:platforms",
+          "value": "x86_64-pc-windows-msvc"
+        }
+      ],
+      "purl": "pkg:cargo/windows-sys@0.61.2",
+      "type": "library",
+      "version": "0.61.2"
+    },
+    {
+      "bom-ref": "pkg:cargo/zeroize@1.9.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "zeroize",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "Apache-2.0 OR MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/zeroize@1.9.1",
+      "type": "library",
+      "version": "1.9.1"
+    },
+    {
+      "bom-ref": "pkg:cargo/zmij@1.0.23",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "zmij",
+      "properties": [
+        {
+          "name": "sealward:licence-declared",
+          "value": "MIT"
+        },
+        {
+          "name": "sealward:kind",
+          "value": "crate"
+        }
+      ],
+      "purl": "pkg:cargo/zmij@1.0.23",
+      "type": "library",
+      "version": "1.0.23"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "sealward command line tool",
+      "type": "application",
+      "version": "0.0.0"
+    },
+    "properties": [
+      {
+        "name": "sealward:platforms",
+        "value": "x86_64-unknown-linux-gnu, aarch64-unknown-linux-gnu, x86_64-pc-windows-msvc, aarch64-apple-darwin, x86_64-apple-darwin"
+      }
+    ]
+  },
+  "specVersion": "1.5",
+  "version": 1
+}

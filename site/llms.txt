@@ -1,0 +1,18 @@
+# Sealward documentation
+
+> Sealward is an open-source secrets server.
+
+Product version: development, not released. Every page is a Markdown file with its own header. [docs-manifest.jsonl](docs-manifest.jsonl) lists all pages with a checksum of each.
+
+## Sections
+
+- [Installation guide](install/llms.txt): the list of its pages
+- [User guide](user/llms.txt): the list of its pages
+- [Developer guide](developer/llms.txt): the list of its pages
+
+## Pages
+
+- [Sealward documentation](index.md): Sealward is an open-source secrets server.
+- [Glossary](glossary.md): These are the words you meet in Sealward and in these pages.
+- [Release notes (draft)](release-notes.md): The new version stores part of its data in a new form: the list of what is connected at which path.
+- [Licences](licences.md): Sealward itself is free software under the Apache License 2.0.

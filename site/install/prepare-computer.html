@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Prepare the computer</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html" aria-current="page">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html" aria-current="page">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="prepare-the-computer">Prepare the computer</h1>
+
+<p>This page makes the user account, the folders and the place for the programs on one Linux computer. Do it on every computer that will be a <a href="../glossary.html#node">node</a>. It takes a few commands and changes nothing outside Sealward’s own places.</p>
+
+<h2 id="what-you-need">What you need</h2>
+
+<ul>
+  <li>A Linux computer that meets the <a href="requirements.html">requirements</a>, and access to it as its administrator (<code class="language-plaintext highlighter-rouge">sudo</code>).</li>
+  <li>The two programs: <code class="language-plaintext highlighter-rouge">vault-bin</code>, which is the server, and <code class="language-plaintext highlighter-rouge">sealward</code>, the tool for the command line.</li>
+</ul>
+
+<blockquote class="warning">
+  <p><strong>There is no release to download yet.</strong> For now you get the two programs only by building them from the source code of the project. Do not take them from anywhere else.</p>
+</blockquote>
+
+<h2 id="steps">Steps</h2>
+
+<h3 id="1-make-the-service-account">1. Make the service account</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo useradd --system --user-group --no-create-home \
+  --home-dir /var/lib/sealward --shell /usr/sbin/nologin sealward
+</code></pre></div></div>
+
+<p>The <a href="requirements.html#linux-and-a-user-account">service account</a> <code class="language-plaintext highlighter-rouge">sealward</code> gets a group with the same name. Nobody can sign in to the computer with this account. Use it for nothing else.</p>
+
+<h3 id="2-make-the-folders">2. Make the folders</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo install -d -m 0700 -o sealward -g sealward /etc/sealward
+sudo install -d -m 0700 -o sealward -g sealward /var/lib/sealward
+sudo install -d -m 0700 -o sealward -g sealward /var/lib/sealward/state
+</code></pre></div></div>
+
+<div class="scroll stack" role="group" aria-label="Table: Folder, What goes into it" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Folder</th>
+      <th scope="col" role="columnheader">What goes into it</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Folder"><code class="language-plaintext highlighter-rouge">/etc/sealward</code></td>
+      <td role="cell" data-label="What goes into it">The configuration file, the certificates and their keys</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Folder"><code class="language-plaintext highlighter-rouge">/var/lib/sealward/state</code></td>
+      <td role="cell" data-label="What goes into it">The <a href="requirements.html#two-folders">state folder</a>. It must be on a disk that lasts, because a node that loses it <a href="new-node.html">no longer trusts the storage</a>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Only the service account can open them. To look into one, use <code class="language-plaintext highlighter-rouge">sudo</code>.</p>
+
+<p>You do not make the run folder <code class="language-plaintext highlighter-rouge">/run/sealward</code> here. It would be gone after the next start of the computer. The <a href="service.html">service</a> makes it each time.</p>
+
+<h3 id="3-put-the-programs-in-place">3. Put the programs in place</h3>
+
+<p>In the folder in which the two programs are:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo install -m 0755 -o root -g root vault-bin sealward /usr/local/bin/
+</code></pre></div></div>
+
+<p>They belong to <code class="language-plaintext highlighter-rouge">root</code>, so the service account can run them, but cannot change them.</p>
+
+<h3 id="4-make-the-names-known">4. Make the names known</h3>
+
+<p>These pages use names for the computers: <code class="language-plaintext highlighter-rouge">storage.example.com</code> for the <a href="../glossary.html#storage">storage</a> and <code class="language-plaintext highlighter-rouge">sealward.example.com</code> for the node. Choose your own names. Each computer must be able to find the address that belongs to a name:</p>
+
+<ul>
+  <li>the node must find the name of the storage,</li>
+  <li>the computer of everybody who uses Sealward must find the name of the node.</li>
+</ul>
+
+<p>The best way is an entry in the DNS of your network. Ask the person who looks after it. For a trial, you can write the names into the file <code class="language-plaintext highlighter-rouge">/etc/hosts</code> instead, on each computer that needs them. Use your own names and addresses:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>echo '192.0.2.20 storage.example.com' | sudo tee -a /etc/hosts
+echo '192.0.2.10 sealward.example.com' | sudo tee -a /etc/hosts
+</code></pre></div></div>
+
+<p>Run each line only once: <code class="language-plaintext highlighter-rouge">tee -a</code> adds a line to the end of the file each time.</p>
+
+<h2 id="check">Check</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>id sealward
+sudo ls -ld /etc/sealward /var/lib/sealward /var/lib/sealward/state
+sudo -u sealward /usr/local/bin/sealward version
+getent hosts storage.example.com sealward.example.com
+</code></pre></div></div>
+
+<p>You should see the account with its group, three folders that begin with <code class="language-plaintext highlighter-rouge">drwx------</code> and belong to <code class="language-plaintext highlighter-rouge">sealward</code>, the version of the tool, and one line with the right address for each name.</p>
+
+<h2 id="if-it-does-not-work">If it does not work</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: What you see, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">What you see</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">useradd</code> says that the user already exists</td>
+      <td role="cell" data-label="What to do">Check with <code class="language-plaintext highlighter-rouge">id sealward</code> that it is really the account for Sealward. Then go on with step 2.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">sudo</code> does not find <code class="language-plaintext highlighter-rouge">vault-bin</code> or <code class="language-plaintext highlighter-rouge">sealward</code></td>
+      <td role="cell" data-label="What to do">On some systems <code class="language-plaintext highlighter-rouge">sudo</code> does not look into <code class="language-plaintext highlighter-rouge">/usr/local/bin</code>. Write the full path, for example <code class="language-plaintext highlighter-rouge">/usr/local/bin/vault-bin</code>, also on the other pages.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">getent</code> shows no line for a name</td>
+      <td role="cell" data-label="What to do">The name is not known on this computer. Do step 4 again and look for a spelling mistake.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">Permission denied</code> when you start a program</td>
+      <td role="cell" data-label="What to do">The disk may not allow programs. Look for <code class="language-plaintext highlighter-rouge">noexec</code> in the settings of that disk.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="next-step">Next step</h2>
+
+<p><a href="certificates.html">Make the certificates</a>.</p>
+
+</main>
+</div>
+</body>
+</html>

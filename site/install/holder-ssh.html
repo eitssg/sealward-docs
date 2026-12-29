@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Hand in shares from your own computer</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html" aria-current="page">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html" aria-current="page">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="hand-in-shares-from-your-own-computer">Hand in shares from your own computer</h1>
+
+<blockquote class="warning">
+  <p><strong>Draft, and not in any release yet.</strong> This page belongs to the renewal of the <a href="../glossary.html#share">unseal shares</a> and the <a href="../glossary.html#escrow-package">escrow shares</a>, which gives new shares to everybody when people or keys change. The settings for <code class="language-plaintext highlighter-rouge">ssh</code> were tried with OpenSSH 9.6p1 on Ubuntu 24.04 only. Nobody has tried yet the steps for the folder together with Sealward as a <a href="service.html">service</a> of systemd. Use a test system.</p>
+</blockquote>
+
+<p>When the shares are renewed, several <a href="../glossary.html#key-holder">key holders</a> each hand in one share. With the steps on this page they need not travel to the server: each holder opens the share on their own computer, and only the share goes to the server, through <code class="language-plaintext highlighter-rouge">ssh</code>. <strong>The private key never leaves the holder’s computer.</strong></p>
+
+<p>Without these steps the renewal works too. Then everybody comes to the server.</p>
+
+<p>The way described here is only for the renewal. To unseal a node from your own computer, see <a href="unseal-seal.html#unseal-a-node">unseal a node</a>.</p>
+
+<h2 id="who-does-what">Who does what</h2>
+
+<ul>
+  <li><strong>The administrator</strong> of the server prepares the logins and <code class="language-plaintext highlighter-rouge">ssh</code>. This is the first half of this page.</li>
+  <li><strong>The <a href="../glossary.html#officiant">officiant</a></strong> leads the renewal and tells the holders its code.</li>
+  <li><strong>The <a href="../glossary.html#witness">witness</a></strong> is really another person, not a second name of the officiant. The witness looks at the list of the new holders and at the code on their own, and does not just believe the officiant. The server cannot check this: it only compares the two names, and refuses the same one.</li>
+  <li><strong>Each key holder</strong> hands in their own share with their own login. This is the <a href="#for-key-holders-hand-in-your-share">second half</a>.</li>
+</ul>
+
+<h2 id="prepare-the-server-once">Prepare the server once</h2>
+
+<p>Do this in a quiet hour, on the server on which the renewal will run. You need full <code class="language-plaintext highlighter-rouge">sudo</code> rights there.</p>
+
+<h3 id="1-make-a-login-for-each-holder">1. Make a login for each holder</h3>
+
+<p><strong>Each holder has a login of their own, and nobody shares one.</strong> The server writes down which login handed in a share. It also takes only one share from each login at a time.</p>
+
+<p>If the holders already have <a href="unseal-seal.html#make-a-login-for-each-key-holder">a login for unsealing</a>, use that one. A new holder gets one in the same way. Two things matter:</p>
+
+<ul>
+  <li>The login needs a real shell, because <code class="language-plaintext highlighter-rouge">ssh</code> uses it to start the one allowed program. With <code class="language-plaintext highlighter-rouge">nologin</code> it does not work.</li>
+  <li>The login must print nothing of its own when it starts, for example a greeting from a file such as <code class="language-plaintext highlighter-rouge">.bashrc</code>. The tool cannot read the answer then.</li>
+</ul>
+
+<p>Check also that only <code class="language-plaintext highlighter-rouge">root</code> can change the program that will run:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>ls -ld / /usr /usr/local /usr/local/bin /usr/local/bin/sealward
+</code></pre></div></div>
+
+<p>All five must belong to <code class="language-plaintext highlighter-rouge">root</code>, and nobody else may have the right to write there.</p>
+
+<h3 id="2-make-the-group">2. Make the group</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo groupadd --system sealward-holders
+</code></pre></div></div>
+
+<blockquote class="warning">
+  <p><strong>Never put these logins into the group <code class="language-plaintext highlighter-rouge">sealward-holders</code>: an administrator, the officiant, the service account <code class="language-plaintext highlighter-rouge">sealward</code>, or <code class="language-plaintext highlighter-rouge">root</code>.</strong> Whoever is in the group gets no command line over <code class="language-plaintext highlighter-rouge">ssh</code> any more, only the one program for shares. An administrator could lock themselves out of the server in this way.</p>
+</blockquote>
+
+<p><strong>Whoever administers the server holds no share, and neither does the officiant.</strong> Most larger organisations forbid it by policy, so that no person has both duties. If yours has such a policy, follow it.</p>
+
+<p>There is one exception: a team of up to five people that chose at the first setup that <a href="first-setup.html#the-same-people-for-everything">the same people hold everything</a>. It is never allowed with the <a href="../glossary.html#profile">profile</a> <code class="language-plaintext highlighter-rouge">fips</code>. <strong>Sealward knows keys, not people.</strong> So with separate groups it cannot notice that an administrator holds a share: your organisation must check this itself.</p>
+
+<p>If your team needs the exception, make a second login for this person that is used only for the share, and never put their administrator login into the group. This keeps their private key off the server.</p>
+
+<blockquote class="warning">
+  <p><strong>A second login does not separate the two roles.</strong> Whoever controls the server can read the shares that pass through it. With a share of their own, this person needs one share less from the others. And an escrow share that somebody has caught cannot be made worthless afterwards.</p>
+</blockquote>
+
+<h3 id="3-write-the-settings-for-ssh">3. Write the settings for ssh</h3>
+
+<p>As administrator, write this to the file <code class="language-plaintext highlighter-rouge">/etc/ssh/sshd_config.d/sealward-holders.conf</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Match Group sealward-holders
+    DisableForwarding yes
+    AllowTcpForwarding no
+    AllowStreamLocalForwarding no
+    AllowAgentForwarding no
+    X11Forwarding no
+    PermitTunnel no
+    PermitTTY no
+    PermitUserRC no
+    ForceCommand /usr/local/bin/sealward escrow relay
+Match all
+</code></pre></div></div>
+
+<p>The same lines are in the source of Sealward, in the file <code class="language-plaintext highlighter-rouge">deploy/sshd/sealward-holders.conf</code>.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Line, What it does" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Line</th>
+      <th scope="col" role="columnheader">What it does</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">Match Group</code></td>
+      <td role="cell" data-label="What it does">The lines below count only for logins in this group.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">DisableForwarding</code>, and the lines with <code class="language-plaintext highlighter-rouge">Forwarding</code></td>
+      <td role="cell" data-label="What it does">A holder cannot reach other programs or ports through the server.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">PermitTunnel no</code></td>
+      <td role="cell" data-label="What it does">No network tunnel through the server.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">PermitTTY</code>, <code class="language-plaintext highlighter-rouge">PermitUserRC</code></td>
+      <td role="cell" data-label="What it does">No terminal, and no start file of the login for <code class="language-plaintext highlighter-rouge">ssh</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">ForceCommand</code></td>
+      <td role="cell" data-label="What it does">Whatever the holder asks for, the server runs only this program. It carries one share to Sealward and the answer back.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">Match all</code></td>
+      <td role="cell" data-label="What it does">The lines after it count for everybody again.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<blockquote class="warning">
+  <p><strong>Leave out none of these lines, and do not replace them with the word <code class="language-plaintext highlighter-rouge">restrict</code></strong> in the file <code class="language-plaintext highlighter-rouge">authorized_keys</code> of a login. In some versions of OpenSSH, also in the one of Ubuntu 24.04, <code class="language-plaintext highlighter-rouge">restrict</code> leaves network tunnels open. And never set <code class="language-plaintext highlighter-rouge">AllowTcpForwarding</code> to <code class="language-plaintext highlighter-rouge">yes</code> or <code class="language-plaintext highlighter-rouge">local</code> for this group: every holder could then reach every port that the server reaches, also the <a href="../glossary.html#storage">storage</a>.</p>
+</blockquote>
+
+<p>Then look at the general settings in <code class="language-plaintext highlighter-rouge">/etc/ssh/sshd_config</code> and in the other files of <code class="language-plaintext highlighter-rouge">/etc/ssh/sshd_config.d</code>:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">/etc/ssh/sshd_config</code> must have a line <code class="language-plaintext highlighter-rouge">Include /etc/ssh/sshd_config.d/*.conf</code>. If it has none, write the lines above at the end of that file.</li>
+  <li>
+    <p><strong>If there is already a line <code class="language-plaintext highlighter-rouge">AllowGroups</code>,</strong> the logins of the holders need a group in it that they never leave. Do not add only <code class="language-plaintext highlighter-rouge">sealward-holders</code>: after the renewal the holders are taken out of this group, and then they could not sign in any more, also not to unseal a node. So make a second group, put each holder into it for good, and add both names to the end of the line:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo groupadd --system sealward-logins
+sudo usermod -aG sealward-logins ben
+</code></pre></div>    </div>
+  </li>
+  <li><strong>If there is no line <code class="language-plaintext highlighter-rouge">AllowGroups</code>, never add one for this.</strong> It would shut out everybody whose group is not in it, also the administrators.</li>
+  <li><code class="language-plaintext highlighter-rouge">PermitUserEnvironment</code> must be <code class="language-plaintext highlighter-rouge">no</code>. That is so if the line is missing.</li>
+  <li><code class="language-plaintext highlighter-rouge">AcceptEnv</code> must not have a wide pattern such as <code class="language-plaintext highlighter-rouge">*</code>.</li>
+</ul>
+
+<h3 id="4-check-the-settings-before-they-count">4. Check the settings before they count</h3>
+
+<blockquote class="warning">
+  <p><strong>An earlier line for the same setting wins.</strong> So the right file does not prove that the settings count. Only the check below shows it, and only for the login that you name. Do it for <strong>each</strong> login of a holder.</p>
+</blockquote>
+
+<ol>
+  <li>
+    <p>Look for typing errors. This must print nothing:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo sshd -t
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Put the first holder into the group. Here it is Ben:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo usermod -aG sealward-holders ben
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Ask what will count for this login:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo sshd -T -C user=ben,host=x,addr=127.0.0.1
+</code></pre></div>    </div>
+
+    <p>The list is long. All of these lines must be in it, exactly so:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>disableforwarding yes
+allowtcpforwarding no
+allowstreamlocalforwarding no
+allowagentforwarding no
+x11forwarding no
+permittunnel no
+permittty no
+permituserrc no
+forcecommand /usr/local/bin/sealward escrow relay
+</code></pre></div>    </div>
+
+    <p>If one is different, look for the same setting in an earlier file. The files are read in the order of their names. <strong>Do not go on before all of them are right.</strong></p>
+  </li>
+  <li>
+    <p>Do points 2 and 3 for each other holder.</p>
+  </li>
+  <li>
+    <p>Ask the same for the login of <strong>every</strong> administrator, your own too, with the name in place of <code class="language-plaintext highlighter-rouge">ben</code>. The line <code class="language-plaintext highlighter-rouge">forcecommand /usr/local/bin/sealward escrow relay</code> must <strong>not</strong> be there. If it is, this login is in the group: take it out before you go on. If there is a line <code class="language-plaintext highlighter-rouge">allowgroups</code>, each administrator must be in one of its groups.</p>
+  </li>
+</ol>
+
+<h3 id="5-let-the-settings-count">5. Let the settings count</h3>
+
+<blockquote class="warning">
+  <p><strong>Keep a second session on the server open, and do not close it before you have signed in anew.</strong> If something is wrong with the settings, you can no longer sign in, and only a session that is still open can repair it.</p>
+</blockquote>
+
+<ol>
+  <li>Open a second <code class="language-plaintext highlighter-rouge">ssh</code> session as administrator, and leave it alone.</li>
+  <li>
+    <p>In the first one, let <code class="language-plaintext highlighter-rouge">ssh</code> read its settings again. On Ubuntu:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo systemctl reload ssh
+</code></pre></div>    </div>
+
+    <p>On some other systems the service is called <code class="language-plaintext highlighter-rouge">sshd</code>.</p>
+
+    <p>Ubuntu 24.04 starts <code class="language-plaintext highlighter-rouge">ssh</code> only when somebody connects. So the command can say that the service is not active. That is no mistake: the settings then count from the next start of <code class="language-plaintext highlighter-rouge">ssh</code>, which is the next connection.</p>
+  </li>
+  <li>On your own computer, open a third session with your own login. Only when that works, close the second one.</li>
+</ol>
+
+<h3 id="6-each-holder-tries-the-way-once">6. Each holder tries the way once</h3>
+
+<p>Each holder does <a href="#try-the-connection">try the connection</a> from their own computer.</p>
+
+<p>When all have done it, take the logins out of the group again until the renewal, as in points 1, 2 and 4 of <a href="#after-the-renewal">after the renewal</a>. <strong>As long as a login is in the group, it cannot unseal a node.</strong> The settings for <code class="language-plaintext highlighter-rouge">ssh</code> can stay.</p>
+
+<h2 id="for-each-renewal">For each renewal</h2>
+
+<h3 id="1-put-the-holders-into-the-group">1. Put the holders into the group</h3>
+
+<p>This concerns everybody who hands in a share: the holders of the old escrow shares, and the new holders. With each name in place of <code class="language-plaintext highlighter-rouge">ben</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo usermod -aG sealward-holders ben
+getent group sealward-holders
+</code></pre></div></div>
+
+<p>The second command shows who is in the group. It must show the holders of this renewal and nobody else. Then do the check with <code class="language-plaintext highlighter-rouge">sshd -T -C</code> from <a href="#4-check-the-settings-before-they-count">above</a> again for each of them: other settings of the server may have changed since.</p>
+
+<h3 id="2-make-the-folder">2. Make the folder</h3>
+
+<blockquote class="warning">
+  <p><strong>Not proven yet:</strong> nobody has tried the folder together with the systemd service and its <a href="service.html#restrict-the-service">restrictions</a>. If it does not work, nothing is lost: the holders come to the server.</p>
+</blockquote>
+
+<p>Sealward gives the holders a socket file in the folder <code class="language-plaintext highlighter-rouge">/run/sealward-holders</code>. <strong>This folder exists only while shares are being renewed.</strong> Make it <strong>before</strong> Sealward is started for the renewal:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo install -d -m 2750 -o sealward -g sealward-holders \
+  /run/sealward-holders
+stat -c '%a %U %G' /run/sealward-holders
+</code></pre></div></div>
+
+<p>The second command must say <code class="language-plaintext highlighter-rouge">2750 sealward sealward-holders</code>. With any other owner, group or mode Sealward does not use the folder.</p>
+
+<ul>
+  <li>If you make the folder when Sealward already runs for the renewal, it can be too late. Then the officiant must cancel and start again.</li>
+  <li>If the computer restarts, the folder is gone. Make it again before Sealward starts.</li>
+  <li>If you <a href="service.html#restrict-the-service">restricted the service</a>, the line <code class="language-plaintext highlighter-rouge">ReadWritePaths</code> in <code class="language-plaintext highlighter-rouge">restrict.conf</code> must also hold <code class="language-plaintext highlighter-rouge">-/run/sealward-holders</code>. The <code class="language-plaintext highlighter-rouge">-</code> means that the folder may be missing.</li>
+</ul>
+
+<h3 id="3-see-whether-the-way-is-open">3. See whether the way is open</h3>
+
+<p>When the officiant has begun the renewal, look on the server:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward escrow status \
+  --address unix:///run/sealward/admin.sock
+</code></pre></div></div>
+
+<div class="scroll stack" role="group" aria-label="Table: The answer holds, Meaning" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The answer holds</th>
+      <th scope="col" role="columnheader">Meaning</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The answer holds"><code class="language-plaintext highlighter-rouge">Holders can hand in from their own computer: sealward escrow share --ssh LOGIN@SERVER.</code></td>
+      <td role="cell" data-label="Meaning">The way is open.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The answer holds"><code class="language-plaintext highlighter-rouge">The way for the holders over ssh is being opened. Ask again in a moment.</code></td>
+      <td role="cell" data-label="Meaning">Wait some seconds.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The answer holds"><code class="language-plaintext highlighter-rouge">Holders cannot hand in over ssh:</code> and a reason</td>
+      <td role="cell" data-label="Meaning">Something is wrong with the folder; the text says what. Let the holders come to the server. Or the officiant cancels, you repair the folder, and Sealward is started for the renewal again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The answer holds"><code class="language-plaintext highlighter-rouge">The way for the holders over ssh is closed: no share is needed any more.</code></td>
+      <td role="cell" data-label="Meaning">All shares are in.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h3 id="after-the-renewal">After the renewal</h3>
+
+<p>Do this as soon as the renewal is finished or cancelled, and <strong>before the node is unsealed again:</strong> the login of a holder cannot unseal while it is in the group.</p>
+
+<ol>
+  <li>
+    <p>Take each holder out of the group and end the sessions of the login:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo gpasswd -d ben sealward-holders
+sudo loginctl terminate-user ben
+</code></pre></div>    </div>
+
+    <p>If the second command says that this user is not signed in, that is fine. But it ends only sessions that the system has registered. So look whether a program of this login still runs:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>pgrep -u ben
+</code></pre></div>    </div>
+
+    <p>This must show nothing. If numbers are left, end these programs, and look again:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo pkill -KILL -u ben
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Check that the group is empty. After the last <code class="language-plaintext highlighter-rouge">:</code> there must be no name:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>getent group sealward-holders
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Remove the folder:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo rm -r /run/sealward-holders
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Let each holder <a href="unseal-seal.html#try-the-connection-once">try the connection for unsealing</a> once. This shows that they can still sign in without the group, and can unseal the node.</p>
+  </li>
+</ol>
+
+<p>If somebody is no longer a key holder, remove the login too: <code class="language-plaintext highlighter-rouge">sudo userdel --remove NAME</code>. This deletes the home folder of that login.</p>
+
+<h2 id="for-key-holders-hand-in-your-share">For key holders: hand in your share</h2>
+
+<h3 id="before-you-begin">Before you begin</h3>
+
+<blockquote class="warning">
+  <p><strong>Use only a computer that you trust.</strong> An escrow share that somebody else has caught cannot be made worthless. Enough of them, together with the escrow package, open all data, even without the server. If your computer may be under foreign control, stop, and tell the officiant: your key then counts as stolen.</p>
+</blockquote>
+
+<ul>
+  <li><strong>Never act because of a message.</strong> First speak with the officiant by telephone, at a number that you already know. The officiant confirms the renewal and reads you its code.</li>
+  <li><strong>Use only your own login,</strong> and never hand in a share for somebody else.</li>
+  <li><strong>Never send a share or a private key</strong> by e-mail or in a chat, and give your private key to nobody.</li>
+</ul>
+
+<h3 id="what-you-need">What you need</h3>
+
+<ul>
+  <li>A computer of your own with <strong>Linux</strong>, with the programs <code class="language-plaintext highlighter-rouge">sealward</code> and <code class="language-plaintext highlighter-rouge">ssh</code>. On <strong>Windows</strong>, use Linux inside WSL 2, and run all commands there. Keep your files in your home folder inside that Linux and not on a Windows drive: there they cannot be closed to others, and the tool refuses them. Nobody has tried this page in WSL 2 yet.</li>
+  <li>Your private key, for example <code class="language-plaintext highlighter-rouge">ben-key.pem</code>.</li>
+  <li>Your file <code class="language-plaintext highlighter-rouge">NAME.sealward.json</code>. For the first step it is the <strong>old</strong> one, for the second step the <strong>new</strong> one that the officiant gives you.</li>
+  <li>Your login on the server and the <code class="language-plaintext highlighter-rouge">ssh</code> key for it, here <code class="language-plaintext highlighter-rouge">~/.ssh/sealward-node</code>.</li>
+  <li>The name of the server on which the renewal runs. If you have several nodes, ask for the name of exactly this one.</li>
+</ul>
+
+<h3 id="try-the-connection">Try the connection</h3>
+
+<p>Do this some days before, when the administrator asks you to. No share is sent:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>ssh -T -a -x -i ~/.ssh/sealward-node \
+  -l ben sealward.example.com &lt; /dev/null
+</code></pre></div></div>
+
+<p>The first time, <code class="language-plaintext highlighter-rouge">ssh</code> shows the fingerprint of the server and asks whether to go on. <strong>Compare it by telephone with the administrator before you type <code class="language-plaintext highlighter-rouge">yes</code>.</strong> Otherwise your share could go to a computer that only pretends to be the server. The administrator sees it on the server with <code class="language-plaintext highlighter-rouge">ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>.</p>
+
+<p>Do not leave out this step. The tool <code class="language-plaintext highlighter-rouge">sealward</code> accepts only a server that your computer already knows.</p>
+
+<p>Then this answer is right, because no renewal is running yet:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward relay: no renewal of the shares is running on this server, or its holders hand in at the server
+</code></pre></div></div>
+
+<p><strong>If you get a command line, another text or nothing at all, tell the administrator.</strong> The login is then probably not in the group, or an earlier setting wins. The administrator checks it with <a href="#4-check-the-settings-before-they-count"><code class="language-plaintext highlighter-rouge">sshd -T -C</code></a> for your login.</p>
+
+<h3 id="1-look-at-the-list">1. Look at the list</h3>
+
+<p>When the renewal is running and the officiant has called you, ask for the state, with your own login and the name of the server:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward escrow status --ssh ben@sealward.example.com \
+  --ssh-key-file ~/.ssh/sealward-node
+</code></pre></div></div>
+
+<p>This changes nothing. If your <code class="language-plaintext highlighter-rouge">ssh</code> key has a passphrase, <code class="language-plaintext highlighter-rouge">ssh</code> asks for it.</p>
+
+<p>You see the code of the list, and everybody who gets new shares, each with the full fingerprint of the key. Compare now, before you hand in anything:</p>
+
+<ul>
+  <li><strong>The code</strong> with the one that the officiant read to you.</li>
+  <li><strong>Each fingerprint</strong> with the person whose key it is, in person or by telephone at a number that you know. The server does not know any names. A stranger on this list would get a share of your server.</li>
+</ul>
+
+<p>If you have the public key files of these people, add <code class="language-plaintext highlighter-rouge">--holder FILE</code> once for each. Then the list shows the names of your files. Compare the fingerprints all the same.</p>
+
+<blockquote class="warning">
+  <p><strong>If the code or one fingerprint is not right, or if you do not know one of the people, stop.</strong> Hand in nothing. Call the officiant and the <a href="../glossary.html#witness">witness</a>.</p>
+</blockquote>
+
+<h3 id="2-hand-in-your-old-escrow-share">2. Hand in your old escrow share</h3>
+
+<p>This is for the holders of the <strong>old</strong> escrow shares. All of them call each other first, because <strong>between two shares there may be at most 60 seconds.</strong> After a longer pause the server forgets the shares, and everybody hands in again. For this whole step there are 15 minutes.</p>
+
+<p>With the code that you <strong>heard</strong> in place of <code class="language-plaintext highlighter-rouge">CODE</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward escrow share --ssh ben@sealward.example.com \
+  --ssh-key-file ~/.ssh/sealward-node --code CODE \
+  --holder-file ben.sealward.json --key-file ben-key.pem
+</code></pre></div></div>
+
+<p>The tool connects twice: first it reads the list, then it sends the share. <strong>So <code class="language-plaintext highlighter-rouge">ssh</code> can ask for your passphrase two times.</strong> To save time, load the key into an <code class="language-plaintext highlighter-rouge">ssh</code> agent before: <code class="language-plaintext highlighter-rouge">ssh-add ~/.ssh/sealward-node</code>.</p>
+
+<p>The tool makes the code itself from the list and stops if yours is another one. Then it shows the list and asks:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Did each person on the list read you this fingerprint, and are all right?
+</code></pre></div></div>
+
+<p>Answer <code class="language-plaintext highlighter-rouge">y</code> only if you have compared them all. Only after that the tool opens your share and sends it. It then says one of these:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Share accepted: 1 of 2 received.</code> The next holder goes on.</li>
+  <li><code class="language-plaintext highlighter-rouge">Share accepted: the new shares are made.</code> Tell the officiant. You have done your part.</li>
+</ul>
+
+<h3 id="3-show-that-your-new-share-opens">3. Show that your new share opens</h3>
+
+<p>This is for the <strong>new</strong> holders, also for those who stay. The officiant gives each of them a new file. There are two hours from the moment at which the new shares were made until the officiant must finish.</p>
+
+<ol>
+  <li>
+    <p>Put the new file into a folder of its own, so that it does not replace the old one. Then try it. Nothing is sent:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward custodian open --check \
+  --holder-file ben.sealward.json --key-file ben-key.pem
+</code></pre></div>    </div>
+
+    <p>Compare the code. Tell the witness and one holder of an escrow share that your file opens, and which check value the escrow package has.</p>
+  </li>
+  <li>
+    <p><strong>Wait until everybody on the list has done the same.</strong> If one person cannot open the file, or did not get one, nobody goes on: the officiant cancels, and nothing has changed.</p>
+  </li>
+  <li>
+    <p>Then as many new holders as are needed to unseal hand in their new unseal share, again with at most 60 seconds between two. It is the same command as in step 2, but now with the <strong>new</strong> file. The tool asks whether everybody on the list has reported. Answer <code class="language-plaintext highlighter-rouge">y</code> only if that is so.</p>
+
+    <p>The share is only tested. When enough people have done it, the tool says <code class="language-plaintext highlighter-rouge">Your new share works, and enough people have proven theirs.</code> Tell the officiant, who finishes the renewal.</p>
+  </li>
+  <li>
+    <p>After the officiant has finished, you get one more file, now with the escrow package. Try it in the same way. The check value must be the one from before. Tell the witness.</p>
+  </li>
+</ol>
+
+<p><strong>Keep your old file and your old private key</strong> until the officiant tells you that the renewal is finished and that the old backups are gone. The reason is on the page <a href="replace-key-holder.html#after-a-change-first-the-backup-then-the-old-keys">when a key holder leaves</a>.</p>
+
+<h2 id="what-the-answers-mean">What the answers mean</h2>
+
+<p>Lines that begin with <code class="language-plaintext highlighter-rouge">ssh:</code> come from <code class="language-plaintext highlighter-rouge">ssh</code> or from the server, not from the tool on your computer.</p>
+
+<h3 id="nothing-was-sent">Nothing was sent</h3>
+
+<p>After these answers you can correct the cause and run the same command again.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: You see, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">You see</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">Host key verification failed.</code></td>
+      <td role="cell" data-label="What to do">Your computer does not know the server, or its key has changed. <strong>Stop,</strong> and compare the fingerprint with the administrator, as in <a href="#try-the-connection">try the connection</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">Permission denied</code></td>
+      <td role="cell" data-label="What to do">Check the name of the login and the file after <code class="language-plaintext highlighter-rouge">--ssh-key-file</code>. The administrator checks the login, and <code class="language-plaintext highlighter-rouge">AllowGroups</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">The ssh program of this computer could not be started.</code></td>
+      <td role="cell" data-label="What to do">Install the OpenSSH client.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">sealward relay: this login is not one of the holders of this server</code></td>
+      <td role="cell" data-label="What to do">The login is not in the group <code class="language-plaintext highlighter-rouge">sealward-holders</code>. Tell the administrator.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">sealward relay: no renewal of the shares is running on this server, or its holders hand in at the server</code></td>
+      <td role="cell" data-label="What to do">The renewal has not begun, is over, or runs on another node. Or the administrator has not made the folder. Ask the officiant.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">sealward relay: the folder for the holders on this server is not as it must be: tell the administrator</code></td>
+      <td role="cell" data-label="What to do"><strong>Do not try again.</strong> The folder or the socket file in it belongs to somebody else than it should. The administrator finds out why before anybody hands in a share.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">The server gave no readable answer. No share was sent.</code></td>
+      <td role="cell" data-label="What to do">Read the lines with <code class="language-plaintext highlighter-rouge">ssh:</code> above it. Often the login prints a greeting, or it is not in the group.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">No renewal is running on this server.</code></td>
+      <td role="cell" data-label="What to do">Ask the officiant.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">The list on this server does not have the code you typed.</code></td>
+      <td role="cell" data-label="What to do">Call the officiant and hear the code again. <strong>If it stays different, stop:</strong> somebody may have changed the list. Tell the witness.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">This is not a file of this renewal: it has another code, or none.</code></td>
+      <td role="cell" data-label="What to do">Now your <strong>new</strong> file is needed.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">Your escrow share belongs to another escrow package than the one of this renewal.</code></td>
+      <td role="cell" data-label="What to do">Your file and the package of the officiant are from different times. Tell the officiant, and look for the file of the last renewal.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">No share is needed any more: enough new holders have proven theirs.</code></td>
+      <td role="cell" data-label="What to do">You need not do anything.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">The status was shown a moment ago: wait a second.</code></td>
+      <td role="cell" data-label="What to do">Wait a second and run the command again. This command sent no share. A share from an <strong>earlier</strong> command may be in all the same.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h3 id="the-share-was-refused">The share was refused</h3>
+
+<div class="scroll stack" role="group" aria-label="Table: You see, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">You see</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">A share of this login is held already: one login hands in one share.</code></td>
+      <td role="cell" data-label="What to do">A share from your login is in. If it was you, wait. <strong>If it was not you, call the officiant now:</strong> somebody else uses your login.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">Duplicate share.</code></td>
+      <td role="cell" data-label="What to do">A share with this number is in already, from another login. <strong>If you did not hand yours in yourself, call the officiant now:</strong> somebody else has your share or a false copy of it. If you did, somebody else must hand in the next one.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">No escrow load in progress.</code></td>
+      <td role="cell" data-label="What to do">The renewal has ended. Ask the officiant whether it begins again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">The share belongs to another escrow package.</code> or <code class="language-plaintext highlighter-rouge">This is not one of the new unseal shares of this attempt.</code></td>
+      <td role="cell" data-label="What to do">You used the wrong file. Take the one that the officiant asks for. If it is the right file, call the officiant.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">Invalid share.</code></td>
+      <td role="cell" data-label="What to do">It is not a share of this server, or not a whole one. Check that you use the right file.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">The escrow shares do not open the package.</code> or <code class="language-plaintext highlighter-rouge">The new unseal shares do not open the new record: hand them in again.</code></td>
+      <td role="cell" data-label="What to do">One of the shares is wrong, and the server cannot tell whose. All hand in again. After five such tries the renewal ends, and nothing has changed.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">Two combinations with a share of this login did not fit: come to the server and hand your share in there; this does not say that your share is wrong.</code></td>
+      <td role="cell" data-label="What to do">Call the officiant, and go to the server with your file and your key.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">Five shares of this login were refused: it is blocked until this ceremony ends.</code></td>
+      <td role="cell" data-label="What to do">Call the officiant. Somebody else hands in a share, or the renewal begins again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">The code does not match this attempt: stop, and call the officiant.</code> or <code class="language-plaintext highlighter-rouge">Nonce does not match.</code></td>
+      <td role="cell" data-label="What to do">Another renewal runs now. Hear its code from the officiant.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">The escrow load has expired; start again.</code></td>
+      <td role="cell" data-label="What to do">The time was over. Nothing has changed. The officiant begins again.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h3 id="it-is-not-known-whether-the-share-arrived">It is not known whether the share arrived</h3>
+
+<div class="scroll stack" role="group" aria-label="Table: You see, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">You see</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">The share may have been taken: look at the status.</code></td>
+      <td role="cell" data-label="What to do"><strong>Do not hand in again yet.</strong> Run <code class="language-plaintext highlighter-rouge">sealward escrow status</code> in the same way as before, and ask the officiant whether your share arrived.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see"><code class="language-plaintext highlighter-rouge">A share of this login is being judged: wait.</code></td>
+      <td role="cell" data-label="What to do">Look at the status in a moment, before you try again.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>If nothing helps, go to the server and hand in your share there. The renewal does not depend on this way.</p>
+
+</main>
+</div>
+</body>
+</html>

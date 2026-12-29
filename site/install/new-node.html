@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>When a node is new, or lost its state folder</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html" aria-current="page">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html" aria-current="page">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="when-a-node-is-new-or-lost-its-state-folder">When a node is new, or lost its state folder</h1>
+
+<blockquote class="warning">
+  <p><strong>Draft.</strong> Nobody has followed the steps on this page from beginning to end yet. That a new node waits and then joins was tried with etcd on one computer, not yet with etcd on three. Try it with test data first.</p>
+</blockquote>
+
+<p>Each <a href="../glossary.html#node">node</a> remembers in its <a href="requirements.html#two-folders">state folder</a> what it has seen of the <a href="../glossary.html#cluster">cluster</a>. A node without this memory cannot know whether the <a href="../glossary.html#storage">storage</a> holds the newest data, or an old copy that somebody put back. So it does not trust the storage. It waits for a node that knows the cluster.</p>
+
+<p>This is so for</p>
+
+<ul>
+  <li>a node on a new computer,</li>
+  <li>a node whose state folder was lost, emptied or <a href="#move-the-state-folder-aside">moved aside</a>,</li>
+  <li>a container that was replaced without keeping the state folder.</li>
+</ul>
+
+<h2 id="what-such-a-node-does">What such a node does</h2>
+
+<ol>
+  <li>You unseal it as usual, or it unseals itself with a <a href="../glossary.html#key-file">key file</a>.</li>
+  <li>It serves nothing and does not become the <a href="../glossary.html#active-node">active node</a>. Its <a href="health.html">health</a> is 503. It asks the active node for a proof that the cluster is alive.</li>
+  <li>When the active node answers, the new node joins, and its health is 429. This normally takes some seconds. Several new nodes join one after the other.</li>
+  <li>If no active node answers for 10 minutes, it locks itself. Time in which it cannot read the storage does not count.</li>
+</ol>
+
+<p>No token ends when a node joins in this way.</p>
+
+<blockquote class="warning">
+  <p><strong><code class="language-plaintext highlighter-rouge">sealward status</code> does not show that a node waits.</strong> It says <code class="language-plaintext highlighter-rouge">The server is unlocked. This node is on standby</code>, although the node serves nothing yet. Ask for the <a href="health.html#ask-a-node">health</a> of this node, at its own address: only 429 or 200 means that it is ready.</p>
+</blockquote>
+
+<h2 id="add-a-node-to-a-cluster">Add a node to a cluster</h2>
+
+<p>You need a cluster that is <a href="first-setup.html">set up</a>, with an active node that you leave running, and enough <a href="../glossary.html#key-holder">key holders</a> to unseal the new node.</p>
+
+<blockquote class="warning">
+  <p><strong>Keep a node that already works running until every new node answers 429.</strong> If you stop it earlier, the new nodes cannot join, and none of them takes over.</p>
+</blockquote>
+
+<ol>
+  <li>On the new computer, <a href="prepare-computer.html">prepare the computer</a>, put the <a href="certificates.html#which-file-goes-where">certificates</a> in place, write <a href="configuration-file.html">the configuration file</a>, and <a href="service.html">run the service</a>. The certificate for users must hold the name and address of this node. The <a href="configuration-file.html#settings-that-must-stay-the-same">settings that must stay the same</a> are as on the other nodes.</li>
+  <li><a href="audit-device.html#1-make-a-folder-on-every-node">Make the folder for the audit log</a> on it, and a <a href="unseal-seal.html#make-a-login-for-each-key-holder">login for each key holder</a>.</li>
+  <li><strong>Do not run <code class="language-plaintext highlighter-rouge">sealward init</code> on it.</strong> The new node belongs to the cluster that is there. If its health is 501, its storage address or its <code class="language-plaintext highlighter-rouge">product_prefix</code> is wrong: correct it first.</li>
+  <li>Check that one of the other nodes answers 200 for its <a href="health.html">health</a>.</li>
+  <li><a href="unseal-seal.html#unseal-a-node">Unseal the new node</a>, with the same shares as the others.</li>
+  <li>Ask for the health of the new node until it is 429.</li>
+  <li>Only then add the next node, or stop another one.</li>
+</ol>
+
+<p>If the health stays 503, see <a href="#if-the-node-goes-on-waiting">if the node goes on waiting</a>.</p>
+
+<h2 id="if-the-node-goes-on-waiting">If the node goes on waiting</h2>
+
+<p>Look at the messages of the node that waits:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo journalctl -u sealward -n 100
+</code></pre></div></div>
+
+<div class="scroll stack" role="group" aria-label="Table: The line, When, What it means" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The line</th>
+      <th scope="col" role="columnheader">When</th>
+      <th scope="col" role="columnheader">What it means</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The line"><code class="language-plaintext highlighter-rouge">sealward: critical: no local state found: this node serves nothing until the active node has proved the storage to it</code></td>
+      <td role="cell" data-label="When">At the unseal</td>
+      <td role="cell" data-label="What it means">The node has no memory of a cluster. <strong>If this node ran before, its state folder was lost or removed: find out why.</strong></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line"><code class="language-plaintext highlighter-rouge">sealward: critical: first use: this node took its marks over from the cluster</code></td>
+      <td role="cell" data-label="When">When the node joins</td>
+      <td role="cell" data-label="What it means">The active node has answered. From now on this node remembers the cluster.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line"><code class="language-plaintext highlighter-rouge">sealward: this node has no sentinel mark of this cluster: it asks the active node and does not take the lead</code></td>
+      <td role="cell" data-label="When">At once</td>
+      <td role="cell" data-label="What it means">The node waits.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line"><code class="language-plaintext highlighter-rouge">sealward: critical: no active node answers this new node:</code>, and more text</td>
+      <td role="cell" data-label="When">After one minute</td>
+      <td role="cell" data-label="What it means">Nobody has answered. See below.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line"><code class="language-plaintext highlighter-rouge">sealward: critical: no active node answered for 10 minutes: this node seals itself.</code>, and more text</td>
+      <td role="cell" data-label="When">After 10 minutes</td>
+      <td role="cell" data-label="What it means">The node has locked itself.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><strong>If any node still has its state folder from before,</strong> start and <a href="unseal-seal.html#unseal-a-node">unseal</a> that node. It becomes active, and the new node joins. No token ends. If the new node has locked itself already, unseal it again; one with a key file needs <a href="#unseal-a-key-file-node-that-stays-locked"><code class="language-plaintext highlighter-rouge">keyfile-unseal</code></a>.</p>
+
+<p><strong>If an active node runs</strong> and the new node waits all the same, check that both use the same storage and the same <code class="language-plaintext highlighter-rouge">product_prefix</code>, and run the same version of Sealward.</p>
+
+<p><strong>If no node has its state folder any more,</strong> go on with the next part.</p>
+
+<h2 id="if-no-node-has-its-state-folder-any-more">If no node has its state folder any more</h2>
+
+<p>This is so when a cluster has one node and that node lost its state folder, or when all nodes lost theirs. There is one way back. It tells one node, on purpose, to trust the storage as it is.</p>
+
+<blockquote class="warning">
+  <p><strong>This ends all tokens and closes the sign-in for everybody,</strong> and it cannot be undone. Only enough holders of <a href="../glossary.html#recovery-share">recovery shares</a> can open the sign-in again. <strong>Without them nobody can sign in any more, also no administrator.</strong> Check their shares first.</p>
+</blockquote>
+
+<blockquote class="warning">
+  <p><strong>Do this only if you know why the state folder is gone, and that nobody has changed the storage.</strong> The node then accepts what is there, also if a stranger has put it there. If you are not sure, leave all nodes locked and keep the storage and the messages.</p>
+</blockquote>
+
+<p>The steps are on the page <a href="restore-storage.html">after restoring the storage from a backup</a>, also if you restored nothing:</p>
+
+<ol>
+  <li>Do its <a href="restore-storage.html#1-be-sure-of-the-reason">step 1</a> and <a href="restore-storage.html#2-close-the-port-then-stop-all-nodes">step 2</a>: check the shares, close the port, stop all nodes. The shares that count are the present ones.</li>
+  <li>Leave out step 3. There is no backup to put back.</li>
+  <li>Do <a href="restore-storage.html#4-tell-the-nodes-that-this-is-right">step 4</a> on <strong>one</strong> node only, and all further steps after it. Write the true reason into the command, for example <code class="language-plaintext highlighter-rouge">--reason "state folder lost, disk replaced"</code>.</li>
+</ol>
+
+<h2 id="unseal-a-key-file-node-that-stays-locked">Unseal a key-file node that stays locked</h2>
+
+<p>A node with a <a href="../glossary.html#key-file">key file</a> that has locked itself stays locked, also after a restart. Its messages say <code class="language-plaintext highlighter-rouge">this node is held sealed since</code>, with the time. First find out why it locked itself. If the reason was that no active node answered, and there is an active node now, run this on the locked node, together with a <a href="restore-storage.html#the-witness">witness</a>, and with your own two names and your own reason:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward vault-bin keyfile-unseal /etc/sealward/sealward.conf \
+  --operator amina --witness ben --reason "an active node runs again"
+</code></pre></div></div>
+
+<p>The answer must be <code class="language-plaintext highlighter-rouge">keyfile-unseal: applied</code>.</p>
+
+<h2 id="if-the-state-file-cannot-be-read">If the state file cannot be read</h2>
+
+<p>The node then stays locked and says <code class="language-plaintext highlighter-rouge">sealward: critical: local state unusable</code>, with a cause:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Cause, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Cause</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Cause"><code class="language-plaintext highlighter-rouge">cause=read</code></td>
+      <td role="cell" data-label="What to do">The disk may be slow or broken. Repair it. The node tries again every 10 seconds by itself.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Cause"><code class="language-plaintext highlighter-rouge">cause=newer-version</code></td>
+      <td role="cell" data-label="What to do">An older version of Sealward runs than the one that wrote the file. Start the right version. Reset nothing.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Cause"><code class="language-plaintext highlighter-rouge">cause=decode</code>, or a disk that you cannot repair</td>
+      <td role="cell" data-label="What to do">The file is damaged. Go on below.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>For a damaged file, it matters whether another node is active:</p>
+
+<ul>
+  <li><strong>Another node is active</strong> and answers 200 for its health: <a href="#move-the-state-folder-aside">move the state folder aside</a>. The node then joins like a new one, and nobody has to sign in again.</li>
+  <li><strong>No other node can become active:</strong> the only way is <code class="language-plaintext highlighter-rouge">mark-reset</code> with <code class="language-plaintext highlighter-rouge">--mark all</code>, as in <a href="#if-no-node-has-its-state-folder-any-more">if no node has its state folder any more</a>. <strong>It ends all tokens and closes the sign-in, and you need the holders of the recovery shares.</strong> Do not move the folder. The node keeps the damaged file under the name <code class="language-plaintext highlighter-rouge">local-state.corrupt-</code> and a number. Keep it too: it can help to find the cause. A node with a key file then also needs <a href="#unseal-a-key-file-node-that-stays-locked"><code class="language-plaintext highlighter-rouge">keyfile-unseal</code></a>.</li>
+</ul>
+
+<h2 id="move-the-state-folder-aside">Move the state folder aside</h2>
+
+<blockquote class="warning">
+  <p><strong>Do this only on a node that is not needed, while another node is active,</strong> and only when a page of this guide sends you here. Never do it to get rid of a line with the word <code class="language-plaintext highlighter-rouge">rollback</code>: that line is a warning about the storage, and the node would forget what it has seen.</p>
+</blockquote>
+
+<p><strong>Not if the node was locked on purpose,</strong> by a person or because it found something wrong: its messages then say <code class="language-plaintext highlighter-rouge">this node is held sealed since</code>. The folder also remembers that lock. Without the folder, a node with a <a href="../glossary.html#key-file">key file</a> unlocks itself at the next start. Find the reason for the lock first. Do not do it either while a <a href="restore-storage.html">restore</a> is not finished.</p>
+
+<p>Do it together with a second person, the <a href="restore-storage.html#the-witness">witness</a>, and write down the date, both names, the node, and the reason. The server cannot record this step for you.</p>
+
+<p>Audit records that wait in the old folder are not sent any more. So move the folder, and never delete it. If the state folder is a disk or volume of its own, it cannot be moved like this: attach a new, empty volume in its place, and keep the old one.</p>
+
+<p>On the node whose state folder you move, with the date of today in the name:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo systemctl stop sealward
+sudo mv /var/lib/sealward/state /var/lib/sealward/state-old-2030-01-31
+sudo install -d -m 0700 -o sealward -g sealward /var/lib/sealward/state
+sudo systemctl start sealward
+</code></pre></div></div>
+
+<p>Then <a href="unseal-seal.html#unseal-a-node">unseal the node</a> and ask for its <a href="health.html">health</a>, until it is 429.</p>
+
+<h2 id="so-that-this-does-not-happen">So that this does not happen</h2>
+
+<ul>
+  <li><strong>Keep the state folder on a disk or volume that lasts.</strong> In a container it needs a volume of its own that stays when the container is replaced. Each node has its own.</li>
+  <li><strong>After all nodes were stopped, first unseal a node that ran before.</strong> See <a href="stop-restart.html#start-again-after-all-nodes-were-stopped">start again after all nodes were stopped</a>.</li>
+  <li><strong>Have at least two nodes for real use.</strong> If one loses its state folder, it joins the other.</li>
+  <li><strong>Know that enough holders of recovery shares can be found,</strong> and keep <code class="language-plaintext highlighter-rouge">generate-root</code> in the <a href="configuration-file.html#a-way-back-to-a-root-token">configuration file</a>. Without both there is no way back when no node has its state folder.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

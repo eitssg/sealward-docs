@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Sign in with a name and a password</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html" aria-current="page">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html" aria-current="page">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="sign-in-with-a-name-and-a-password">Sign in with a name and a password</h1>
+
+<blockquote class="warning">
+  <p><strong>Draft.</strong> Signing in is built, but nobody has followed this page from beginning to end yet.</p>
+</blockquote>
+
+<p>When you sign in, Sealward gives you a <a href="../glossary.html#token">token</a>. You send the token with every request, and not the password. This page shows how to try your password, how to stay signed in, how long the token lasts, how to change your password, and what to do when your account is locked.</p>
+
+<p>The program <code class="language-plaintext highlighter-rouge">sealward</code> asks for your password and does not show it. So the password is never in a file, in a command line or in the history of the shell.</p>
+
+<h2 id="what-you-need">What you need</h2>
+
+<ul>
+  <li><strong>Your name and your password.</strong> An administrator makes your account.</li>
+  <li><strong>The program <code class="language-plaintext highlighter-rouge">sealward</code></strong> on your computer, <a href="../install/requirements.html#linux-and-a-user-account">for now with Linux</a>.</li>
+  <li><strong>The file <code class="language-plaintext highlighter-rouge">ca.pem</code></strong> from your administrator. With it the program knows that it talks to the right server.</li>
+  <li><strong>The address that applications use.</strong> The commands on this page do not work with the address of the <code class="language-plaintext highlighter-rouge">admin</code> listener or with its socket file.</li>
+  <li><strong>The right computer.</strong> Your account can be bound to certain network addresses. Then you can sign in only from there.</li>
+  <li><strong>The name of the <a href="../glossary.html#sign-in-method">sign-in method</a>,</strong> if it is not the usual one, <code class="language-plaintext highlighter-rouge">userpass</code>. Your administrator knows it. Then add <code class="language-plaintext highlighter-rouge">--sign-in-path</code> and this name to each command on this page that has <code class="language-plaintext highlighter-rouge">--name</code>.</li>
+</ul>
+
+<blockquote class="warning">
+  <p><strong>If you paste your password, copy only the password itself,</strong> not a second line with it. The tool throws the rest of a pasted text away, but what arrives after the tool has ended goes to the shell, which may show it or run it as a command.</p>
+</blockquote>
+
+<h2 id="only-try-your-name-and-password">Only try your name and password</h2>
+
+<p>Do this to see whether your password works, for example after it was changed. In the folder with <code class="language-plaintext highlighter-rouge">ca.pem</code>, with your own name in place of <code class="language-plaintext highlighter-rouge">alice</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward login --name alice \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div></div>
+
+<p>The tool asks for your password. When all is well, it says:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Your name and password work. You are signed out again. To stay signed in, add --out FILE.
+</code></pre></div></div>
+
+<p>Nothing is left behind. Otherwise see <a href="#if-you-cannot-sign-in">if you cannot sign in</a>.</p>
+
+<p><strong>You have a new account, and the first password does not work? Tell the administrator who made the account at once.</strong> Somebody else may have used it before you.</p>
+
+<h2 id="sign-in">Sign in</h2>
+
+<p>Stay signed in only if you need a token for other commands. To change your password or to <a href="../install/administrator-report.html">read the administrator report</a>, you need not do this: these commands sign you in and out by themselves.</p>
+
+<blockquote class="warning">
+  <p><strong>Whoever can read the file with the token can act as you</strong> until its time is over. So keep it in a folder that is only in memory, as shown here, and <a href="#sign-out">sign out</a> when you have finished.</p>
+</blockquote>
+
+<ol>
+  <li>
+    <p>Go to a private folder. The variable <code class="language-plaintext highlighter-rouge">XDG_RUNTIME_DIR</code> names one that is only in memory and only yours. In the folder with your <code class="language-plaintext highlighter-rouge">ca.pem</code>:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>echo "$XDG_RUNTIME_DIR"
+cp ca.pem "$XDG_RUNTIME_DIR/"
+cd "${XDG_RUNTIME_DIR:?}"
+</code></pre></div>    </div>
+
+    <p>The first command must show a folder, for example <code class="language-plaintext highlighter-rouge">/run/user/1000</code>. If it shows an empty line, stop, and sign in to the computer directly instead of with <code class="language-plaintext highlighter-rouge">su</code>.</p>
+  </li>
+  <li>
+    <p>Sign in, with your own name in place of <code class="language-plaintext highlighter-rouge">alice</code>. The token goes into the new file <code class="language-plaintext highlighter-rouge">my-token</code>:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward login --name alice --out my-token \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div>    </div>
+
+    <p>The tool says as whom you are signed in and until when, and shows the command to sign out. It does not show the token.</p>
+  </li>
+  <li>
+    <p>Only if you use <code class="language-plaintext highlighter-rouge">curl</code>: make a second file from the token, which only you can read:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>install -m 0600 /dev/null my-header.txt
+sed 's/^/X-Vault-Token: /' my-token &gt; my-header.txt
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<p>How to use the files:</p>
+
+<ul>
+  <li>The program <code class="language-plaintext highlighter-rouge">sealward</code> reads the token with <code class="language-plaintext highlighter-rouge">--token-file my-token</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">curl</code> reads it with <code class="language-plaintext highlighter-rouge">-H @my-header.txt</code>. The examples in other pages say <code class="language-plaintext highlighter-rouge">token-header.txt</code>; write your file name there.</li>
+</ul>
+
+<p>If the tool says <code class="language-plaintext highlighter-rouge">The output file already exists.</code>, the file <code class="language-plaintext highlighter-rouge">my-token</code> is from an earlier sign-in. <a href="#sign-out">Sign out</a> with it first. If it is empty, a command that was stopped has left it, and you may delete it.</p>
+
+<h3 id="check">Check</h3>
+
+<p>If you use <code class="language-plaintext highlighter-rouge">curl</code>, ask for your own token:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem --silent --show-error -H @my-header.txt \
+  https://sealward.example.com:8200/v1/auth/token/lookup-self |
+  jq '.data.policies, .data.ttl'
+</code></pre></div></div>
+
+<p>You see the names of your <a href="policies.html">policies</a>, and how many seconds your token still lasts.</p>
+
+<h2 id="how-long-you-stay-signed-in">How long you stay signed in</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Your account, The token lasts, More time" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Your account</th>
+      <th scope="col" role="columnheader">The token lasts</th>
+      <th scope="col" role="columnheader">More time</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Your account">With the role security administrator or administrator</td>
+      <td role="cell" data-label="The token lasts">At most 1 hour</td>
+      <td role="cell" data-label="More time">No. Sign in again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Your account">With the role auditor or application owner</td>
+      <td role="cell" data-label="The token lasts">At most 8 hours</td>
+      <td role="cell" data-label="More time">No. Sign in again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Your account">Without a <a href="policies.html#roles-for-administrators">role</a></td>
+      <td role="cell" data-label="The token lasts">What your administrator chose for the account, or 32 days</td>
+      <td role="cell" data-label="More time"><a href="tokens.html#get-more-time">Yes</a>, up to the limit of the account</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>An administrator who makes accounts should <a href="tokens.html#how-long-a-token-lasts">choose a short time</a>.</p>
+
+<h2 id="sign-out">Sign out</h2>
+
+<p>End your token when you have finished. Do not wait until its time is over:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward logout --token-file my-token \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+rm -f my-header.txt
+</code></pre></div></div>
+
+<p>The tool must say <code class="language-plaintext highlighter-rouge">You are signed out, and 'my-token' is deleted.</code> The file <code class="language-plaintext highlighter-rouge">my-header.txt</code> holds the same token, so the second command deletes it too.</p>
+
+<p>If the tool says anything else, your token may still work:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This server does not know this sign-in.</code></td>
+      <td role="cell" data-label="What to do">It is over already, or you asked another server. Check the address.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">It is not known whether you are signed out.</code></td>
+      <td role="cell" data-label="What to do">Run the command again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">You are not signed out: the sign-in goes on until its end.</code></td>
+      <td role="cell" data-label="What to do">Check the address and that the server runs. Then run the command again.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The tool keeps the file <code class="language-plaintext highlighter-rouge">my-token</code> then. When the time of the token is over, delete it yourself.</p>
+
+<p><strong>If a message of <code class="language-plaintext highlighter-rouge">sealward login</code>, <code class="language-plaintext highlighter-rouge">logout</code> or <code class="language-plaintext highlighter-rouge">change-password</code> says <code class="language-plaintext highlighter-rouge">But the result could not be shown on standard output:</code>,</strong> the command has done its work, and the sentences before these words say what was done. The tool then says <code class="language-plaintext highlighter-rouge">Do not run the command again only for this message.</code></p>
+
+<h2 id="change-your-own-password">Change your own password</h2>
+
+<p>Everybody can change their own password, with or without a <a href="policies.html#roles-for-administrators">role</a>. You need the current password. <strong>If you have forgotten it,</strong> or if the change is switched off for your account, somebody else must <a href="stolen-password.html#3-set-a-new-password">set a new one</a>.</p>
+
+<blockquote class="warning">
+  <p><strong>A change normally ends all sign-ins of your account at once,</strong> on all computers and in all programs that use it. You must sign in again with the new password.</p>
+</blockquote>
+
+<p>The new password has at least 15 characters. Common passwords, simple rows such as <code class="language-plaintext highlighter-rouge">1234...</code>, and a name with some digits are refused. Choose one that you use nowhere else, and save it in your password manager first.</p>
+
+<ol>
+  <li>
+    <p>In a terminal, in the folder with <code class="language-plaintext highlighter-rouge">ca.pem</code>, with your own name in place of <code class="language-plaintext highlighter-rouge">amina</code>:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward change-password --name amina \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Type the current password once, and the new one twice. The tool takes them only from you, never from a file or another program.</p>
+  </li>
+  <li>
+    <p>The tool must say:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>The password of amina is changed. Every sign-in of this account has ended.
+</code></pre></div>    </div>
+
+    <p>If it says instead that other sign-ins of this account go on until their end, the password is changed too. Then ask an administrator to end them.</p>
+  </li>
+  <li>
+    <p><a href="#only-try-your-name-and-password">Try the new password</a> <strong>now.</strong> The tool shows the command. If you have a role, the <a href="../install/administrator-report.html">administrator report</a> says that you have not signed in yet until you do this.</p>
+  </li>
+  <li>
+    <p>If you have the files <code class="language-plaintext highlighter-rouge">my-token</code> and <code class="language-plaintext highlighter-rouge">my-header.txt</code> from an earlier sign-in, delete them. They no longer work.</p>
+  </li>
+</ol>
+
+<p>If the tool refuses the new password, or says <code class="language-plaintext highlighter-rouge">The two passwords are not the same.</code>, it asks for the new password again, three times at most. After the third time its message ends with <code class="language-plaintext highlighter-rouge">The password was not changed.</code> For its other messages:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The name or the password is wrong, or ... The password was not changed.</code></td>
+      <td role="cell" data-label="What to do">See <a href="#if-you-cannot-sign-in">if you cannot sign in</a>. Every wrong try counts, and too many <a href="#a-paused-name">pause your name</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This name is paused after too many wrong tries, or there is no sign-in with a name and a password at this path. ...</code></td>
+      <td role="cell" data-label="What to do">See <a href="#a-paused-name">a paused name</a>. If you gave <code class="language-plaintext highlighter-rouge">--sign-in-path</code>, check it.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Nobody can sign in now: ...</code> or <code class="language-plaintext highlighter-rouge">The data of this server was restored from a backup, ...</code></td>
+      <td role="cell" data-label="What to do">See <a href="#sign-in-is-closed-after-a-restore">sign-in is closed after a restore</a>. Your password is not changed.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The current password is not right any more: somebody changed it a moment ago. This counts as a wrong try.</code></td>
+      <td role="cell" data-label="What to do">If it was not you, tell an administrator at once.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The password was changed too often in the last 24 hours.</code></td>
+      <td role="cell" data-label="What to do">Wait. In 24 hours you can do it three times without a role, and ten times with one.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The name was paused or locked a moment ago, or this server does not let this account change its own password.</code></td>
+      <td role="cell" data-label="What to do">Ask an administrator.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The account was changed by somebody else at the same time.</code></td>
+      <td role="cell" data-label="What to do">Run the command again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">No audit device is on, so the server changes no password.</code></td>
+      <td role="cell" data-label="What to do">Tell your administrator. Without an <a href="../install/audit-device.html">audit device</a> nobody can change their own password.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">It is not known whether the password was changed.</code></td>
+      <td role="cell" data-label="What to do">Wait a minute, then <a href="#only-try-your-name-and-password">try</a> the <strong>new</strong> password. If it is refused, try the old one, once. If the old one works, change the password again. If both are refused, stop and ask an administrator, because every wrong try counts. The message may also say <code class="language-plaintext highlighter-rouge">A token that nobody holds may work until</code> and a time: it ends by itself then.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>If somebody else may know your password, do not only change it: see <a href="stolen-password.html">somebody knows a password</a>.</p>
+
+<p><strong>For administrators: a password that several people or programs share.</strong> Any of them can change it, and then the others cannot sign in any more. Better give each one an account of their own. If that is not possible, switch the change off: give the account a <a href="policies.html#write-a-policy">policy</a> with this text, and write the name of the account in place of <code class="language-plaintext highlighter-rouge">NAME</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>path "auth/userpass/users/NAME/password" {
+  capabilities = ["deny"]
+}
+</code></pre></div></div>
+
+<h2 id="if-you-cannot-sign-in">If you cannot sign in</h2>
+
+<p>If the tool says <code class="language-plaintext highlighter-rouge">The name or the password is wrong, or this computer has another address than the account allows, or an administrator has locked the account.</code>, it can be any of these:</p>
+
+<ul>
+  <li>The name or the password is wrong.</li>
+  <li><strong>Your computer has another network address</strong> than your account allows.</li>
+  <li>A security administrator has locked your account.</li>
+  <li>Your name is paused, and the server was restarted meanwhile.</li>
+</ul>
+
+<p><strong>Sealward gives the same answer for all of them on purpose.</strong> Otherwise a stranger could find out which names exist, or that a stolen password is right and only the place is wrong. In a request with <code class="language-plaintext highlighter-rouge">curl</code>, this answer is the code 400 with <code class="language-plaintext highlighter-rouge">invalid username or password</code>.</p>
+
+<p>So do this:</p>
+
+<ol>
+  <li>Type the name and the password once more, slowly. Look at the Caps Lock key.</li>
+  <li>Ask yourself: am I at my usual computer, in the usual network, with the usual VPN?</li>
+  <li><strong>Do not go on trying.</strong> After five wrong tries your name is paused.</li>
+  <li>Ask a security administrator. This person can <a href="#for-security-administrators-let-somebody-in-again">see what is wrong</a>.</li>
+</ol>
+
+<p>Other messages:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This name is paused after too many wrong tries, or there is no sign-in with a name and a password at this path. The server does not say which.</code></td>
+      <td role="cell" data-label="What to do">If you gave <code class="language-plaintext highlighter-rouge">--sign-in-path</code>, check it. Otherwise wait 15 minutes, or longer if your server is set so, then try once more. See <a href="#a-paused-name">a paused name</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">There is no sign-in with a name and a password at this path.</code></td>
+      <td role="cell" data-label="What to do">Your sign-in method has another name. Ask your administrator, and give it with <code class="language-plaintext highlighter-rouge">--sign-in-path</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server is busy, or there were too many tries from this address.</code></td>
+      <td role="cell" data-label="What to do">Wait a minute, then try once more.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This server cannot sign you in: it is not ready, or it is a standby server.</code></td>
+      <td role="cell" data-label="What to do">Use the address of the <a href="../glossary.html#active-node">active node</a>, or wait a minute and try again. If it stays so, tell your administrator.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Nobody can sign in now: ...</code> or <code class="language-plaintext highlighter-rouge">The data of this server was restored from a backup, ...</code></td>
+      <td role="cell" data-label="What to do">See <a href="#sign-in-is-closed-after-a-restore">sign-in is closed after a restore</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">It is not known whether the sign-in worked.</code></td>
+      <td role="cell" data-label="What to do">Try once more.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This address does not serve sign-ins and accounts.</code></td>
+      <td role="cell" data-label="What to do">Use the address of your applications, not the one for the <code class="language-plaintext highlighter-rouge">admin</code> listener and not the socket.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h3 id="sign-in-is-closed-after-a-restore">Sign-in is closed after a restore</h3>
+
+<p>When the data of the server was restored from a backup, nobody can sign in for a while. The tool says one of these two things:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What it says to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What it says to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The data of this server was restored from a backup, and the server is still cleaning up. Sign-ins and tokens from before the restore do not work any more.</code></td>
+      <td role="cell" data-label="What it says to do"><code class="language-plaintext highlighter-rouge">Try again in a few minutes. Then an administrator must open the sign-in, before you can sign in again.</code></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Nobody can sign in now: the data of this server was restored from a backup, and an administrator must check the accounts first. Your password was not looked at.</code></td>
+      <td role="cell" data-label="What it says to do"><code class="language-plaintext highlighter-rouge">Trying again soon does not help. Wait until an administrator says that the sign-in is open.</code></td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><strong>This says nothing about your password.</strong> Do not change it, and do not go on trying. These tries do not count as wrong passwords. Wait until your administrator says that the sign-in is open. If your newest password is refused after that, the backup may hold an older one: ask for a new password.</p>
+
+<p>For administrators: the sign-in opens in <a href="../install/restore-storage.html#7-open-the-sign-in">step 7 after a restore</a>.</p>
+
+<h2 id="a-locked-account">A locked account</h2>
+
+<p>There are two kinds of locks. They look alike, but have different reasons.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: A paused name, A locked account" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader"> </th>
+      <th scope="col" role="columnheader">A paused name</th>
+      <th scope="col" role="columnheader">A locked account</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell">Who does it</td>
+      <td role="cell" data-label="A paused name">Sealward itself, after 5 wrong passwords</td>
+      <td role="cell" data-label="A locked account">A security administrator, for example when a password was stolen</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">The tool says</td>
+      <td role="cell" data-label="A paused name"><code class="language-plaintext highlighter-rouge">This name is paused after too many wrong tries, or there is no sign-in with a name and a password at this path. The server does not say which.</code> After a restart of the server: the same as for a wrong password</td>
+      <td role="cell" data-label="A locked account">The same as for a wrong password</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Your tokens</td>
+      <td role="cell" data-label="A paused name">Go on working</td>
+      <td role="cell" data-label="A locked account">Have ended</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">It ends by itself</td>
+      <td role="cell" data-label="A paused name">After 15 minutes</td>
+      <td role="cell" data-label="A locked account">After 24 hours, or never if it was made without an end</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Who can end it earlier</td>
+      <td role="cell" data-label="A paused name">Another security administrator, or a root token</td>
+      <td role="cell" data-label="A locked account">Another security administrator. Without an end: only a root token.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The numbers 5 and 15 minutes are the normal ones. Your administrator can <a href="../install/configuration-file.html#the-lockout">choose others</a>.</p>
+
+<h3 id="a-paused-name">A paused name</h3>
+
+<p>Wait 15 minutes and sign in again, or ask a security administrator. Somebody else can also have caused the pause by trying your name. <strong>If it was not you, tell a security administrator.</strong></p>
+
+<h3 id="for-security-administrators-let-somebody-in-again">For security administrators: let somebody in again</h3>
+
+<p>First be sure who is asking, for example by calling the person at a number that you know. A thief can ask too.</p>
+
+<p>There is no command for these steps in the program <code class="language-plaintext highlighter-rouge">sealward</code> yet. You need the programs <code class="language-plaintext highlighter-rouge">curl</code> and <code class="language-plaintext highlighter-rouge">jq</code>, and your own token in the file <code class="language-plaintext highlighter-rouge">my-header.txt</code>: <a href="#sign-in">sign in</a> with all three steps, and stay in the same terminal. You cannot do this for your own account: another security administrator must do it.</p>
+
+<ol>
+  <li>
+    <p>Look at the paused names:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem --silent --show-error -H @my-header.txt \
+  https://sealward.example.com:8200/v1/sys/locked-users |
+  jq '.data // .'
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Look at the locked accounts. Here you also see who locked them and why:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem --silent --show-error -H @my-header.txt \
+  https://sealward.example.com:8200/v1/sys/sealward/locks |
+  jq '.data // .'
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>In both lists, <code class="language-plaintext highlighter-rouge">mount_accessor</code> names the sign-in method. Put it in place of <code class="language-plaintext highlighter-rouge">ACCESSOR</code>, and the name of the person in place of <code class="language-plaintext highlighter-rouge">NAME</code>.</p>
+
+    <p><strong>To end a pause:</strong></p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -i -H @my-header.txt --request POST \
+  https://sealward.example.com:8200/v1/sys/locked-users/ACCESSOR/unlock/NAME
+</code></pre></div>    </div>
+
+    <p>The code must be 200.</p>
+
+    <p><strong>To end a lock of an account:</strong></p>
+
+    <blockquote class="warning">
+      <p><strong>Do not do this while a thief may still know the password.</strong> When the lock ends, the old password works again. First <a href="stolen-password.html#3-set-a-new-password">set a new one</a>.</p>
+    </blockquote>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -i -H @my-header.txt --request DELETE \
+  https://sealward.example.com:8200/v1/sys/sealward/locks/ACCESSOR/NAME
+</code></pre></div>    </div>
+
+    <p>The code must be 204. After the third lock of the same account within 24 hours, only a root token can end the lock early.</p>
+  </li>
+  <li>
+    <p><strong>If the name is in neither list,</strong> compare the network addresses of the account with the address of the person’s computer:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem --silent --show-error -H @my-header.txt \
+  https://sealward.example.com:8200/v1/auth/userpass/users/NAME |
+  jq '.data.token_bound_cidrs // .errors'
+</code></pre></div>    </div>
+
+    <p>An empty list means that every address is allowed. If the address is right too, the person needs a new password.</p>
+  </li>
+</ol>
+
+</main>
+</div>
+</body>
+</html>

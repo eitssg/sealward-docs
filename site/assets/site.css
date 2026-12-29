@@ -1,0 +1,123 @@
+/* Harbor, the product theme. Light mode is "Harbor green" #0B6E78, dark mode "Harbor blue" #4A9BC4.
+   Fonts: Atkinson Hyperlegible and Atkinson Hyperlegible Mono (licences page); only the weights used here. */
+@font-face { font-family: "Atkinson"; font-weight: 400; src: url("fonts/AtkinsonHyperlegible-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson"; font-weight: 700; src: url("fonts/AtkinsonHyperlegible-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Mono"; font-weight: 400; src: url("fonts/AtkinsonHyperlegibleMono-Regular.woff2") format("woff2"); }
+:root {
+  color-scheme: light dark;
+  /* accent = Harbor green */
+  --page: #ffffff; --soft: #f0f7f7; --ink: #12303a; --accent: #0b6e78; --line: #cfe0e2;
+  --warn: #8a4b00; --warn-soft: #fff4e2;
+  --measure: 46rem; /* the longest line of text; only tables and code may be wider */
+}
+@media (prefers-color-scheme: dark) {
+  /* accent = Harbor blue */
+  :root:not([data-theme="light"]) { --page: #0d1a25; --soft: #142736; --ink: #e8f1f6; --accent: #4a9bc4; --line: #2b4558;
+    --warn: #f2b84b; --warn-soft: #2a2416; }
+}
+/* The reader's own choice (theme.js) wins over the system. The dark colours are the ones above. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; --page: #0d1a25; --soft: #142736; --ink: #e8f1f6; --accent: #4a9bc4; --line: #2b4558;
+    --warn: #f2b84b; --warn-soft: #2a2416; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 "Atkinson", sans-serif; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible, pre:focus-visible, .scroll:focus-visible, .theme:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.top { display: flex; align-items: center; gap: 1rem; padding: .75rem 1.5rem; border-bottom: 1px solid var(--line); background: var(--soft); }
+.brand { display: flex; }
+.what { font-weight: 700; }
+.release { font-size: .85rem; }
+.release, .theme { margin-left: auto; }
+.release + .theme { margin-left: 0; }
+.theme { width: 2.75rem; height: 2.75rem; padding: .6rem; border: 1px solid transparent; border-radius: .4rem; background: none; color: var(--ink); cursor: pointer; }
+.theme:hover { border-color: var(--accent); color: var(--accent); }
+.theme svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.columns { display: flex; }
+.menu { flex: 0 0 16rem; padding: 1.5rem; border-right: 1px solid var(--line); }
+.menu-small { display: none; }
+nav ul { list-style: none; margin: 0 0 1.25rem; padding: 0; }
+nav a { display: block; padding: .3rem .6rem; border-radius: .4rem; text-decoration: none; color: var(--ink); }
+nav a[aria-current="page"] { background: var(--soft); color: var(--accent); font-weight: 700; border-left: 4px solid var(--accent); }
+.group { margin: 0 0 .25rem; font-weight: 700; font-size: .9rem; color: var(--accent); }
+main { flex: 1; min-width: 0; padding: 1.5rem 2.5rem 3rem; }
+main :is(h1, h2, h3, h4, p, blockquote, dl, summary) { max-width: var(--measure); }
+/* A list item with a command or table in it stays wide for that; its text stands in paragraphs, which keep the measure. */
+main li:not(:has(pre, .scroll)), main li p { max-width: calc(var(--measure) - 2.5rem); }
+h1 { font-size: 2rem; line-height: 1.25; margin: .25rem 0 1rem; }
+h2 { font-size: 1.35rem; margin: 2rem 0 .5rem; padding-bottom: .25rem; border-bottom: 1px solid var(--line); }
+code, pre { font-family: "Atkinson Mono", monospace; font-size: .9em; }
+p code, li code, td code { background: var(--soft); padding: .1em .3em; border-radius: .25rem; }
+/* A command or a table wider than the screen: an accent bar stands on each side where more text is hidden. The two bars are
+   fixed to the box; the two covers move with the text and lie over a bar once that end is reached. No script. */
+pre, .scroll { overflow-x: auto; width: fit-content; max-width: 100%; }
+pre { min-width: min(100%, var(--measure)); border: 1px solid var(--line); padding: .9rem 0; --under: var(--soft); }
+.scroll { margin: 1rem 0; --under: var(--page); }
+pre, .scroll {
+  background:
+    linear-gradient(var(--under), var(--under)) left / 8px 100% no-repeat local,
+    linear-gradient(var(--under), var(--under)) right / 8px 100% no-repeat local,
+    linear-gradient(var(--accent), var(--accent)) left / 6px 100% no-repeat scroll,
+    linear-gradient(var(--accent), var(--accent)) right / 6px 100% no-repeat scroll,
+    var(--under);
+  scrollbar-color: var(--accent) var(--line);
+}
+/* The side padding belongs to the text, so it is part of the scrolled width and the end is reached exactly. */
+pre code { display: inline-block; min-width: 100%; padding: 0 1rem; background: none; vertical-align: top; }
+.highlight .c, .highlight .c1 { color: var(--accent); }
+blockquote { margin: 1.25rem 0; padding: .1rem 1rem; border-left: .35rem solid var(--accent); background: var(--soft); border-radius: 0 .5rem .5rem 0; }
+blockquote.warning { border-color: var(--warn); background: var(--warn-soft); }
+blockquote.warning strong:first-child { color: var(--warn); }
+/* As wide as its content, at most the frame. Separate borders: joined ones do not move with a fixed column. */
+table { border-collapse: separate; border-spacing: 0; }
+th, td { max-width: var(--measure); text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--soft); }
+tbody th { background: none; font-weight: 400; overflow-wrap: anywhere; min-width: 8rem; }
+caption { text-align: left; padding: .5rem 0; font-weight: 700; }
+main summary { padding: .5rem 0; color: var(--accent); font-weight: 700; cursor: pointer; }
+td code { white-space: nowrap; } /* a value in a table stays whole; the table scrolls */
+p, li { overflow-wrap: break-word; }
+/* Four columns and more: the first one stays in sight while the others scroll below it, so it is not transparent. */
+.wide tr > :first-child { position: sticky; left: 0; z-index: 1; border-right: 1px solid var(--line); }
+.wide tbody tr > :first-child { background: var(--page); }
+@media (max-width: 48rem) {
+  body { font-size: 16px; }
+  .top { padding: .6rem 1rem; flex-wrap: wrap; gap: .25rem .75rem; }
+  .release { display: none; }
+  .release + .theme { margin-left: auto; }
+  .menu { display: none; }
+  .menu-small { display: block; padding: .5rem 1rem; border-bottom: 1px solid var(--line); }
+  .menu-small summary { font-weight: 700; color: var(--accent); cursor: pointer; }
+  main { padding: 1rem 1rem 2rem; }
+  h1 { font-size: 1.6rem; }
+}
+/* Many columns keep a readable width and scroll, instead of one word per line. */
+@media screen and (max-width: 64rem) {
+  .wide table { min-width: 44rem; }
+  .wide table:has(tr > :nth-child(5)) { min-width: 60rem; }
+}
+@media screen and (max-width: 40rem) {
+  /* The fixed column leaves half of a phone to the others; what the keyboard reaches does not stop below it. */
+  .wide { scroll-padding-left: 9.5rem; }
+  .wide tr > :first-child { width: 9rem; min-width: 8rem; max-width: 9rem; overflow-wrap: anywhere; }
+  .wide tr > :first-child code { white-space: normal; }
+  /* Two or three columns: one box for each row, the name of the column above each value (data-label, from the layout).
+     The head is only out of sight: screen readers still take the column names from it, so the visible copy is silent
+     where the browser knows how (the second "content"). */
+  .stack { position: relative; width: auto; }
+  .stack :is(table, caption, tbody, tr, th, td) { display: block; }
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .stack tbody tr { margin: 0 0 .75rem; padding: .35rem .75rem; border: 1px solid var(--line); border-radius: .4rem; }
+  .stack tbody :is(th, td) { min-width: 0; max-width: none; padding: .35rem 0; border: 0; overflow-wrap: anywhere; }
+  .stack td code { white-space: normal; }
+  .stack [data-label]::before { display: block; font-size: .85rem; font-weight: 700; color: var(--accent); content: attr(data-label); content: attr(data-label) / ""; }
+}
+/* On paper nothing scrolls: long lines break, and the menu is left out. */
+@media print {
+  .menu, .menu-small, .theme { display: none; }
+  .columns { display: block; }
+  main { padding: 1rem 0; }
+  pre, .scroll { overflow: visible; background: none; }
+  pre code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+  td, td code { white-space: normal; overflow-wrap: anywhere; }
+  .wide tr > :first-child { position: static; }
+}

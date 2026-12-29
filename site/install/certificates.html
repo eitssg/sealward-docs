@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Make the certificates</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html" aria-current="page">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html" aria-current="page">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="make-the-certificates">Make the certificates</h1>
+
+<p>Sealward, its <a href="../glossary.html#storage">storage</a> and the programs that use them check each other with certificates. A certificate says “this key belongs to this name” and is signed by an <em>authority</em>, which both sides trust. This page makes two small authorities of your own and the four certificates that one node and one storage computer need.</p>
+
+<p>If your organisation already has an authority, you can let it make the certificate for the users’ side, <code class="language-plaintext highlighter-rouge">server.crt</code>. For the storage, always use an authority that does nothing else. The reason is in the <a href="#1-make-the-authority-for-the-storage">warning below</a>.</p>
+
+<h2 id="what-you-will-have">What you will have</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Folder, File, For" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Folder</th>
+      <th scope="col" role="columnheader">File</th>
+      <th scope="col" role="columnheader">For</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Folder"><code class="language-plaintext highlighter-rouge">storage-authority</code></td>
+      <td role="cell" data-label="File"><code class="language-plaintext highlighter-rouge">ca.pem</code></td>
+      <td role="cell" data-label="For">Shows who may talk to the storage. The storage and every node need it.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Folder"><code class="language-plaintext highlighter-rouge">storage-authority</code></td>
+      <td role="cell" data-label="File"><code class="language-plaintext highlighter-rouge">etcd-server.crt</code>, <code class="language-plaintext highlighter-rouge">etcd-server.key</code></td>
+      <td role="cell" data-label="For">The storage computer</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Folder"><code class="language-plaintext highlighter-rouge">storage-authority</code></td>
+      <td role="cell" data-label="File"><code class="language-plaintext highlighter-rouge">storage.crt</code>, <code class="language-plaintext highlighter-rouge">storage.key</code></td>
+      <td role="cell" data-label="For">The node, when it talks to the storage</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Folder"><code class="language-plaintext highlighter-rouge">storage-authority</code></td>
+      <td role="cell" data-label="File"><code class="language-plaintext highlighter-rouge">etcd-root.crt</code>, <code class="language-plaintext highlighter-rouge">etcd-root.key</code></td>
+      <td role="cell" data-label="For">You, when you set up the storage</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Folder"><code class="language-plaintext highlighter-rouge">sealward-authority</code></td>
+      <td role="cell" data-label="File"><code class="language-plaintext highlighter-rouge">ca.pem</code></td>
+      <td role="cell" data-label="For">Everybody who uses Sealward. The examples in this documentation call it <code class="language-plaintext highlighter-rouge">ca.pem</code> too.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Folder"><code class="language-plaintext highlighter-rouge">sealward-authority</code></td>
+      <td role="cell" data-label="File"><code class="language-plaintext highlighter-rouge">server.crt</code>, <code class="language-plaintext highlighter-rouge">server.key</code></td>
+      <td role="cell" data-label="For">The node, when it talks to users and applications</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The files that end with <code class="language-plaintext highlighter-rouge">.key</code> are secret. The others are not.</p>
+
+<h2 id="what-you-need">What you need</h2>
+
+<ul>
+  <li>A computer that you trust, with the program <code class="language-plaintext highlighter-rouge">openssl</code>. It need not be the one for the node.</li>
+  <li>The names and addresses of your computers. The examples use <code class="language-plaintext highlighter-rouge">storage.example.com</code> with 192.0.2.20, and <code class="language-plaintext highlighter-rouge">sealward.example.com</code> with 192.0.2.10.</li>
+</ul>
+
+<h2 id="steps">Steps</h2>
+
+<h3 id="1-make-the-authority-for-the-storage">1. Make the authority for the storage</h3>
+
+<blockquote class="warning">
+  <p><strong>Keep this authority for the storage only, and keep its <code class="language-plaintext highlighter-rouge">ca.key</code> safe.</strong> The storage reads the name of a user from the certificate. So whoever has this key can make a certificate for the administrator of the storage, and can then change or delete all data there.</p>
+</blockquote>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>umask 077
+mkdir storage-authority &amp;&amp;
+cd storage-authority &amp;&amp;
+openssl ecparam -name secp384r1 -genkey -noout -out ca.key &amp;&amp;
+openssl req -new -x509 -key ca.key -sha384 -days 3650 \
+  -subj "/CN=Example storage authority" \
+  -addext "basicConstraints=critical,CA:TRUE" \
+  -addext "keyUsage=critical,keyCertSign,cRLSign" -out ca.pem
+</code></pre></div></div>
+
+<p>The first line makes sure that only you can read the new files. It counts until you close the terminal, so do all steps in the same one.</p>
+
+<p>If <code class="language-plaintext highlighter-rouge">mkdir</code> says that the folder already exists, nothing more happens. Then you made an authority here before. Do not make it again: a new <code class="language-plaintext highlighter-rouge">ca.key</code> would replace the old one, and you could make no more certificates that fit the old authority.</p>
+
+<h3 id="2-describe-the-certificates">2. Describe the certificates</h3>
+
+<p>With a text editor, make two files in the same folder. <code class="language-plaintext highlighter-rouge">etcd-server.ext</code> holds the names and addresses under which the storage is reached:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature
+extendedKeyUsage=serverAuth
+subjectAltName=DNS:storage.example.com,DNS:localhost,IP:192.0.2.20,IP:127.0.0.1
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">client.ext</code> is for those who connect to the storage:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature
+extendedKeyUsage=clientAuth
+</code></pre></div></div>
+
+<h3 id="3-make-the-certificate-of-the-storage">3. Make the certificate of the storage</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>openssl ecparam -name secp384r1 -genkey -noout -out etcd-server.key
+openssl req -new -key etcd-server.key -subj "/CN=storage.example.com" \
+  -out etcd-server.csr
+openssl x509 -req -in etcd-server.csr -CA ca.pem -CAkey ca.key \
+  -CAcreateserial -sha384 -days 365 -extfile etcd-server.ext \
+  -out etcd-server.crt
+</code></pre></div></div>
+
+<h3 id="4-make-the-certificate-of-the-node">4. Make the certificate of the node</h3>
+
+<p>The name after <code class="language-plaintext highlighter-rouge">CN=</code> is the name of the user in the storage. Do not change <code class="language-plaintext highlighter-rouge">sealward-node</code>, unless you also change it when you <a href="prepare-storage.html">prepare the storage</a>.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>openssl ecparam -name secp384r1 -genkey -noout -out storage.key
+openssl req -new -key storage.key -subj "/CN=sealward-node" \
+  -out storage.csr
+openssl x509 -req -in storage.csr -CA ca.pem -CAkey ca.key \
+  -CAcreateserial -sha384 -days 365 -extfile client.ext \
+  -out storage.crt
+</code></pre></div></div>
+
+<p>For a second node, make another certificate in the same way, in files with other names. The name after <code class="language-plaintext highlighter-rouge">CN=</code> stays the same.</p>
+
+<h3 id="5-make-the-certificate-of-the-storages-administrator">5. Make the certificate of the storage’s administrator</h3>
+
+<p>This one must have the name <code class="language-plaintext highlighter-rouge">root</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>openssl ecparam -name secp384r1 -genkey -noout -out etcd-root.key
+openssl req -new -key etcd-root.key -subj "/CN=root" -out etcd-root.csr
+openssl x509 -req -in etcd-root.csr -CA ca.pem -CAkey ca.key \
+  -CAcreateserial -sha384 -days 365 -extfile client.ext \
+  -out etcd-root.crt
+</code></pre></div></div>
+
+<p>Never put these two files on a node. A node that is an administrator of the storage refuses to start.</p>
+
+<h3 id="6-make-the-authority-and-the-certificate-for-users">6. Make the authority and the certificate for users</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>cd ..
+mkdir sealward-authority &amp;&amp;
+cd sealward-authority &amp;&amp;
+openssl ecparam -name secp384r1 -genkey -noout -out ca.key &amp;&amp;
+openssl req -new -x509 -key ca.key -sha384 -days 3650 \
+  -subj "/CN=Example Sealward authority" \
+  -addext "basicConstraints=critical,CA:TRUE" \
+  -addext "keyUsage=critical,keyCertSign,cRLSign" -out ca.pem
+</code></pre></div></div>
+
+<p>Make the file <code class="language-plaintext highlighter-rouge">server.ext</code>. It must hold every name and address that people and programs will type to reach the node:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature
+extendedKeyUsage=serverAuth
+subjectAltName=DNS:sealward.example.com,IP:192.0.2.10,IP:127.0.0.1
+</code></pre></div></div>
+
+<p>Do not leave out <code class="language-plaintext highlighter-rouge">IP:127.0.0.1</code>. The <a href="../glossary.html#key-holder">key holders</a> use this address when they unseal the node.</p>
+
+<p>Then:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>openssl ecparam -name secp384r1 -genkey -noout -out server.key
+openssl req -new -key server.key -subj "/CN=sealward.example.com" \
+  -out server.csr
+openssl x509 -req -in server.csr -CA ca.pem -CAkey ca.key \
+  -CAcreateserial -sha384 -days 365 -extfile server.ext -out server.crt
+</code></pre></div></div>
+
+<h2 id="check">Check</h2>
+
+<p>In the folder <code class="language-plaintext highlighter-rouge">sealward-authority</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>openssl verify -CAfile ca.pem server.crt
+openssl x509 -in server.crt -noout -subject -enddate -ext subjectAltName
+</code></pre></div></div>
+
+<p>The first command must answer <code class="language-plaintext highlighter-rouge">server.crt: OK</code>. The second shows the names and the last day. Do the same in <code class="language-plaintext highlighter-rouge">storage-authority</code> for <code class="language-plaintext highlighter-rouge">etcd-server.crt</code>, <code class="language-plaintext highlighter-rouge">storage.crt</code> and <code class="language-plaintext highlighter-rouge">etcd-root.crt</code>. The last two have no <code class="language-plaintext highlighter-rouge">subjectAltName</code>, so leave out <code class="language-plaintext highlighter-rouge">-ext subjectAltName</code> for them.</p>
+
+<h2 id="which-file-goes-where">Which file goes where</h2>
+
+<p>There are two files with the name <code class="language-plaintext highlighter-rouge">ca.pem</code>, one from each authority. Mixing them up is the most common mistake. This is where they belong:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: File, Goes to, Its name there" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">File</th>
+      <th scope="col" role="columnheader">Goes to</th>
+      <th scope="col" role="columnheader">Its name there</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="File"><code class="language-plaintext highlighter-rouge">storage-authority/ca.pem</code></td>
+      <td role="cell" data-label="Goes to">The storage computer</td>
+      <td role="cell" data-label="Its name there"><code class="language-plaintext highlighter-rouge">ca.pem</code>, later <code class="language-plaintext highlighter-rouge">/etc/etcd-tls/ca.pem</code></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="File"><code class="language-plaintext highlighter-rouge">storage-authority/ca.pem</code></td>
+      <td role="cell" data-label="Goes to">Every node</td>
+      <td role="cell" data-label="Its name there"><code class="language-plaintext highlighter-rouge">/etc/sealward/storage-ca.pem</code></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="File"><code class="language-plaintext highlighter-rouge">sealward-authority/ca.pem</code></td>
+      <td role="cell" data-label="Goes to">Everybody who uses Sealward, also you on the node</td>
+      <td role="cell" data-label="Its name there"><code class="language-plaintext highlighter-rouge">ca.pem</code>, in the folder in which you run <code class="language-plaintext highlighter-rouge">curl</code></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="File">Both files <code class="language-plaintext highlighter-rouge">ca.key</code></td>
+      <td role="cell" data-label="Goes to">Nowhere. They stay in a safe place.</td>
+      <td role="cell" data-label="Its name there"> </td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>So on the pages about the storage, <code class="language-plaintext highlighter-rouge">ca.pem</code> is the one of the storage. On all other pages, in <code class="language-plaintext highlighter-rouge">--cacert ca.pem</code>, it is the one of <code class="language-plaintext highlighter-rouge">sealward-authority</code>.</p>
+
+<p>If you do not know which one you have in front of you, ask it for its name:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>openssl x509 -in ca.pem -noout -subject
+</code></pre></div></div>
+
+<h2 id="carry-the-files-to-the-computers">Carry the files to the computers</h2>
+
+<p><code class="language-plaintext highlighter-rouge">scp</code> copies files over an encrypted connection. It works wherever you can sign in with <code class="language-plaintext highlighter-rouge">ssh</code>. Go back to the folder that holds both authorities:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>cd ..
+</code></pre></div></div>
+
+<p>To the storage computer:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>scp storage-authority/ca.pem \
+  storage-authority/etcd-server.crt storage-authority/etcd-server.key \
+  storage-authority/etcd-root.crt storage-authority/etcd-root.key \
+  storage.example.com:
+</code></pre></div></div>
+
+<p>To the node. The first command gives the <code class="language-plaintext highlighter-rouge">ca.pem</code> of the storage its new name on the way:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>scp storage-authority/ca.pem sealward.example.com:storage-ca.pem
+scp storage-authority/storage.crt storage-authority/storage.key \
+  sealward-authority/server.crt sealward-authority/server.key \
+  sealward-authority/ca.pem \
+  sealward.example.com:
+</code></pre></div></div>
+
+<p>The files are then in your home folder on that computer. The colon at the end belongs to the command. If the names are not known yet, see <a href="prepare-computer.html#4-make-the-names-known">make the names known</a>. If your user name is another one there, add <code class="language-plaintext highlighter-rouge">-o User=NAME</code> after <code class="language-plaintext highlighter-rouge">scp</code>.</p>
+
+<h2 id="put-the-files-on-the-node">Put the files on the node</h2>
+
+<p>On the node, in the folder with the files:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo install -m 0600 -o sealward -g sealward \
+  storage-ca.pem storage.crt storage.key server.crt server.key \
+  /etc/sealward/
+</code></pre></div></div>
+
+<p>Then delete the copies that you made on the way, but keep <code class="language-plaintext highlighter-rouge">ca.pem</code>. You need it for the checks with <code class="language-plaintext highlighter-rouge">curl</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>rm storage-ca.pem storage.crt storage.key server.crt server.key
+</code></pre></div></div>
+
+<p>What to do with the files on the storage computer is on the page <a href="prepare-storage.html">prepare the storage</a>.</p>
+
+<h2 id="afterwards">Afterwards</h2>
+
+<ul>
+  <li><strong>Put both files <code class="language-plaintext highlighter-rouge">ca.key</code> away safely,</strong> for example on an encrypted disk that is not connected to a network. You need them again to make new certificates. If one is lost, no data is lost, but you must make a new authority and all its certificates again.</li>
+  <li><strong>Give the <code class="language-plaintext highlighter-rouge">ca.pem</code> of <code class="language-plaintext highlighter-rouge">sealward-authority</code> to everybody who uses Sealward.</strong> It is not secret, but it must arrive unchanged: whoever could exchange it could pretend to be your server. To be sure, both sides run <code class="language-plaintext highlighter-rouge">openssl x509 -in ca.pem -noout -fingerprint -sha256</code> and compare the result on the telephone. Each user keeps the file in the folder in which they run the commands of these pages.</li>
+  <li><strong>Write the last day of each certificate into a calendar.</strong> In the examples a certificate lasts 365 days. After that day, nodes cannot reach the storage, and users cannot reach the node, until there is a new one. Make it some weeks earlier, in the same way, put it in place, and <a href="stop-restart.html">restart the node</a>. Nothing is lost if you are late, but Sealward does not work until then.</li>
+</ul>
+
+<h2 id="if-it-does-not-work">If it does not work</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: What you see, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">What you see</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">openssl verify</code> says <code class="language-plaintext highlighter-rouge">unable to get local issuer certificate</code></td>
+      <td role="cell" data-label="What to do">You used the <code class="language-plaintext highlighter-rouge">ca.pem</code> of the other authority.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see">The node says <code class="language-plaintext highlighter-rouge">listener 1:</code> and a text about a certificate</td>
+      <td role="cell" data-label="What to do">See <a href="requirements.html#certificates">what a certificate for the node must be</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="What you see"><code class="language-plaintext highlighter-rouge">curl</code> says that no name matches</td>
+      <td role="cell" data-label="What to do">The name that you typed is not in <code class="language-plaintext highlighter-rouge">server.ext</code>. Add it and make <code class="language-plaintext highlighter-rouge">server.crt</code> again.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="next-step">Next step</h2>
+
+<p><a href="prepare-storage.html">Prepare the storage</a>.</p>
+
+</main>
+</div>
+</body>
+</html>

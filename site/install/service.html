@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Run Sealward as a service</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html" aria-current="page">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html" aria-current="page">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="run-sealward-as-a-service">Run Sealward as a service</h1>
+
+<p>A service starts Sealward together with the computer, makes its run folder each time, and stops it in the right way. This page uses systemd, the service manager of most Linux systems.</p>
+
+<h2 id="what-you-need">What you need</h2>
+
+<ul>
+  <li>A <a href="prepare-computer.html">prepared computer</a>, the <a href="certificates.html">certificates</a> in <code class="language-plaintext highlighter-rouge">/etc/sealward</code>, and a <a href="prepare-storage.html">storage</a> that runs.</li>
+  <li>A <a href="configuration-file.html">configuration file</a> at <code class="language-plaintext highlighter-rouge">/etc/sealward/sealward.conf</code> for which <code class="language-plaintext highlighter-rouge">check-config</code> says <code class="language-plaintext highlighter-rouge">configuration ok</code>.</li>
+</ul>
+
+<h2 id="steps">Steps</h2>
+
+<h3 id="1-describe-the-service">1. Describe the service</h3>
+
+<p>As administrator, write this to the file <code class="language-plaintext highlighter-rouge">/etc/systemd/system/sealward.service</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>[Unit]
+Description=Sealward secrets server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=sealward
+Group=sealward
+RuntimeDirectory=sealward
+RuntimeDirectoryMode=0700
+ExecStartPre=/usr/local/bin/vault-bin check-config /etc/sealward/sealward.conf
+ExecStart=/usr/local/bin/vault-bin server /etc/sealward/sealward.conf
+LimitMEMLOCK=infinity
+LimitCORE=0
+NoNewPrivileges=true
+TimeoutStopSec=60
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+</code></pre></div></div>
+
+<p>The same lines are in the source of Sealward, in the file <code class="language-plaintext highlighter-rouge">deploy/systemd/sealward.service</code>. You can copy it instead of typing.</p>
+
+<p>What the lines are for:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Line, What it does" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Line</th>
+      <th scope="col" role="columnheader">What it does</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">User</code>, <code class="language-plaintext highlighter-rouge">Group</code></td>
+      <td role="cell" data-label="What it does">Run Sealward as the <a href="requirements.html#linux-and-a-user-account">service account</a>, never as <code class="language-plaintext highlighter-rouge">root</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">RuntimeDirectory</code>, <code class="language-plaintext highlighter-rouge">RuntimeDirectoryMode</code></td>
+      <td role="cell" data-label="What it does">Make the run folder <code class="language-plaintext highlighter-rouge">/run/sealward</code> before each start, open only for the service account, and remove it after each stop.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">ExecStartPre</code></td>
+      <td role="cell" data-label="What it does">Check the configuration file first.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">LimitMEMLOCK</code></td>
+      <td role="cell" data-label="What it does">Allow Sealward to <a href="requirements.html#locked-memory">lock its memory</a>, so that no key reaches the swap area.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">LimitCORE</code></td>
+      <td role="cell" data-label="What it does">Write no copy of the memory to the disk after a crash.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">TimeoutStopSec</code></td>
+      <td role="cell" data-label="What it does">Give Sealward a minute to stop. Do not use less than 45 seconds.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">Restart</code>, <code class="language-plaintext highlighter-rouge">RestartSec</code></td>
+      <td role="cell" data-label="What it does">Try again after 10 seconds if the program ended with an error, for example because the storage was not ready yet.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Do not add variables such as <code class="language-plaintext highlighter-rouge">LD_PRELOAD</code> or <code class="language-plaintext highlighter-rouge">LD_LIBRARY_PATH</code> to the service. Sealward refuses to start with them.</p>
+
+<h3 id="2-start-it">2. Start it</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo systemctl daemon-reload
+sudo systemctl enable --now sealward
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">enable</code> means that the service also starts together with the computer.</p>
+
+<blockquote class="warning">
+  <p><strong>A node is locked after every start,</strong> also after a restart by itself or a restart of the computer. It does not answer requests until its <a href="../glossary.html#key-holder">key holders</a> have unsealed it. So watch its <a href="health.html">health</a>, and do not let the computer restart by itself without somebody knowing. Only a node with a <a href="../glossary.html#key-file">key file</a> unseals itself.</p>
+</blockquote>
+
+<h2 id="check">Check</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>systemctl status sealward
+sudo journalctl -u sealward -n 50
+</code></pre></div></div>
+
+<p>The first command must say <code class="language-plaintext highlighter-rouge">active (running)</code>. The second one shows the last messages of the node. One of them begins with <code class="language-plaintext highlighter-rouge">memory: key arena locked</code>.</p>
+
+<p>Then <a href="health.html">ask for its health</a>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -i https://sealward.example.com:8200/v1/sys/health
+</code></pre></div></div>
+
+<p>The code 501 is right for a cluster that has not been set up. The code 503 with <code class="language-plaintext highlighter-rouge">"sealed": true</code> is right for one that has.</p>
+
+<h2 id="restrict-the-service">Restrict the service</h2>
+
+<blockquote class="warning">
+  <p><strong>Draft: these lines have not been tried yet.</strong> They are chosen from what the program needs, but nobody has run Sealward with them so far. A line could stop the node at the start, or later, for example when you switch on an audit device. Try them on a test system only.</p>
+</blockquote>
+
+<p>The service runs now, but systemd still lets it do more than it needs. The lines below are meant to take away what Sealward does not use. If somebody ever finds a hole in the program, they can then do less harm on the computer.</p>
+
+<p><strong>Do this before the <a href="first-setup.html">first setup</a>,</strong> because the node must be restarted, and a node that is set up must then be unsealed again.</p>
+
+<ol>
+  <li>
+    <p>Make the folder for the <a href="audit-device.html">audit log</a> now. The service will not start without it:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo install -d -m 0700 -o sealward -g sealward /var/log/sealward
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Make a folder for additions to the service:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo install -d -m 0755 /etc/systemd/system/sealward.service.d
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>As administrator, write this to the file <code class="language-plaintext highlighter-rouge">/etc/systemd/system/sealward.service.d/restrict.conf</code>:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>[Service]
+MemorySwapMax=0
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ReadWritePaths=/var/lib/sealward /var/log/sealward -/run/sealward-holders
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectProc=invisible
+ProtectClock=true
+ProtectHostname=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@debug @module @mount @raw-io @reboot @swap
+UMask=0077
+</code></pre></div>    </div>
+
+    <p>This file, too, is in the source of Sealward: <code class="language-plaintext highlighter-rouge">deploy/systemd/restrict.conf</code>.</p>
+  </li>
+  <li>
+    <p>Restart the service and do the <a href="#check">check</a> again:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo systemctl daemon-reload
+sudo systemctl restart sealward
+</code></pre></div>    </div>
+
+    <p>Look especially for the line that begins with <code class="language-plaintext highlighter-rouge">memory: key arena locked</code>.</p>
+  </li>
+</ol>
+
+<p>What the lines do, and which of them can get in your way:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Line, What it does, When it can cause trouble" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Line</th>
+      <th scope="col" role="columnheader">What it does</th>
+      <th scope="col" role="columnheader">When it can cause trouble</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">MemorySwapMax</code></td>
+      <td role="cell" data-label="What it does">Keeps the memory of the service out of the swap area, as a second protection beside <code class="language-plaintext highlighter-rouge">LimitMEMLOCK</code>.</td>
+      <td role="cell" data-label="When it can cause trouble">On a computer with little memory: the service is ended when the memory is full.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">CapabilityBoundingSet</code>, <code class="language-plaintext highlighter-rouge">AmbientCapabilities</code></td>
+      <td role="cell" data-label="What it does">Take away all special rights of an administrator, and give the service none at the start. The two lines end with <code class="language-plaintext highlighter-rouge">=</code> on purpose.</td>
+      <td role="cell" data-label="When it can cause trouble">If you removed <code class="language-plaintext highlighter-rouge">LimitMEMLOCK=infinity</code> from the service: the node then says that memory could not be locked. Keep that line.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">ProtectSystem</code>, <code class="language-plaintext highlighter-rouge">ReadWritePaths</code></td>
+      <td role="cell" data-label="What it does">The service can write only to the folders named here and to its run folder.</td>
+      <td role="cell" data-label="When it can cause trouble">If you use another state folder or another folder for the audit log, add it here. A folder that does not exist stops the start, except one with a <code class="language-plaintext highlighter-rouge">-</code> in front: that one may be missing. The folder <code class="language-plaintext highlighter-rouge">/run/sealward-holders</code> is only used while key holders are being replaced, and does not exist otherwise.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">ProtectHome</code></td>
+      <td role="cell" data-label="What it does">Hides <code class="language-plaintext highlighter-rouge">/home</code>, <code class="language-plaintext highlighter-rouge">/root</code> and <code class="language-plaintext highlighter-rouge">/run/user</code>.</td>
+      <td role="cell" data-label="When it can cause trouble">If a certificate, a key or the program is in one of these places. Put it into <code class="language-plaintext highlighter-rouge">/etc/sealward</code> or <code class="language-plaintext highlighter-rouge">/usr/local/bin</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">PrivateTmp</code></td>
+      <td role="cell" data-label="What it does">Gives the service a <code class="language-plaintext highlighter-rouge">/tmp</code> of its own.</td>
+      <td role="cell" data-label="When it can cause trouble">If another program shares a socket file with Sealward in <code class="language-plaintext highlighter-rouge">/tmp</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">PrivateDevices</code>, <code class="language-plaintext highlighter-rouge">ProtectClock</code></td>
+      <td role="cell" data-label="What it does">No access to disks, the clock and other devices.</td>
+      <td role="cell" data-label="When it can cause trouble"> </td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">ProtectProc</code></td>
+      <td role="cell" data-label="What it does">Hides the programs of other users.</td>
+      <td role="cell" data-label="When it can cause trouble">Not checked yet: Sealward may then no longer be able to record which person used the socket file of the <code class="language-plaintext highlighter-rouge">admin</code> listener. Leave the line out if you need that record.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">ProtectHostname</code>, <code class="language-plaintext highlighter-rouge">ProtectControlGroups</code> and those with <code class="language-plaintext highlighter-rouge">ProtectKernel</code></td>
+      <td role="cell" data-label="What it does">No changes to the settings of the system.</td>
+      <td role="cell" data-label="When it can cause trouble"> </td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">RestrictAddressFamilies</code></td>
+      <td role="cell" data-label="What it does">Only normal network connections and socket files.</td>
+      <td role="cell" data-label="When it can cause trouble">If names are found in an unusual way on your computer: the node then does not reach the storage.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">RestrictNamespaces</code>, <code class="language-plaintext highlighter-rouge">RestrictRealtime</code>, <code class="language-plaintext highlighter-rouge">RestrictSUIDSGID</code>, <code class="language-plaintext highlighter-rouge">LockPersonality</code></td>
+      <td role="cell" data-label="What it does">Closes ways to get around the other limits.</td>
+      <td role="cell" data-label="When it can cause trouble"> </td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">MemoryDenyWriteExecute</code></td>
+      <td role="cell" data-label="What it does">Memory with data in it cannot be run as a program.</td>
+      <td role="cell" data-label="When it can cause trouble"> </td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">SystemCallArchitectures</code>, <code class="language-plaintext highlighter-rouge">SystemCallFilter</code></td>
+      <td role="cell" data-label="What it does">Only the calls to the system that a normal service needs. The second line with <code class="language-plaintext highlighter-rouge">SystemCallFilter</code> begins with <code class="language-plaintext highlighter-rouge">~</code>. It takes away some groups for certain, for example to load parts of the system, to connect disks, or to restart the computer.</td>
+      <td role="cell" data-label="When it can cause trouble">If the program ends at once with the signal <code class="language-plaintext highlighter-rouge">SYS</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Line"><code class="language-plaintext highlighter-rouge">UMask</code></td>
+      <td role="cell" data-label="What it does">New files are closed to other users.</td>
+      <td role="cell" data-label="When it can cause trouble"> </td>
+    </tr>
+  </tbody>
+</table></div>
+
+<blockquote class="warning">
+  <p><strong>If the node does not start after this,</strong> delete the file <code class="language-plaintext highlighter-rouge">restrict.conf</code>, do step 4 again, and see whether it starts then. If it does, put the lines back a few at a time until you find the one that is in the way. Leave out only that one.</p>
+</blockquote>
+
+<p>The renewal of unseal shares and escrow shares, which is not in any release yet, needs one more folder for a short time: see <a href="holder-ssh.html#2-make-the-folder">make the folder</a>.</p>
+
+<p>To see what systemd thinks of the service, before and after:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>systemd-analyze security sealward
+</code></pre></div></div>
+
+<p>A lower number is better. An old version of systemd ignores lines that it does not know and says so in its messages.</p>
+
+<h2 id="if-it-does-not-start">If it does not start</h2>
+
+<p>Look for the last lines that begin with <code class="language-plaintext highlighter-rouge">sealward:</code> in the messages:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo journalctl -u sealward -n 100
+</code></pre></div></div>
+
+<p>The first of them says what is wrong. If it is about the address of a listener, the state folder, the storage or one of the files for the storage, a second line follows that names the one that is meant, for example <code class="language-plaintext highlighter-rouge">Listener 1 is 192.0.2.10:8200.</code>, and says what to check.</p>
+
+<ul>
+  <li>What the line means is on the page <a href="stop-restart.html#if-the-node-does-not-start">stop and restart a node</a>. Mistakes in the file are on the page about <a href="configuration-file.html#if-the-node-refuses-the-file">the configuration file</a>.</li>
+  <li>systemd goes on trying every 10 seconds, so the same line appears again and again. To stop this while you repair the cause: <code class="language-plaintext highlighter-rouge">sudo systemctl stop sealward</code></li>
+  <li>If the messages say that the program cannot be found or may not be run, check step 3 of <a href="prepare-computer.html#3-put-the-programs-in-place">prepare the computer</a>.</li>
+</ul>
+
+<h2 id="next-step">Next step</h2>
+
+<p><a href="first-setup.html">Set Sealward up for the first time</a>. For a further node of a cluster that is already set up, <a href="new-node.html#add-a-node-to-a-cluster">add it to the cluster</a> instead, while another node is active. After that, <a href="audit-device.html">switch on the audit log</a>. The answer to that step can take some seconds.</p>
+
+</main>
+</div>
+</body>
+</html>

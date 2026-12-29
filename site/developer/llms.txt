@@ -1,0 +1,8 @@
+# Sealward documentation: Developer guide
+
+> The pages of: Developer guide. Product version: development, not released.
+
+## Pages
+
+- [How requests work](requests.md): A program talks to Sealward over HTTPS.
+- [Errors and trying again](errors.md): This page tells your program what an error means, when it may send a request again, and when it must not.

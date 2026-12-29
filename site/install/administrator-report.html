@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Read the administrator report</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html" aria-current="page">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html" aria-current="page">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="read-the-administrator-report">Read the administrator report</h1>
+
+<blockquote class="warning">
+  <p><strong>Draft.</strong> The report is built, but nobody has followed this page from beginning to end yet.</p>
+</blockquote>
+
+<p>The administrator report answers three questions about your Sealward server:</p>
+
+<ul>
+  <li><strong>Who has power here?</strong> Every account with a <a href="#the-built-in-roles">built-in role</a>, and every <a href="../glossary.html#root-token">root token</a> that works now.</li>
+  <li><strong>Is somebody left who can act in an emergency?</strong> At least two <a href="../glossary.html#security-administrator">security administrators</a> should be able to sign in.</li>
+  <li><strong>Is a protection switched off?</strong> For example by an <a href="../glossary.html#unsafe-flag">unsafe flag</a>.</li>
+</ul>
+
+<p>The report only shows. Reading it changes nothing.</p>
+
+<h2 id="when-to-look">When to look</h2>
+
+<ul>
+  <li><strong>Right after the <a href="first-setup.html">first setup</a>,</strong> so that you know how it looks when all is well.</li>
+  <li><strong>When people change:</strong> somebody joins, leaves, or gets another task.</li>
+  <li><strong>After every use of a root token,</strong> to see that none is left.</li>
+  <li><strong>After you <a href="restore-storage.html">restored the storage</a> from a backup.</strong> Accounts that you had removed can be there again. Nobody can sign in at that time, so read the report with the new root token, <strong>before</strong> you <a href="restore-storage.html#7-open-the-sign-in">open the sign-in</a>.</li>
+  <li><strong>Once a month,</strong> even if nothing has happened. Put it into your calendar, or <a href="#let-a-job-read-the-report">let a job do it</a>.</li>
+</ul>
+
+<h2 id="who-may-read-it">Who may read it</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Who, The report, The accessors of the root tokens" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Who</th>
+      <th scope="col" role="columnheader">The report</th>
+      <th scope="col" role="columnheader">The <a href="../glossary.html#accessor">accessors</a> of the root tokens</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Who">Security administrator (<code class="language-plaintext highlighter-rouge">sealward-security-admin</code>)</td>
+      <td role="cell" data-label="The report">Yes</td>
+      <td role="cell" data-label="The accessors of the root tokens">Yes</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Who">Administrator (<code class="language-plaintext highlighter-rouge">sealward-admin</code>)</td>
+      <td role="cell" data-label="The report">Yes</td>
+      <td role="cell" data-label="The accessors of the root tokens">No</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Who">Auditor (<code class="language-plaintext highlighter-rouge">sealward-auditor</code>)</td>
+      <td role="cell" data-label="The report">Yes</td>
+      <td role="cell" data-label="The accessors of the root tokens">No</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Who">Somebody with a root token</td>
+      <td role="cell" data-label="The report">Yes</td>
+      <td role="cell" data-label="The accessors of the root tokens">Yes</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Who">Everybody else</td>
+      <td role="cell" data-label="The report">No</td>
+      <td role="cell" data-label="The accessors of the root tokens">No</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The report holds no passwords and no tokens. But it names the administrators and shows what is weak, so <strong>do not send it around.</strong> Each reading is written to the <a href="audit-device.html">audit log</a>.</p>
+
+<h2 id="get-the-report">Get the report</h2>
+
+<p>You need an account with one of the roles above, the program <code class="language-plaintext highlighter-rouge">sealward</code>, and the file <a href="certificates.html#which-file-goes-where"><code class="language-plaintext highlighter-rouge">ca.pem</code> for users</a>. Run this on your own computer, in the folder with <code class="language-plaintext highlighter-rouge">ca.pem</code>, and write your own name in place of <code class="language-plaintext highlighter-rouge">amina</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward admin report --name amina \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div></div>
+
+<p>The tool asks for your password, signs you in, shows the report, and signs you out again. No token is left. If your <a href="../glossary.html#sign-in-method">sign-in method</a> is not the usual one, <code class="language-plaintext highlighter-rouge">userpass</code>, add <code class="language-plaintext highlighter-rouge">--sign-in-path</code> and its name.</p>
+
+<p><strong>With a root token,</strong> for example after a restore, when nobody can sign in, give the file of the token in place of your name. The tool does not end this token:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward admin report --token-file root-token \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div></div>
+
+<p>If no report comes:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The name or the password is wrong, or ...</code>, or <code class="language-plaintext highlighter-rouge">This name is paused after too many wrong tries, or there is no sign-in ...</code></td>
+      <td role="cell" data-label="What to do">See <a href="../user/sign-in.html#if-you-cannot-sign-in">if you cannot sign in</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This server cannot sign you in: it is not ready, or it is a standby server.</code></td>
+      <td role="cell" data-label="What to do">Ask the <a href="health.html#which-node-is-active">active node</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Nobody can sign in now: the data of this server was restored from a backup, ...</code></td>
+      <td role="cell" data-label="What to do">The sign-in is <a href="../user/sign-in.html#sign-in-is-closed-after-a-restore">closed after a restore</a>. Use a root token, as above.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The data of this server was restored from a backup, and the server is still cleaning up. ...</code></td>
+      <td role="cell" data-label="What to do">Wait some minutes, then run the command again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The token is wrong or has ended, or it may not read this report.</code></td>
+      <td role="cell" data-label="What to do">Your account may not read the report, or the token has ended.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server is making this report for somebody else just now.</code></td>
+      <td role="cell" data-label="What to do">Wait some seconds and run the command again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This address does not serve the report for administrators.</code> or <code class="language-plaintext highlighter-rouge">This address does not serve sign-ins and accounts.</code></td>
+      <td role="cell" data-label="What to do">Use the address of your applications, not the one for the <code class="language-plaintext highlighter-rouge">admin</code> listener and not the socket.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server did not confirm that you are signed out: ...</code></td>
+      <td role="cell" data-label="What to do">The report is right. A token that nobody holds works until the time that is shown, and then ends by itself.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="how-a-good-report-looks">How a good report looks</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>This report found nothing that needs action.
+
+Who has power over this server:
+  Name   Role                    State
+  amina  security administrator  can sign in
+  ben    security administrator  can sign in
+Do you know all these people, and does each still need the role?
+
+What to know:
+  One administrator can act alone. Administrators sign in with a password
+  only. This cannot be changed in this version.
+  This report does not see the alerts and the audit devices.
+  The safety rules and the switched-off protections are those of the server
+  that answered, https://sealward.example.com:8200. Compare the
+  configuration files of your other servers.
+</code></pre></div></div>
+
+<p>On your screen each sentence stands on one line.</p>
+
+<p><strong>The tool cannot answer the question about the people. You must.</strong> So read the names every time, also when nothing needs action. If you do not know a name, <a href="#lock-an-account-at-once">lock the account</a>. If somebody no longer needs the role, <a href="#when-somebody-leaves">take the account away</a>.</p>
+
+<h2 id="what-needs-action">What needs action</h2>
+
+<p>If something is wrong, the report begins with it, the most urgent first. Each point has a line <code class="language-plaintext highlighter-rouge">What to do:</code>. This table leads to more help:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, Code for scripts, More help" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">Code for scripts</th>
+      <th scope="col" role="columnheader">More help</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This tool is older than your server and cannot judge all of the report.</code></td>
+      <td role="cell" data-label="Code for scripts"><code class="language-plaintext highlighter-rouge">not_known</code></td>
+      <td role="cell" data-label="More help">Use the tool of the same version as the server.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server could not read everything about ...</code></td>
+      <td role="cell" data-label="Code for scripts"><code class="language-plaintext highlighter-rouge">part_incomplete</code></td>
+      <td role="cell" data-label="More help"><a href="#the-report-is-not-complete">The report is not complete</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The record of the first setup is damaged.</code></td>
+      <td role="cell" data-label="Code for scripts"><code class="language-plaintext highlighter-rouge">setup_damaged</code></td>
+      <td role="cell" data-label="More help"><a href="#the-first-setup">The first setup</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Somebody may have written into the storage past Sealward.</code></td>
+      <td role="cell" data-label="Code for scripts"><code class="language-plaintext highlighter-rouge">reserved_records</code></td>
+      <td role="cell" data-label="More help"><a href="#records-with-a-reserved-name">Records with a reserved name</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">A root token works now.</code></td>
+      <td role="cell" data-label="Code for scripts"><code class="language-plaintext highlighter-rouge">root_token</code></td>
+      <td role="cell" data-label="More help"><a href="#a-root-token-works-now">A root token works now</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Only one security administrator can sign in.</code> or <code class="language-plaintext highlighter-rouge">No security administrator can sign in.</code></td>
+      <td role="cell" data-label="Code for scripts"><code class="language-plaintext highlighter-rouge">few_administrators</code></td>
+      <td role="cell" data-label="More help"><a href="#too-few-security-administrators">Too few security administrators</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The lock of ... cannot be read</code></td>
+      <td role="cell" data-label="Code for scripts"><code class="language-plaintext highlighter-rouge">lock_damaged</code></td>
+      <td role="cell" data-label="More help"><a href="#see-the-locks-of-administrators">See the locks of administrators</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">... is locked.</code></td>
+      <td role="cell" data-label="Code for scripts"><code class="language-plaintext highlighter-rouge">account_locked</code></td>
+      <td role="cell" data-label="More help"><a href="#see-the-locks-of-administrators">See the locks of administrators</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server could not read whether the first setup is finished.</code></td>
+      <td role="cell" data-label="Code for scripts"><code class="language-plaintext highlighter-rouge">setup_unknown</code></td>
+      <td role="cell" data-label="More help"><a href="#the-first-setup">The first setup</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The first setup is open.</code></td>
+      <td role="cell" data-label="Code for scripts"><code class="language-plaintext highlighter-rouge">setup_open</code></td>
+      <td role="cell" data-label="More help"><a href="#the-first-setup">The first setup</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">... has not signed in yet since the account was last changed.</code></td>
+      <td role="cell" data-label="Code for scripts"><code class="language-plaintext highlighter-rouge">not_signed_in</code></td>
+      <td role="cell" data-label="More help">The person <a href="../user/sign-in.html#only-try-your-name-and-password">tries the password once</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">A protection is switched off: ...</code></td>
+      <td role="cell" data-label="Code for scripts"><code class="language-plaintext highlighter-rouge">unsafe_flag</code></td>
+      <td role="cell" data-label="More help"><a href="#switched-off-protections">Switched-off protections</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Wrong passwords at ... are not stopped.</code> or <code class="language-plaintext highlighter-rouge">... stopped later than normal.</code></td>
+      <td role="cell" data-label="Code for scripts"><code class="language-plaintext highlighter-rouge">lockout_weak</code></td>
+      <td role="cell" data-label="More help"><a href="#stop-the-guessing-of-passwords">Stop the guessing of passwords</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This server runs with the rules for trying things out.</code></td>
+      <td role="cell" data-label="Code for scripts"><code class="language-plaintext highlighter-rouge">trial_rules</code></td>
+      <td role="cell" data-label="More help"><a href="#the-safety-rules">The safety rules</a></td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h3 id="the-report-is-not-complete">The report is not complete</h3>
+
+<blockquote class="warning">
+  <p><strong>A part that the server could not read completely never means that all is well.</strong> There can be more people, root tokens or records than the report shows. Do not make or delete an account because a name is missing in such a report.</p>
+</blockquote>
+
+<p>Run the command again after a minute, because a node that has just been unsealed is not ready yet. If it stays so, look at the <a href="service.html#check">messages of the node</a>, and check that the <a href="../glossary.html#storage">storage</a> answers and that the clock of the computer is right. More than 1000 accounts with a role, or more than 1000 root tokens, also have this effect.</p>
+
+<h3 id="the-people-and-their-state">The people and their state</h3>
+
+<p>The table under <code class="language-plaintext highlighter-rouge">Who has power over this server:</code> has one line for each account with a <a href="#the-built-in-roles">built-in role</a>.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: State, Meaning" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">State</th>
+      <th scope="col" role="columnheader">Meaning</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="State"><code class="language-plaintext highlighter-rouge">can sign in</code></td>
+      <td role="cell" data-label="Meaning">The account is not locked, and somebody has signed in since its password, role or addresses were last set.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="State"><code class="language-plaintext highlighter-rouge">has not signed in yet</code></td>
+      <td role="cell" data-label="Meaning">Nobody knows yet whether the password works.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="State"><code class="language-plaintext highlighter-rouge">locked</code></td>
+      <td role="cell" data-label="Meaning">A security administrator locked the account.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="State"><code class="language-plaintext highlighter-rouge">locked, and the lock cannot be read</code></td>
+      <td role="cell" data-label="Meaning">The account stays locked, to be safe. Only a <a href="new-root-token.html">new root token</a> can end this.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>A <a href="../glossary.html#lockout">pause</a> after too many wrong passwords is not shown here.</p>
+
+<h3 id="too-few-security-administrators">Too few security administrators</h3>
+
+<p>At least two security administrators should be able to sign in. If only one is left, and this person is ill or loses the password, only the holders of the recovery shares can help.</p>
+
+<p>End a <a href="#see-the-locks-of-administrators">lock</a> that is no longer needed, or <a href="#add-an-administrator">add a second person</a>. If you chose <a href="first-setup.html#if-there-is-only-one-person">one administrator</a> at the setup on purpose, and this person can sign in, the report only says under <code class="language-plaintext highlighter-rouge">What to know:</code> that you chose it.</p>
+
+<h3 id="a-root-token-works-now">A root token works now</h3>
+
+<p>A <a href="../glossary.html#root-token">root token</a> can do nearly everything. In normal times there is none. The report says who made it, when, and when it ends.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Made by, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Made by</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Made by"><code class="language-plaintext highlighter-rouge">the first setup</code></td>
+      <td role="cell" data-label="What to do"><a href="first-setup.html#finish-the-setup-within-the-hour">Finish the setup</a>. This ends the token.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Made by"><code class="language-plaintext highlighter-rouge">the holders of the recovery shares</code>, and you know the task</td>
+      <td role="cell" data-label="What to do">Whoever has the token <a href="new-root-token.html#when-the-task-is-done">ends it</a> when the task is done.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Made by"><code class="language-plaintext highlighter-rouge">another root token</code></td>
+      <td role="cell" data-label="What to do">Find out who made it and why. There is hardly ever a good reason. <a href="#end-a-root-token">End it</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Made by"><code class="language-plaintext highlighter-rouge">somebody this tool cannot name</code></td>
+      <td role="cell" data-label="What to do">Use the tool of the same version as the server. If you do not know the token, <a href="#end-a-root-token">end it</a>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<ul>
+  <li><strong>A root token that nobody can explain:</strong> act now. <a href="#end-a-root-token">End it</a>, and look in the <a href="audit-device.html">audit log</a> for what was done.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">It does not end by itself.</code>:</strong> <a href="#end-a-root-token">end it</a>. Then look whether a <a href="#switched-off-protections">protection is switched off</a>.</li>
+</ul>
+
+<h3 id="the-first-setup">The first setup</h3>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The first setup is open.</code>, with the minutes that are left</td>
+      <td role="cell" data-label="What to do"><a href="first-setup.html#finish-the-setup-within-the-hour">Finish it</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The first setup is not finished, and its hour is over.</code></td>
+      <td role="cell" data-label="What to do">See <a href="first-setup.html#when-the-hour-is-over">when the hour is over</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The record of the first setup is damaged.</code></td>
+      <td role="cell" data-label="What to do">The record is missing or was changed. Nothing in Sealward does this. Find out who could change the storage, and look at the messages of the node. Only a backup from before the damage brings the record back.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server could not read whether the first setup is finished.</code></td>
+      <td role="cell" data-label="What to do">Run the command again after a minute.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h3 id="records-with-a-reserved-name">Records with a reserved name</h3>
+
+<p>The names of the built-in roles begin with <code class="language-plaintext highlighter-rouge">sealward-</code>, and nobody can store a <a href="../glossary.html#policy">policy</a> with such a name through Sealward.</p>
+
+<p><strong>If the report finds such records, somebody may have written into the storage directly,</strong> past Sealward. These records give nobody any rights, because Sealward ignores them. But find out who has access to the storage and its backups, and <a href="prepare-storage.html">protect it</a>. Keep the audit logs and the messages of the nodes. You cannot delete these records with a command.</p>
+
+<h3 id="switched-off-protections">Switched-off protections</h3>
+
+<p>The report names each <a href="configuration-file.html#unsafe-flags">unsafe flag</a> that is on, and that page says what you lose with it. On a system with real secrets there should be none. The one exception is <code class="language-plaintext highlighter-rouge">unsafe-custodian-overlap</code>, for <a href="first-setup.html#one-or-two-people">one person who runs Sealward alone</a>. The report tells it only under <code class="language-plaintext highlighter-rouge">What to know:</code>.</p>
+
+<p>To remove a flag, take it out of the configuration file and restart the node.</p>
+
+<blockquote class="warning">
+  <p><strong>First read <a href="configuration-file.html#settings-that-must-stay-the-same">settings that must stay the same</a>.</strong> Some flags are recorded at the first setup. A node without them can then not be unsealed.</p>
+</blockquote>
+
+<h4 id="the-other-nodes">The other nodes</h4>
+
+<p><strong>The switched-off protections and the safety rules are only those of the node that answered.</strong> They come from its own configuration file, and another node of the cluster can have other settings. The rest of the report is about the whole cluster, except that the protection against guessing passwords also depends on the settings of this node.</p>
+
+<p>Only the <a href="../glossary.html#active-node">active node</a> gives a report. So check the others in another way: on each of them, look at the lines that the node printed at its last start.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo journalctl -u sealward | grep "unsafe flag on:"
+</code></pre></div></div>
+
+<p>There should be no line from the last start. Compare also the setting <code class="language-plaintext highlighter-rouge">profile</code> in the <a href="configuration-file.html#settings-at-the-top-of-the-file">configuration file</a> of each node. When another node has become active, ask for the report again.</p>
+
+<h3 id="stop-the-guessing-of-passwords">Stop the guessing of passwords</h3>
+
+<p>After several wrong passwords Sealward pauses a name: the <a href="../glossary.html#lockout">lockout</a>. If the report says that wrong passwords are not stopped, or later than normal, a thief can guess passwords more easily at this <a href="../glossary.html#sign-in-method">sign-in method</a>.</p>
+
+<p>Look at <a href="configuration-file.html#the-lockout">the lockout</a> in the configuration file, and ask who changed the settings of that method.</p>
+
+<h3 id="the-safety-rules">The safety rules</h3>
+
+<p>The set of safety rules is called the <a href="../glossary.html#profile">profile</a>. If the report says <code class="language-plaintext highlighter-rouge">This server runs with the rules for trying things out.</code>, the profile is <code class="language-plaintext highlighter-rouge">dev</code>. <strong>Never keep real secrets there.</strong> You cannot change the profile after the first setup, so a system for real secrets needs a new cluster.</p>
+
+<p>The normal profile is <code class="language-plaintext highlighter-rouge">hardened</code>, and the report says nothing about it.</p>
+
+<h3 id="one-administrator-can-act-alone">One administrator can act alone</h3>
+
+<p>Under <code class="language-plaintext highlighter-rouge">What to know:</code> the report always says that one administrator can act alone, and that administrators sign in with a password only. <strong>You cannot change either in this version, so there is nothing to do.</strong> It stands there so that nobody believes in more protection than there is. It makes good passwords and a small range of addresses for each account more important.</p>
+
+<h2 id="what-to-do">What to do</h2>
+
+<p>The program <code class="language-plaintext highlighter-rouge">sealward</code> has no command yet to lock an account, to delete one, or to end the root token of somebody else. For these steps you need the programs <code class="language-plaintext highlighter-rouge">curl</code> and <code class="language-plaintext highlighter-rouge">jq</code>, and your token in the file <code class="language-plaintext highlighter-rouge">my-header.txt</code>: <a href="../user/sign-in.html#sign-in">stay signed in</a>, and do the step in the same terminal. <a href="../user/sign-in.html#sign-out">Sign out</a> when you have finished.</p>
+
+<h3 id="lock-an-account-at-once">Lock an account at once</h3>
+
+<p>Do this when nobody knows an account, or when its password may be stolen. A security administrator can do it alone, but not to the own account.</p>
+
+<blockquote class="warning">
+  <p><strong>All tokens of this account end at once.</strong> The lock ends by itself after 24 hours, and <strong>then the old password works again, also for a thief.</strong> So use this time for the last step below.</p>
+</blockquote>
+
+<ol>
+  <li>
+    <p>Find the accessor of the sign-in method. For <code class="language-plaintext highlighter-rouge">userpass/</code>:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem --silent --show-error -H @my-header.txt \
+  https://sealward.example.com:8200/v1/sys/auth |
+  jq -r '.data["userpass/"].accessor'
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Lock the account, with this text in place of <code class="language-plaintext highlighter-rouge">ACCESSOR</code> and the name from the report in place of <code class="language-plaintext highlighter-rouge">NAME</code>:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -i -H @my-header.txt \
+  --data '{"reason": "nobody knows this account"}' \
+  https://sealward.example.com:8200/v1/sys/sealward/locks/ACCESSOR/NAME
+</code></pre></div>    </div>
+
+    <p>The code must be 200. The answer says until when the lock holds. It also lists in <code class="language-plaintext highlighter-rouge">accounts_made</code> the accounts that this one has made. Look at each of them.</p>
+  </li>
+  <li>
+    <p>Within the 24 hours, let the holders of the recovery shares <a href="new-root-token.html">make a root token</a>. With it, either <a href="#when-somebody-leaves">delete the account</a>, or, if it belongs to an honest person, <a href="../user/stolen-password.html#3-set-a-new-password">set a new password</a>.</p>
+  </li>
+</ol>
+
+<p>An account with a role can be made only with a root token. So if nobody knows this one, somebody else has had a root token. Look in the audit log for what was done with it.</p>
+
+<p><strong>If no security administrator can sign in any more,</strong> for example because a thief has locked them all, see <a href="administrators-locked.html">when no administrator can sign in</a>.</p>
+
+<h3 id="see-the-locks-of-administrators">See the locks of administrators</h3>
+
+<p>A security administrator can see who locked an account, when, until when, and why. The list holds the locks of all accounts, also of those without a role:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem --silent --show-error -H @my-header.txt \
+  https://sealward.example.com:8200/v1/sys/sealward/locks |
+  jq '.data // .'
+</code></pre></div></div>
+
+<blockquote class="warning">
+  <p><strong>When a lock ends, the old password works again, also for a thief who knows it.</strong> If the password may be stolen, first <a href="../user/stolen-password.html#3-set-a-new-password">set a new one</a>.</p>
+</blockquote>
+
+<p>If the lock is no longer needed, any security administrator but the locked one can end it, with the <code class="language-plaintext highlighter-rouge">mount_accessor</code> and the <code class="language-plaintext highlighter-rouge">name</code> from this list:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -i -H @my-header.txt --request DELETE \
+  https://sealward.example.com:8200/v1/sys/sealward/locks/ACCESSOR/NAME
+</code></pre></div></div>
+
+<p>The code 204 means that the person can sign in again. A lock without an end, or one that cannot be read, can be ended only with a <a href="new-root-token.html">new root token</a>. If a lock cannot be read, also find out from the messages of the node and the storage what was damaged.</p>
+
+<h3 id="end-a-root-token">End a root token</h3>
+
+<p><strong>If you have the token itself in a file,</strong> end it with <code class="language-plaintext highlighter-rouge">sealward root-token revoke</code>, as in <a href="new-root-token.html#when-the-task-is-done">when the task is done</a>. The steps here are for a root token that somebody else has. Only a security administrator, or somebody with a root token, can do them.</p>
+
+<blockquote class="warning">
+  <p><strong>This cannot be undone, and it also ends every token that was made from this root token.</strong> First ask whether somebody is working with it.</p>
+</blockquote>
+
+<ol>
+  <li>
+    <p>Get the list with the accessors:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem --silent --show-error -H @my-header.txt \
+  https://sealward.example.com:8200/v1/sys/sealward/posture/root-tokens |
+  jq '.data // .'
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Find the token by <code class="language-plaintext highlighter-rouge">origin</code>, which says who made it, and by <code class="language-plaintext highlighter-rouge">made</code>, the time. Write its <code class="language-plaintext highlighter-rouge">accessor</code> in place of <code class="language-plaintext highlighter-rouge">THE-ACCESSOR</code>:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -i -H @my-header.txt \
+  --data '{"accessor": "THE-ACCESSOR"}' \
+  https://sealward.example.com:8200/v1/auth/token/revoke-accessor
+</code></pre></div>    </div>
+
+    <p>The code 204 means that it is ended.</p>
+  </li>
+  <li>
+    <p><a href="#get-the-report">Get the report</a> again. The token must be gone.</p>
+  </li>
+</ol>
+
+<h3 id="add-an-administrator">Add an administrator</h3>
+
+<p>No administrator can appoint another one, whatever the role. This needs a <a href="new-root-token.html">new root token</a> from the holders of the recovery shares, within one hour after it was made.</p>
+
+<ol>
+  <li>With this token, make the account with <code class="language-plaintext highlighter-rouge">sealward admin create</code>, as in <a href="first-setup.html#11-make-an-account-for-each-security-administrator">step 11 of the first setup</a>.</li>
+  <li>Let the person <a href="first-setup.html#12-each-of-them-changes-the-password-and-signs-in-once">change the password and sign in once</a>, on the own computer.</li>
+  <li><a href="new-root-token.html#when-the-task-is-done">End the root token</a>.</li>
+</ol>
+
+<h3 id="when-somebody-leaves">When somebody leaves</h3>
+
+<p><strong>First the new person, then the old account.</strong> Otherwise there may be only one security administrator left, or none.</p>
+
+<ol>
+  <li>If you do not trust the person any more, <a href="#lock-an-account-at-once">lock the account</a> now.</li>
+  <li>Let the holders of the recovery shares <a href="new-root-token.html">make a root token</a>, and put it into <code class="language-plaintext highlighter-rouge">token-header.txt</code>, as described there.</li>
+  <li>If the person was a security administrator, make an account for the new one with this token, and let that person sign in: steps 1 and 2 of <a href="#add-an-administrator">add an administrator</a>.</li>
+  <li>
+    <p>Delete the old account:</p>
+
+    <blockquote class="warning">
+      <p><strong>This cannot be undone.</strong> All tokens of this account end at once. Check the name.</p>
+    </blockquote>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -i -H @token-header.txt --request DELETE \
+  https://sealward.example.com:8200/v1/auth/userpass/users/NAME
+</code></pre></div>    </div>
+
+    <p>The code 200 or 204 means that there is no such account any more. You get 204 also if you mistyped the name.</p>
+  </li>
+  <li><a href="new-root-token.html#when-the-task-is-done">End the root token</a>, and <a href="#get-the-report">get the report</a> again. The old account must be gone from the list.</li>
+</ol>
+
+<p>If the person also held a share, read <a href="replace-key-holder.html">when a key holder leaves</a> too.</p>
+
+<h2 id="let-a-job-read-the-report">Let a job read the report</h2>
+
+<p>A job on a computer can read the report every month and tell you when something needs action. The question whether you know all the people stays with you.</p>
+
+<blockquote class="warning">
+  <p><strong>Never put the password of a security administrator into a file for this.</strong> Whoever can read the file could lock accounts and seal the server. <a href="first-setup.html#11-make-an-account-for-each-security-administrator">Make an account</a> that is only for the job, with <code class="language-plaintext highlighter-rouge">--role auditor</code> and with the address of this one computer.</p>
+</blockquote>
+
+<p>The job reads the password from a file that only its own user can read (<code class="language-plaintext highlighter-rouge">chmod 600</code>). Here the account is called <code class="language-plaintext highlighter-rouge">report-job</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward admin report --name report-job --password-file report-job-password \
+  --address https://sealward.example.com:8200 --ca-file ca.pem \
+  --format json
+</code></pre></div></div>
+
+<div class="scroll stack" role="group" aria-label="Table: Exit code, Meaning" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Exit code</th>
+      <th scope="col" role="columnheader">Meaning</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Exit code">0</td>
+      <td role="cell" data-label="Meaning">The report was read and found nothing that needs action.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Exit code">9</td>
+      <td role="cell" data-label="Meaning">The report was read, and something needs action or could not be read.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Exit code">Any other</td>
+      <td role="cell" data-label="Meaning">There is no report. The message says why. Treat this as a problem too.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>With <code class="language-plaintext highlighter-rouge">--format json</code> the answer holds <code class="language-plaintext highlighter-rouge">needs_action</code>, the list <code class="language-plaintext highlighter-rouge">findings</code> with the codes from <a href="#what-needs-action">the table above</a>, and <code class="language-plaintext highlighter-rouge">report</code>. The last one is the report as the server sent it. Its parts have other names than the sentences on the screen: <code class="language-plaintext highlighter-rouge">holders</code>, <code class="language-plaintext highlighter-rouge">security_administrators</code>, <code class="language-plaintext highlighter-rouge">level</code>, <code class="language-plaintext highlighter-rouge">second_factor</code>, <code class="language-plaintext highlighter-rouge">root_tokens</code>, <code class="language-plaintext highlighter-rouge">setup</code>, <code class="language-plaintext highlighter-rouge">reserved_records</code>, <code class="language-plaintext highlighter-rouge">unsafe_flags</code>, <code class="language-plaintext highlighter-rouge">lockout</code> and <code class="language-plaintext highlighter-rouge">profile</code>.</p>
+
+<h2 id="the-built-in-roles">The built-in roles</h2>
+
+<p>An account has one of these roles. No role can read your secrets by itself, and no role can give a role to somebody else.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Role, For, May" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Role</th>
+      <th scope="col" role="columnheader">For</th>
+      <th scope="col" role="columnheader">May</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Role"><code class="language-plaintext highlighter-rouge">sealward-security-admin</code></td>
+      <td role="cell" data-label="For">The people who stop misuse</td>
+      <td role="cell" data-label="May">Lock accounts, end sign-ins, seal the server. Read the rules (<a href="../glossary.html#policy">policies</a>), the accounts, the sign-in methods, the audit devices and this report, but not change the rules, the accounts, the methods or the devices</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Role"><code class="language-plaintext highlighter-rouge">sealward-admin</code></td>
+      <td role="cell" data-label="For">The person who runs the server from day to day</td>
+      <td role="cell" data-label="May">Switch secrets engines (places for secrets) and sign-in methods on and off, make a node hand over the active part, read this report. Not make accounts or write policies</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Role"><code class="language-plaintext highlighter-rouge">sealward-app-owner</code></td>
+      <td role="cell" data-label="For">The person who looks after applications</td>
+      <td role="cell" data-label="May">Write ordinary policies, and make accounts without a role</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Role"><code class="language-plaintext highlighter-rouge">sealward-auditor</code></td>
+      <td role="cell" data-label="For">A person who checks</td>
+      <td role="cell" data-label="May">Read the settings, the accounts and this report. Change nothing but the own password</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Role"><code class="language-plaintext highlighter-rouge">sealward-approle-issuer</code></td>
+      <td role="cell" data-label="For">Tools that start applications</td>
+      <td role="cell" data-label="May">Nothing useful in this version yet</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The first three can also cause harm if their password is stolen. So give a role only to people who need it.</p>
+
+<p>The command <code class="language-plaintext highlighter-rouge">sealward admin create</code> gives three of them, by a short word: <code class="language-plaintext highlighter-rouge">security-admin</code>, <code class="language-plaintext highlighter-rouge">admin</code> and <code class="language-plaintext highlighter-rouge">auditor</code>. For an application owner, see <a href="first-setup.html#13-do-what-else-needs-the-root-token">step 13 of the first setup</a>.</p>
+
+<p>A token of a security administrator, an administrator or an issuer works for at most one hour, that of the others for at most eight. It cannot be renewed: sign in again.</p>
+
+</main>
+</div>
+</body>
+</html>

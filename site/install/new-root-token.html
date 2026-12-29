@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Make a new root token</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html" aria-current="page">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html" aria-current="page">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="make-a-new-root-token">Make a new root token</h1>
+
+<blockquote class="warning">
+  <p><strong>Draft.</strong> The commands on this page are built, but nobody has followed the page from beginning to end yet.</p>
+</blockquote>
+
+<p>A <a href="../glossary.html#root-token">root token</a> ends one hour after it was made. When you need another one, the holders of <a href="../glossary.html#recovery-share">recovery shares</a> make it together. This planned step is called a <a href="../glossary.html#ceremony">ceremony</a>.</p>
+
+<blockquote class="warning">
+  <p><strong>A root token can do everything.</strong> Make one only for a task that needs it, and end it when the task is done.</p>
+</blockquote>
+
+<h2 id="who-takes-part">Who takes part</h2>
+
+<ul>
+  <li><strong>The officiant</strong> begins the ceremony and receives the new token. This person is the administrator of the computer on which the active node runs, with full <code class="language-plaintext highlighter-rouge">sudo</code> rights.</li>
+  <li><strong>The key holders</strong> each bring one recovery share. You need as many as the <a href="../glossary.html#threshold">threshold</a> says that was chosen at the first setup. Shares that unseal a node do not work here.</li>
+</ul>
+
+<p>The key holders need no <code class="language-plaintext highlighter-rouge">sudo</code> rights and get none. They come to the officiant’s terminal, one after the other.</p>
+
+<blockquote class="warning">
+  <p><strong>For key holders: the administrator of this computer can see and copy what you enter there,</strong> your share and also your private key. So take part only if you trust this person with it. Stay at the keyboard yourself, and take your stick with you. A copied share stays valid until the recovery shares are <a href="replace-key-holder.html">replaced</a>.</p>
+</blockquote>
+
+<p>Bring everybody together before you begin. Two times are fixed:</p>
+
+<ul>
+  <li>The whole ceremony may take <strong>15 minutes</strong>. After that it ends, and you begin again.</li>
+  <li>Between two shares there may be at most <strong>60 seconds</strong>. After a longer pause Sealward forgets the shares that were entered, and all of them must be entered again.</li>
+</ul>
+
+<h2 id="choose-the-way">Choose the way</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: In one sitting, As a team, with files" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader"> </th>
+      <th scope="col" role="columnheader">In one sitting</th>
+      <th scope="col" role="columnheader">As a team, with files</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell">How a holder gives the share</td>
+      <td role="cell" data-label="In one sitting">Types it, without seeing it on the screen</td>
+      <td role="cell" data-label="As a team, with files">With their file <code class="language-plaintext highlighter-rouge">NAME.sealward.json</code> and their private key</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">Commands of the officiant</td>
+      <td role="cell" data-label="In one sitting">One</td>
+      <td role="cell" data-label="As a team, with files">Two</td>
+    </tr>
+    <tr role="row">
+      <td role="cell">What passes through this computer</td>
+      <td role="cell" data-label="In one sitting">The share</td>
+      <td role="cell" data-label="As a team, with files">The private key of the holder, and with it everything in the file</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>A share is a long row of letters and digits. If typing it within 60 seconds is too hard, use the second way.</p>
+
+<p><strong>The second way does not divide the power.</strong> The officiant holds both parts of the token there too.</p>
+
+<h2 id="what-you-need">What you need</h2>
+
+<ul>
+  <li>The <a href="../glossary.html#active-node">active node</a>, unsealed: its <a href="health.html">health</a> is 200. A standby node refuses.</li>
+  <li>In its configuration file, a <code class="language-plaintext highlighter-rouge">unix</code> listener for <code class="language-plaintext highlighter-rouge">admin</code>, and the line <code class="language-plaintext highlighter-rouge">enable_unauthenticated_access = ["generate-root"]</code>. Both are in the <a href="configuration-file.html#a-small-file-to-start-from">small file to start from</a>. If the line is missing, read <a href="#if-the-line-is-missing">this warning</a> before you restart anything.</li>
+  <li>The program <code class="language-plaintext highlighter-rouge">sealward</code> on the computer of that node.</li>
+  <li>The <a href="certificates.html#which-file-goes-where"><code class="language-plaintext highlighter-rouge">ca.pem</code> for users</a>, in the folder in which the officiant works.</li>
+</ul>
+
+<p>Do all steps on the computer of the active node. The commands run as the service account <code class="language-plaintext highlighter-rouge">sealward</code>, because only that account can use the socket file.</p>
+
+<h3 id="if-the-line-is-missing">If the line is missing</h3>
+
+<blockquote class="warning">
+  <p><strong>To add the line you must restart the node, and a restart locks it.</strong> Do that only if enough holders of <strong>unseal</strong> shares are ready. If too few unseal keys are left, do not restart: nobody could ever open the node again.</p>
+</blockquote>
+
+<p>Leave <code class="language-plaintext highlighter-rouge">generate-root</code> in this list: it works without a token only on the server’s own socket, still needs enough recovery shares, and is your way back when no root token is left; only <code class="language-plaintext highlighter-rouge">rekey</code> must be removed after use.</p>
+
+<p>If you still have a valid root token, you need neither the line nor a restart. Give it with <code class="language-plaintext highlighter-rouge">--token-file</code>.</p>
+
+<h3 id="make-a-private-folder">Make a private folder</h3>
+
+<p>It is in memory, not on the disk, and is gone when the computer stops:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo install -d -m 0700 -o sealward -g sealward /run/sealward-ceremony
+</code></pre></div></div>
+
+<blockquote class="warning">
+  <p><strong>Before you delete this folder anywhere on this page, look what is in it:</strong> <code class="language-plaintext highlighter-rouge">sudo ls /run/sealward-ceremony</code>. If it holds <code class="language-plaintext highlighter-rouge">new-shares.json</code>, it is from a change of recovery shares. Do not delete it before the <a href="replace-key-holder.html#8-check">check of that change</a> is clear and every holder has a copy.</p>
+</blockquote>
+
+<h2 id="in-one-sitting">In one sitting</h2>
+
+<h3 id="before-each-holder-opens-the-share">Before: each holder opens the share</h3>
+
+<p>Each holder does this on their own computer, where nobody else can see the screen:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward custodian open --item recovery-share \
+  --holder-file dana.sealward.json --key-file dana-key.pem --show
+</code></pre></div></div>
+
+<p>The share stands on the screen once. The holder types it at the officiant’s terminal later. Do not send it to anybody, and do not write it into a file or a chat. <strong>Close this window as soon as you have typed the share.</strong> Otherwise it can still be read there by scrolling back.</p>
+
+<p>If the recovery shares <a href="replace-key-holder.html">were replaced</a> since the first setup, the share in the file <code class="language-plaintext highlighter-rouge">NAME.sealward.json</code> no longer counts. Then use the file of that change: write <code class="language-plaintext highlighter-rouge">--answer-file FILE --index NUMBER</code> in place of <code class="language-plaintext highlighter-rouge">--holder-file</code> and its path.</p>
+
+<h3 id="make-the-token">Make the token</h3>
+
+<p>The officiant runs this in a terminal, with all holders there:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward root-token create \
+  --address unix:///run/sealward/admin.sock \
+  --out /run/sealward-ceremony/root.token
+</code></pre></div></div>
+
+<p>The tool says that a ceremony has begun, how many holders are needed, both time limits, and that the administrator can see what is typed. Then it asks:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Share 1 of 2 (input is hidden):
+</code></pre></div></div>
+
+<p>Each holder types their own share. After each one the tool says how many the server has, for example <code class="language-plaintext highlighter-rouge">Accepted: 1 of 2.</code> If it says that all shares must be entered again, begin with the first holder.</p>
+
+<p>After the last share the token is in the new file <code class="language-plaintext highlighter-rouge">root.token</code>. It is not shown. The hour begins now. Go on with <a href="#use-the-token">use the token</a>.</p>
+
+<p>To stop at a prompt, press Ctrl and C. The tool then stops its own ceremony and says so.</p>
+
+<h2 id="as-a-team-with-files">As a team, with files</h2>
+
+<h3 id="1-begin">1. Begin</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward root-token create \
+  --address unix:///run/sealward/admin.sock \
+  --otp-out /run/sealward-ceremony/otp.json
+</code></pre></div></div>
+
+<p>The tool shows the code of the ceremony. The file <code class="language-plaintext highlighter-rouge">otp.json</code> holds a one-time password that hides the new token until step 4.</p>
+
+<p><strong>Do not give this file to anybody, and do not lose it.</strong> Without it no token can come out of this ceremony.</p>
+
+<p>The tool also shows commands for the next steps. Use the ones on this page, because they contain the right folder.</p>
+
+<h3 id="2-compare-the-code">2. Compare the code</h3>
+
+<p>The officiant tells the code to every key holder, in the room or on the telephone. Each key holder compares it, at the officiant’s terminal, with what the server shows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward custodian status \
+  --address unix:///run/sealward/admin.sock
+</code></pre></div></div>
+
+<p>The answer names <code class="language-plaintext highlighter-rouge">generate-root</code>, the code after <code class="language-plaintext highlighter-rouge">nonce</code>, and how many shares have been received. It can also say that <code class="language-plaintext highlighter-rouge">rekey-recovery-key</code> could not be read. That is normal, because it is another ceremony.</p>
+
+<blockquote class="warning">
+  <p><strong>If the codes differ, stop.</strong> Do not enter a share. Somebody else may have begun a ceremony of their own, and your share would help them.</p>
+</blockquote>
+
+<h3 id="3-give-the-shares">3. Give the shares</h3>
+
+<p>Each key holder runs this in the officiant’s session, in the folder of their own stick, with the code in place of <code class="language-plaintext highlighter-rouge">CODE</code> and their own name:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward custodian open --item recovery-share \
+  --holder-file /var/lib/sealward/setup/dana.sealward.json \
+  --key-stdin --then-submit \
+  --ceremony generate-root --nonce CODE \
+  --address unix:///run/sealward/admin.sock \
+  --out /run/sealward-ceremony/answer.json &lt; dana-key.pem
+</code></pre></div></div>
+
+<p>The command opens the share. Before it sends the share, it asks:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Send this share to the server now? Nothing can be undone. [y/N]
+</code></pre></div></div>
+
+<p><strong>The key holder answers, not the officiant.</strong> Answer <code class="language-plaintext highlighter-rouge">y</code> only if</p>
+
+<ul>
+  <li>you compared the code yourself in step 2, and it is the one in the command,</li>
+  <li>you know the officiant and agree that a root token is made now,</li>
+  <li>the command says <code class="language-plaintext highlighter-rouge">--ceremony generate-root</code>.</li>
+</ul>
+
+<p>If you are not sure, press Enter. The tool then says <code class="language-plaintext highlighter-rouge">Cancelled: nothing was sent.</code>, and you can run the command again later. Do not take too long: the 60 seconds between two shares go on while the question waits.</p>
+
+<p>After each share the tool says how many have been received:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Share accepted: 1 of 2 received.
+</code></pre></div></div>
+
+<p>All holders use the same file name after <code class="language-plaintext highlighter-rouge">--out</code>. The tool keeps the file only when the last share is in.</p>
+
+<p>If the recovery shares <a href="replace-key-holder.html">were replaced</a> since the first setup, the share in the file <code class="language-plaintext highlighter-rouge">NAME.sealward.json</code> no longer counts. Then use the file of that change: write <code class="language-plaintext highlighter-rouge">--answer-file FILE --index NUMBER</code> in place of <code class="language-plaintext highlighter-rouge">--holder-file</code> and its path.</p>
+
+<h3 id="4-make-the-token-from-the-two-files">4. Make the token from the two files</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward root-token open \
+  --otp-file /run/sealward-ceremony/otp.json \
+  --answer-file /run/sealward-ceremony/answer.json \
+  --out /run/sealward-ceremony/root.token
+</code></pre></div></div>
+
+<p>This sends nothing. The token is in the new file <code class="language-plaintext highlighter-rouge">root.token</code> and is not shown. Its hour began with the last share.</p>
+
+<p><strong>The files <code class="language-plaintext highlighter-rouge">otp.json</code> and <code class="language-plaintext highlighter-rouge">answer.json</code> together are the token.</strong> When the tool has said that the new root token is in <code class="language-plaintext highlighter-rouge">root.token</code>, delete them:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo rm /run/sealward-ceremony/otp.json /run/sealward-ceremony/answer.json
+</code></pre></div></div>
+
+<h2 id="use-the-token">Use the token</h2>
+
+<p>If you make the token to <a href="replace-key-holder.html">replace holders of recovery shares</a>, leave the file where it is and go on there.</p>
+
+<p>Otherwise move it to a folder that is only in memory and only yours. The variable <code class="language-plaintext highlighter-rouge">XDG_RUNTIME_DIR</code> names this folder. In the folder with your <code class="language-plaintext highlighter-rouge">ca.pem</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>echo "$XDG_RUNTIME_DIR"
+cp ca.pem "$XDG_RUNTIME_DIR/"
+sudo install -m 0600 -o "$USER" /run/sealward-ceremony/root.token \
+  "${XDG_RUNTIME_DIR:?}/root-token" &amp;&amp;
+sudo rm -r /run/sealward-ceremony
+cd "$XDG_RUNTIME_DIR"
+</code></pre></div></div>
+
+<p>The first command must show a folder, for example <code class="language-plaintext highlighter-rouge">/run/user/1000</code>. If it shows an empty line, sign in directly instead of with <code class="language-plaintext highlighter-rouge">su</code>, and do these commands again. Do the rest in the same terminal.</p>
+
+<ul>
+  <li>The program <code class="language-plaintext highlighter-rouge">sealward</code> reads the token with <code class="language-plaintext highlighter-rouge">--token-file root-token</code>. With it you can <a href="first-setup.html#11-make-an-account-for-each-security-administrator">make an account for an administrator</a> (<code class="language-plaintext highlighter-rouge">sealward admin create</code>) and <a href="administrator-report.html#get-the-report">read the administrator report</a> (<code class="language-plaintext highlighter-rouge">sealward admin report</code>).</li>
+  <li>
+    <p>The examples in this documentation that use <code class="language-plaintext highlighter-rouge">curl</code> read it from the file <code class="language-plaintext highlighter-rouge">token-header.txt</code>. Make that file so:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>install -m 0600 /dev/null token-header.txt
+sed 's/^/X-Vault-Token: /' root-token &gt; token-header.txt
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h2 id="when-the-task-is-done">When the task is done</h2>
+
+<p>End the token at once. Do not wait for the hour to pass:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward root-token revoke --token-file root-token \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div></div>
+
+<p>Use the address that your applications use. If it cannot be reached, for example because its port is closed, end the token on the computer of the active node, over the socket file of the <code class="language-plaintext highlighter-rouge">admin</code> listener:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward root-token revoke --token-stdin \
+  --address unix:///run/sealward/admin.sock &lt; root-token
+</code></pre></div></div>
+
+<p>An <code class="language-plaintext highlighter-rouge">admin</code> listener with a network address does not end tokens.</p>
+
+<blockquote class="warning">
+  <p><strong>This also ends every token that you made from it,</strong> unless you made it with <code class="language-plaintext highlighter-rouge">no_parent</code>. See <a href="../user/tokens.html#make-a-token-for-a-task">make a token for a task</a>.</p>
+</blockquote>
+
+<p>When the tool says <code class="language-plaintext highlighter-rouge">The token was ended: it works no more. Now delete the file.</code>, delete the files:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>rm -f root-token token-header.txt
+</code></pre></div></div>
+
+<p>If it says anything else, treat the token as valid. Keep the file, correct the cause, and run the command again. One hour after it was made, the token ends by itself. Delete the files then at the latest.</p>
+
+<h2 id="if-the-answer-is-lost">If the answer is lost</h2>
+
+<p>The connection can break while a share is being sent. <strong>Do not send that share again before you know what the server has.</strong></p>
+
+<p><strong>In one sitting,</strong> the tool looks by itself. If the ceremony still runs, it asks for the next share. If it is over, the tool says:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>A root token may have been made that nobody can read. It ends by itself after one hour.
+</code></pre></div></div>
+
+<p>Nobody has this token, so there is nothing to end. Then <a href="#begin-again">begin again</a>.</p>
+
+<p><strong>As a team,</strong> the tool says that the result is not known. The officiant looks at <code class="language-plaintext highlighter-rouge">custodian status</code>, as in step 2:</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">generate-root</code> still runs with your code:</strong> go on from the number of shares that it shows. If it shows 0, all holders give theirs again.</li>
+  <li><strong>It no longer runs, and there is no complete <code class="language-plaintext highlighter-rouge">answer.json</code>:</strong> a token may have been made that nobody can read. It ends by itself after one hour. Then <a href="#begin-again">begin again</a>.</li>
+</ul>
+
+<p><strong>The tool says that the token could not be written completely.</strong> The file it names may hold the token, or a part of it. Move it as in <a href="#use-the-token">use the token</a>, try to <a href="#when-the-task-is-done">end the token</a>, then delete the file. After that <a href="#begin-again">begin again</a>.</p>
+
+<h3 id="begin-again">Begin again</h3>
+
+<p>The files of the earlier try are still in the folder, and the tool never writes over a file.</p>
+
+<blockquote class="warning">
+  <p><strong>Do not delete a root token that still works.</strong> If the folder holds <code class="language-plaintext highlighter-rouge">root.token</code>, or both <code class="language-plaintext highlighter-rouge">otp.json</code> and a complete <code class="language-plaintext highlighter-rouge">answer.json</code>, first get the token as in <a href="#4-make-the-token-from-the-two-files">step 4</a> if you need to, and <a href="#when-the-task-is-done">end it</a>.</p>
+</blockquote>
+
+<ol>
+  <li>
+    <p>Look what is in the folder. <strong>If it holds <code class="language-plaintext highlighter-rouge">new-shares.json</code>, do not delete the folder:</strong> the file is from a <a href="replace-key-holder.html#8-check">change of recovery shares</a>. Then delete only the files of the earlier try: <code class="language-plaintext highlighter-rouge">root.token</code>, <code class="language-plaintext highlighter-rouge">otp.json</code> and <code class="language-plaintext highlighter-rouge">answer.json</code>.</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo ls /run/sealward-ceremony
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Otherwise delete the folder and make it again:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo rm -r /run/sealward-ceremony
+sudo install -d -m 0700 -o sealward -g sealward /run/sealward-ceremony
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Run <code class="language-plaintext highlighter-rouge">sealward root-token create</code> again: <a href="#make-the-token">in one sitting</a> or <a href="#1-begin">as a team</a>. All holders give their shares again. The shares stay valid.</p>
+  </li>
+</ol>
+
+<h2 id="stop-a-ceremony">Stop a ceremony</h2>
+
+<p>To stop a ceremony that has begun, with its code in place of <code class="language-plaintext highlighter-rouge">CODE</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward root-token delete --nonce CODE \
+  --address unix:///run/sealward/admin.sock
+</code></pre></div></div>
+
+<p>The tool stops only the ceremony with this code. The shares that were entered are forgotten, and they stay valid for the next time.</p>
+
+<blockquote class="warning">
+  <p><strong>Stopping comes too late if the last share was given just before.</strong> Then a root token was made all the same, and the tool cannot tell you. So look at <code class="language-plaintext highlighter-rouge">custodian status</code>, and ask the holders whether somebody gave the last share.</p>
+</blockquote>
+
+<ul>
+  <li><strong>A token was made, or may have been made:</strong> do not delete the folder yet. As a team, make the token from the two files, as in <a href="#4-make-the-token-from-the-two-files">step 4</a>. Then move it as in <a href="#use-the-token">use the token</a>, and <a href="#when-the-task-is-done">end it</a>. If the files are not complete, nobody can read the token, and it ends by itself after one hour.</li>
+  <li><strong>The last share was not given:</strong> delete the folder, and make it again before you begin again.</li>
+</ul>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo rm -r /run/sealward-ceremony
+</code></pre></div></div>
+
+<p>If you did not begin the ceremony that runs, find out who did. The messages of the node hold a line for each begin and each end: <code class="language-plaintext highlighter-rouge">sealward: notice: generate-root attempt started</code>. If you do nothing, it ends by itself after 15 minutes.</p>
+
+<h2 id="if-it-does-not-work">If it does not work</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server does not let this command begin a root-token ceremony.</code></td>
+      <td role="cell" data-label="What to do">The line <code class="language-plaintext highlighter-rouge">enable_unauthenticated_access</code> is missing in the configuration file, or the node was not restarted after the change. A restart locks the node, so first read <a href="#if-the-line-is-missing">if the line is missing</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This listener does not begin a root-token ceremony.</code></td>
+      <td role="cell" data-label="What to do">Use the address <code class="language-plaintext highlighter-rouge">unix:///run/sealward/admin.sock</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">A root-token ceremony is already running.</code></td>
+      <td role="cell" data-label="What to do">Look at <code class="language-plaintext highlighter-rouge">custodian status</code>, and ask who began it. If it is yours, <a href="#stop-a-ceremony">stop it</a> and begin again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">A renewal of the recovery shares is running, so no root-token ceremony was begun.</code></td>
+      <td role="cell" data-label="What to do">The recovery shares are being replaced. Look at <code class="language-plaintext highlighter-rouge">custodian status</code>, and begin again when that change is finished or stopped.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The shares are typed at a hidden prompt, and there is no terminal for one.</code></td>
+      <td role="cell" data-label="What to do">Run the command directly in a terminal, or use the way with files.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This needs an answer of a person, and the tool cannot ask here.</code></td>
+      <td role="cell" data-label="What to do">Nothing was sent. The tool found no terminal on which it can ask its question. Sign in to the node first, and then run the command directly in that terminal, without sending its messages into a file. The tool also names an option that leaves out the question. It is meant for scripts: do not use it here, because the question is your last chance to stop.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">No ceremony is waiting for this share</code></td>
+      <td role="cell" data-label="What to do">This share was not accepted. The 15 minutes are over, the ceremony was stopped, or its last step is running or already done. Keep every share. Look at <code class="language-plaintext highlighter-rouge">custodian status</code> first, and ask the officiant whether the ceremony was finished. Begin again only if it was not.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The code you typed is not the code of the ceremony that runs now.</code></td>
+      <td role="cell" data-label="What to do">Compare the codes again before anybody gives a share.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server did not take the share.</code></td>
+      <td role="cell" data-label="What to do">It is not a recovery share of this server, or it was mistyped or given twice. Sealward often notices a wrong share only with the last one, and then forgets all of them. Look at how many the server has: at 0, every holder begins again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Too many requests in a short time</code></td>
+      <td role="cell" data-label="What to do">The share was not taken. Wait one minute. The earlier shares may be forgotten by then.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The one-time password and the hidden root token do not give a token</code></td>
+      <td role="cell" data-label="What to do">The two files are not from the same ceremony. Look for the right ones. If they are gone, begin again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This file holds no hidden root token.</code></td>
+      <td role="cell" data-label="What to do">It is not the file of the holder who gave the last share.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The output file already exists.</code></td>
+      <td role="cell" data-label="What to do">A file from an earlier ceremony is there. If you no longer need it, delete the folder and make it again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This server does not know this token.</code>, when you end the token</td>
+      <td role="cell" data-label="What to do">It has already ended, or this is another server. Check the address. If you are not sure, treat the token as valid until the hour is over.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">request forwarding is not available</code></td>
+      <td role="cell" data-label="What to do">This is a standby node. Go to the active one.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Vault is sealed</code></td>
+      <td role="cell" data-label="What to do">The node is locked, or still starting. Its key holders must <a href="unseal-seal.html">unseal</a> it first.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Vault is not ready</code></td>
+      <td role="cell" data-label="What to do">The node has just been unsealed. Wait some seconds, look at its <a href="health.html">health</a>, and try again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The node cannot answer yet: it is locked, still starting or on standby.</code></td>
+      <td role="cell" data-label="What to do">The tool says this for all three. Look at the <a href="health.html">health</a> of the node: you need the active one, with the code 200.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Add <code class="language-plaintext highlighter-rouge">--verbose</code> to a command to see the text of the server after <code class="language-plaintext highlighter-rouge">Details:</code>.</p>
+
+<p>If too few recovery shares can be found, no new root token can be made. Nodes go on working, and other tokens stay valid. But policies and audit devices cannot be changed any more.</p>
+
+</main>
+</div>
+</body>
+</html>

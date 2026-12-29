@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Glossary</title>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon-32.png">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-wide-dark.svg"><img src="assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="install/requirements.html">What you need</a></li>
+<li><a href="install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="install/certificates.html">Make the certificates</a></li>
+<li><a href="install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="install/configuration-file.html">The configuration file</a></li>
+<li><a href="install/service.html">Run Sealward as a service</a></li>
+<li><a href="install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="install/health.html">Is the server healthy?</a></li>
+<li><a href="install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="install/new-root-token.html">Make a new root token</a></li>
+<li><a href="install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="user/tokens.html">Tokens explained</a></li>
+<li><a href="user/policies.html">Policies explained</a></li>
+<li><a href="user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="developer/requests.html">How requests work</a></li>
+<li><a href="developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="glossary.html" aria-current="page">Glossary</a></li>
+<li><a href="release-notes.html">Release notes (draft)</a></li>
+<li><a href="licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="install/requirements.html">What you need</a></li>
+<li><a href="install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="install/certificates.html">Make the certificates</a></li>
+<li><a href="install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="install/configuration-file.html">The configuration file</a></li>
+<li><a href="install/service.html">Run Sealward as a service</a></li>
+<li><a href="install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="install/health.html">Is the server healthy?</a></li>
+<li><a href="install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="install/new-root-token.html">Make a new root token</a></li>
+<li><a href="install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="user/tokens.html">Tokens explained</a></li>
+<li><a href="user/policies.html">Policies explained</a></li>
+<li><a href="user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="developer/requests.html">How requests work</a></li>
+<li><a href="developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="glossary.html" aria-current="page">Glossary</a></li>
+<li><a href="release-notes.html">Release notes (draft)</a></li>
+<li><a href="licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="glossary">Glossary</h1>
+
+<p>These are the words you meet in Sealward and in these pages. Each word has one meaning here, and we use the same word everywhere.</p>
+
+<p>Some of the parts explained below are still being built. The <a href="index.html">start page</a> says what works today.</p>
+
+<p><strong>Find a word:</strong>
+<a href="#accessor">Accessor</a>,
+<a href="#active-node">Active node</a>,
+<a href="#administrator-report">Administrator report</a>,
+<a href="#approle">AppRole</a>,
+<a href="#audit-device">Audit device</a>,
+<a href="#audit-log">Audit log</a>,
+<a href="#batch-token">Batch token</a>,
+<a href="#bootstrap-secret">Bootstrap secret</a>,
+<a href="#built-in-role">Built-in role</a>,
+<a href="#capability">Capability</a>,
+<a href="#ceremony">Ceremony</a>,
+<a href="#cluster">Cluster</a>,
+<a href="#configuration-file">Configuration file</a>,
+<a href="#cubbyhole">Cubbyhole</a>,
+<a href="#escrow-package">Escrow package</a>,
+<a href="#health-check">Health check</a>,
+<a href="#initialise">Initialise</a>,
+<a href="#key-file">Key file</a>,
+<a href="#key-holder">Key holder</a>,
+<a href="#kv">KV</a>,
+<a href="#lease">Lease</a>,
+<a href="#listener">Listener</a>,
+<a href="#lockout">Lockout</a>,
+<a href="#mount">Mount</a>,
+<a href="#node">Node</a>,
+<a href="#officiant">Officiant</a>,
+<a href="#path">Path</a>,
+<a href="#policy">Policy</a>,
+<a href="#profile">Profile</a>,
+<a href="#recovery-share">Recovery share</a>,
+<a href="#renew">Renew</a>,
+<a href="#response-wrapping">Response wrapping</a>,
+<a href="#revoke">Revoke</a>,
+<a href="#role-id">Role ID</a>,
+<a href="#root-token">Root token</a>,
+<a href="#seal">Seal</a>,
+<a href="#sealed-state-log">Sealed-state log</a>,
+<a href="#secret">Secret</a>,
+<a href="#secret-id">Secret ID</a>,
+<a href="#secrets-engine">Secrets engine</a>,
+<a href="#security-administrator">Security administrator</a>,
+<a href="#share">Share</a>,
+<a href="#sign-in-method">Sign-in method</a>,
+<a href="#standby-node">Standby node</a>,
+<a href="#storage">Storage</a>,
+<a href="#threshold">Threshold</a>,
+<a href="#token">Token</a>,
+<a href="#ttl">TTL</a>,
+<a href="#unsafe-flag">Unsafe flag</a>,
+<a href="#unseal">Unseal</a>,
+<a href="#witness">Witness</a>.</p>
+
+<h2 id="the-server-and-its-parts">The server and its parts</h2>
+
+<h3 id="node">Node</h3>
+
+<p>One running copy of the Sealward server. You meet it when you install Sealward: each computer or container that runs the server is a node.</p>
+
+<p>Related: <a href="#cluster">cluster</a>, <a href="#active-node">active node</a>.</p>
+
+<h3 id="cluster">Cluster</h3>
+
+<p>One or more nodes that work together on the same <a href="#storage">storage</a>. You meet it when you want Sealward to go on working after a computer fails.</p>
+
+<p>Related: <a href="#active-node">active node</a>, <a href="#standby-node">standby node</a>.</p>
+
+<h3 id="active-node">Active node</h3>
+
+<p>The one node of a cluster that makes changes. You meet it when you check a cluster: there is at most one active node at a time.</p>
+
+<p>Related: <a href="#standby-node">standby node</a>, <a href="#health-check">health check</a>.</p>
+
+<h3 id="standby-node">Standby node</h3>
+
+<p>An <a href="#unseal">unsealed</a> node that waits and can take over when the active node stops. You meet it in every cluster of two or more nodes. A sealed node cannot take over.</p>
+
+<p>Related: <a href="#active-node">active node</a>.</p>
+
+<h3 id="storage">Storage</h3>
+
+<p>The place where Sealward keeps its data. It is a separate program called etcd, which you run next to Sealward. Sealward encrypts its data before it stores it. You meet it when you prepare an installation.</p>
+
+<p>Related: <a href="#seal">seal</a>.</p>
+
+<h3 id="configuration-file">Configuration file</h3>
+
+<p>The text file that a node reads when it starts. It says where the storage is and which <a href="#listener">listeners</a> to open. It never holds a password or a key, only the places of the files that do. You meet it before the first start and at every change of a setting.</p>
+
+<p>Related: <a href="#profile">profile</a>, <a href="#unsafe-flag">unsafe flag</a>.</p>
+
+<h3 id="listener">Listener</h3>
+
+<p>An address at which a node accepts connections. Each listener has a purpose: <code class="language-plaintext highlighter-rouge">api</code> is for applications and users, <code class="language-plaintext highlighter-rouge">admin</code> is for the people who run Sealward. You meet it when you write the configuration file, and when a request is refused because it was sent to the wrong listener.</p>
+
+<p>Related: <a href="#configuration-file">configuration file</a>.</p>
+
+<h3 id="health-check">Health check</h3>
+
+<p>A question that needs no sign-in: is this node ready? The answer says whether the node is active, on standby, sealed or not set up yet. You meet it when you connect a monitoring system or a load balancer.</p>
+
+<p>Related: <a href="#active-node">active node</a>, <a href="#seal">seal</a>.</p>
+
+<h3 id="profile">Profile</h3>
+
+<p>The set of safety rules a node starts with. <code class="language-plaintext highlighter-rouge">hardened</code> is the normal one. <code class="language-plaintext highlighter-rouge">dev</code> is for trying things out on one computer only. You meet it in the configuration file.</p>
+
+<p>Related: <a href="#unsafe-flag">unsafe flag</a>.</p>
+
+<h3 id="unsafe-flag">Unsafe flag</h3>
+
+<p>A setting that turns one protection off. Its name always starts with <code class="language-plaintext highlighter-rouge">unsafe-</code>, and the node writes a warning at every start while it is on. You meet it when an instruction for a test system asks for one. Do not use one on a system that holds real secrets. The one exception is <code class="language-plaintext highlighter-rouge">unsafe-custodian-overlap</code>, for <a href="install/first-setup.html#one-or-two-people">one person who runs Sealward alone</a>.</p>
+
+<p>Related: <a href="#profile">profile</a>, <a href="#configuration-file">configuration file</a>.</p>
+
+<h2 id="locking-and-unlocking">Locking and unlocking</h2>
+
+<h3 id="seal">Seal</h3>
+
+<p>To seal a node is to lock it: the node forgets the key that opens its data and can no longer read what it has stored. A node is <em>sealed</em> when it is locked in this way. You meet it after a restart, because a node starts sealed, and in an emergency, when you seal a node on purpose.</p>
+
+<p>“The seal” is also the name of the way a cluster protects that key: with <a href="#share">shares</a> or with a <a href="#key-file">key file</a>.</p>
+
+<p>Related: <a href="#unseal">unseal</a>.</p>
+
+<h3 id="unseal">Unseal</h3>
+
+<p>To unlock a sealed node, so that it can read its data and answer requests. Each node is unsealed on its own. You meet it after every start of a node.</p>
+
+<p>Related: <a href="#share">share</a>, <a href="#key-holder">key holder</a>, <a href="#key-file">key file</a>.</p>
+
+<h3 id="share">Share</h3>
+
+<p>One piece of the key that unseals a node. One share alone opens nothing: you need as many as the <a href="#threshold">threshold</a> says. You meet it when Sealward is set up and at every unseal. If fewer shares are left than the threshold, nobody can unseal a node with them.</p>
+
+<p>Related: <a href="#key-holder">key holder</a>, <a href="#recovery-share">recovery share</a>.</p>
+
+<h3 id="threshold">Threshold</h3>
+
+<p>How many shares are needed together. With five shares and a threshold of three, any three of the five are enough. If three of the five are lost, only two are left, and that is too few. You meet it when you set Sealward up and choose how many people hold shares.</p>
+
+<p>Related: <a href="#share">share</a>.</p>
+
+<h3 id="key-holder">Key holder</h3>
+
+<p>A person who keeps a share, and brings it when it is needed. The <code class="language-plaintext highlighter-rouge">sealward</code> command calls this person a <code class="language-plaintext highlighter-rouge">custodian</code>. You meet it when you choose the people who can unseal Sealward, and <a href="install/replace-key-holder.html">when one of them leaves</a>.</p>
+
+<p>Related: <a href="#share">share</a>, <a href="#ceremony">ceremony</a>.</p>
+
+<h3 id="key-file">Key file</h3>
+
+<p>A file that holds the whole key, in place of shares. A node with a key file unseals itself when it starts, so whoever can read the file can open the data. Sealward refuses it for a cluster that is set up as a production system. You meet it on test and staging systems.</p>
+
+<p>Related: <a href="#share">share</a>, <a href="#escrow-package">escrow package</a>.</p>
+
+<h3 id="initialise">Initialise</h3>
+
+<p>To set up a new cluster, once. Sealward makes its keys, the shares and the first <a href="#root-token">root token</a>. You meet it once in the life of a cluster, right after the first start.</p>
+
+<p>Related: <a href="#bootstrap-secret">bootstrap secret</a>, <a href="#share">share</a>.</p>
+
+<h3 id="bootstrap-secret">Bootstrap secret</h3>
+
+<p>A one-time code that a new node writes to a file on its own computer. It proves that the person who initialises the cluster over the network also has access to that computer. It is valid for one hour. You meet it during the first setup.</p>
+
+<p>Related: <a href="#initialise">initialise</a>.</p>
+
+<h3 id="recovery-share">Recovery share</h3>
+
+<p>One piece of a second key, the recovery key. Recovery shares show that enough people agree to an emergency step, such as making a new root token. They cannot unseal a node or decrypt data by themselves. But on an unsealed node enough of them can make a root token, which can read everything. You meet it at the first setup and when every root token is gone.</p>
+
+<p>Related: <a href="#share">share</a>, <a href="#root-token">root token</a>.</p>
+
+<h3 id="escrow-package">Escrow package</h3>
+
+<p>A sealed copy of the most important key, made at the first setup and kept outside Sealward. It opens only with enough escrow shares. You meet it at the first setup, and again if a <a href="#key-file">key file</a> is lost. Keep the package; this version cannot open it for a node with key holders yet. If too many unseal keys are lost, the data is lost.</p>
+
+<p>Related: <a href="#key-file">key file</a>, <a href="#key-holder">key holder</a>.</p>
+
+<h3 id="ceremony">Ceremony</h3>
+
+<p>A planned step in which several people together do something important with keys, for example make a new root token. Each ceremony has a code, called a <code class="language-plaintext highlighter-rouge">nonce</code> in the commands, so that nobody sends a share to the wrong one. You meet it as a key holder.</p>
+
+<p>Related: <a href="#officiant">officiant</a>, <a href="#witness">witness</a>, <a href="#key-holder">key holder</a>.</p>
+
+<h3 id="officiant">Officiant</h3>
+
+<p>The person who leads a ceremony and tells the key holders its code. You meet this word in the help of the <code class="language-plaintext highlighter-rouge">sealward</code> command.</p>
+
+<p>Related: <a href="#ceremony">ceremony</a>.</p>
+
+<h3 id="witness">Witness</h3>
+
+<p>A second person who watches a sensitive step and is named in its record. You meet it when a command on the server asks for <code class="language-plaintext highlighter-rouge">--witness</code>. In normal use it must be somebody other than the person who runs the command. A witness needs no login and no key: anybody who is there or on a video call will do. Never invent a name: the server only compares the two names, and cannot know whether the witness is really another person. When key holders are replaced, the witness also checks the list of the new holders and the code on their own.</p>
+
+<p>Related: <a href="#ceremony">ceremony</a>, <a href="#sealed-state-log">sealed-state log</a>.</p>
+
+<h2 id="who-may-do-what">Who may do what</h2>
+
+<h3 id="token">Token</h3>
+
+<p>A long random text that proves who is asking. A program or a person sends it with each request. Treat a token like a password: whoever has it can use it. You meet it after every sign-in.</p>
+
+<p>Related: <a href="#policy">policy</a>, <a href="#ttl">TTL</a>, <a href="#accessor">accessor</a>.</p>
+
+<h3 id="root-token">Root token</h3>
+
+<p>A token that may do almost everything. The first one is made when you initialise the cluster. It ends after one hour and cannot be renewed. You meet it during the first setup; later, holders of <a href="#recovery-share">recovery shares</a> can make a new one together.</p>
+
+<p>Related: <a href="#token">token</a>, <a href="#ceremony">ceremony</a>.</p>
+
+<h3 id="built-in-role">Built-in role</h3>
+
+<p>A fixed set of rights for administration that comes with Sealward. Its name begins with <code class="language-plaintext highlighter-rouge">sealward-</code>. An account gets one of these roles, and only a <a href="#root-token">root token</a> can give or take it. You meet it at the first setup, when you make accounts for administrators, and in the <a href="install/administrator-report.html#the-built-in-roles">list of roles</a>.</p>
+
+<p>Related: <a href="#security-administrator">security administrator</a>, <a href="#policy">policy</a>.</p>
+
+<h3 id="security-administrator">Security administrator</h3>
+
+<p>A person whose account has the role <code class="language-plaintext highlighter-rouge">sealward-security-admin</code>. This person can lock accounts, end tokens and seal the server, but cannot read secrets or appoint others. There should always be two. You meet it when you finish the first setup.</p>
+
+<p>Related: <a href="#built-in-role">built-in role</a>, <a href="#administrator-report">administrator report</a>.</p>
+
+<h3 id="batch-token">Batch token</h3>
+
+<p>A light kind of token that Sealward does not store. It cannot be renewed. You meet it when many short jobs need a token each.</p>
+
+<p>Related: <a href="#token">token</a>, <a href="#renew">renew</a>.</p>
+
+<h3 id="accessor">Accessor</h3>
+
+<p>A reference to a token that is not the token itself. With it you can look at a token or end it, but not sign in with it. You meet it when you need to end a token that you do not have.</p>
+
+<p>Related: <a href="#token">token</a>, <a href="#revoke">revoke</a>.</p>
+
+<h3 id="sign-in-method">Sign-in method</h3>
+
+<p>A way to prove who you are and get a token. In this version these are a user name with a password, for people, and <a href="#approle">AppRole</a>, for applications. You meet it when you give somebody access.</p>
+
+<p>Related: <a href="#token">token</a>, <a href="#lockout">lockout</a>.</p>
+
+<h3 id="approle">AppRole</h3>
+
+<p>The sign-in method for applications. The application sends a <a href="#role-id">role ID</a> and a <a href="#secret-id">secret ID</a> and gets a token. You meet it when you connect an application.</p>
+
+<p>Related: <a href="#sign-in-method">sign-in method</a>.</p>
+
+<h3 id="role-id">Role ID</h3>
+
+<p>The name part of an AppRole sign-in, like a user name. It is not secret on its own. You meet it when you configure an application.</p>
+
+<p>Related: <a href="#secret-id">secret ID</a>.</p>
+
+<h3 id="secret-id">Secret ID</h3>
+
+<p>The secret part of an AppRole sign-in, like a password. Keep it out of files, logs and source code. You meet it when an application is started or renewed.</p>
+
+<p>Related: <a href="#role-id">role ID</a>, <a href="#response-wrapping">response wrapping</a>.</p>
+
+<h3 id="lockout">Lockout</h3>
+
+<p>A pause for a user name after too many wrong passwords. While it lasts, even the right password is refused. You meet it after several failed sign-ins in a row.</p>
+
+<p>Related: <a href="#sign-in-method">sign-in method</a>.</p>
+
+<h3 id="policy">Policy</h3>
+
+<p>A short text that says which <a href="#path">paths</a> a token may use, and what it may do there. What no policy allows is refused. You meet it when you decide who may read a secret.</p>
+
+<p>Related: <a href="#capability">capability</a>, <a href="#token">token</a>.</p>
+
+<h3 id="capability">Capability</h3>
+
+<p>One kind of action that a policy allows on a path, for example <code class="language-plaintext highlighter-rouge">read</code>, <code class="language-plaintext highlighter-rouge">create</code> or <code class="language-plaintext highlighter-rouge">list</code>. The capability <code class="language-plaintext highlighter-rouge">deny</code> forbids everything on the path, and <code class="language-plaintext highlighter-rouge">sudo</code> is needed for some sensitive actions. You meet it when you write a policy.</p>
+
+<p>Related: <a href="#policy">policy</a>.</p>
+
+<h3 id="path">Path</h3>
+
+<p>The address of something inside Sealward, written like the path of a file. You meet it in every policy and in every request.</p>
+
+<p>Related: <a href="#mount">mount</a>, <a href="#policy">policy</a>.</p>
+
+<h2 id="secrets">Secrets</h2>
+
+<h3 id="secret">Secret</h3>
+
+<p>Anything that must not be seen by everybody: a password, a key, a connection text. You meet it when you store or read one.</p>
+
+<p>Related: <a href="#kv">KV</a>, <a href="#secrets-engine">secrets engine</a>.</p>
+
+<h3 id="secrets-engine">Secrets engine</h3>
+
+<p>The part of Sealward that looks after one kind of secret. In this version the one you work with is <a href="#kv">KV</a>. You meet it when you prepare a place for secrets.</p>
+
+<p>Related: <a href="#mount">mount</a>.</p>
+
+<h3 id="mount">Mount</h3>
+
+<p>A place in Sealward where a secrets engine or a sign-in method is switched on. Everything in it has a path that begins with the name of the mount. You meet it when you switch one on. Take care when you switch one off: the data stored in it is removed.</p>
+
+<p>Related: <a href="#secrets-engine">secrets engine</a>, <a href="#path">path</a>.</p>
+
+<h3 id="kv">KV</h3>
+
+<p>The secrets engine for secrets that you write yourself; the letters stand for “key-value”. Version 1 keeps only the latest value. Version 2 can also keep earlier ones. You meet it when you store a password for an application.</p>
+
+<p>Related: <a href="#secrets-engine">secrets engine</a>.</p>
+
+<h3 id="cubbyhole">Cubbyhole</h3>
+
+<p>A private place that belongs to one token. No other token can read it, and it ends when the token ends. You meet it as a mount that is always there, and behind <a href="#response-wrapping">response wrapping</a>.</p>
+
+<p>Related: <a href="#token">token</a>.</p>
+
+<h3 id="response-wrapping">Response wrapping</h3>
+
+<p>A safe way to hand over a secret. The receiver gets a token that opens the secret only once. If somebody else has opened it first, the receiver’s own attempt fails, and so the theft is noticed. You meet it when you give an application its secret ID.</p>
+
+<p>Related: <a href="#token">token</a>, <a href="#secret-id">secret ID</a>.</p>
+
+<h3 id="lease">Lease</h3>
+
+<p>The record of something that Sealward has given out for a limited time. It says when that time ends. You meet it when an answer to your request holds a <code class="language-plaintext highlighter-rouge">lease_id</code>.</p>
+
+<p>Related: <a href="#ttl">TTL</a>, <a href="#renew">renew</a>, <a href="#revoke">revoke</a>.</p>
+
+<h3 id="ttl">TTL</h3>
+
+<p>“Time to live”: how long a token or a lease lasts before it ends by itself. You meet it when you create a token. Choose a short one: a lost token is then of little use.</p>
+
+<p>Related: <a href="#renew">renew</a>.</p>
+
+<h3 id="renew">Renew</h3>
+
+<p>To ask for more time before a token or a lease ends. There is an upper limit, so nothing can be renewed for ever, unless it was set up for that. You meet it in applications that run for a long time.</p>
+
+<p>Related: <a href="#ttl">TTL</a>.</p>
+
+<h3 id="revoke">Revoke</h3>
+
+<p>To end a token or a lease at once, before its time is over. This cannot be undone. When you revoke a token, the tokens made with it normally end too. You meet it when a token may have been seen by the wrong person, or is no longer needed.</p>
+
+<p>Related: <a href="#lease">lease</a>, <a href="#accessor">accessor</a>.</p>
+
+<h2 id="records">Records</h2>
+
+<h3 id="administrator-report">Administrator report</h3>
+
+<p>A list of who has power over the server and which protections are off: the accounts with a role, the root tokens that work now, and the settings that weaken Sealward. You meet it after the first setup, and then <a href="install/administrator-report.html">once a month</a>.</p>
+
+<p>Related: <a href="#security-administrator">security administrator</a>, <a href="#root-token">root token</a>.</p>
+
+<h3 id="audit-log">Audit log</h3>
+
+<p>The record of requests to Sealward and of the answers: when, for which path, from which address, with which policies, and the name of the token. After a sign-in, this name shows the account. Secret values are not written in readable form. You meet it when you need to know how a secret was used. It is not the same as the messages that a node prints while it runs.</p>
+
+<p>Related: <a href="#audit-device">audit device</a>.</p>
+
+<h3 id="audit-device">Audit device</h3>
+
+<p>A place to which the audit log is written: a file, a network connection or the system log. In the <code class="language-plaintext highlighter-rouge">hardened</code> profile Sealward refuses nearly all requests that carry a token until there is one. You meet it right after the first setup.</p>
+
+<p>Related: <a href="#audit-log">audit log</a>, <a href="#profile">profile</a>.</p>
+
+<h3 id="sealed-state-log">Sealed-state log</h3>
+
+<p>A small protected log on each node. It records what happens while the node is sealed, such as starts and attempts to unseal, when the audit log cannot be written yet. You meet it when you find out why a node was sealed.</p>
+
+<p>Related: <a href="#seal">seal</a>, <a href="#audit-log">audit log</a>.</p>
+
+</main>
+</div>
+</body>
+</html>

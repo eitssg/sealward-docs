@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>When no administrator can sign in</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html" aria-current="page">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html" aria-current="page">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="when-no-administrator-can-sign-in">When no administrator can sign in</h1>
+
+<blockquote class="warning">
+  <p><strong>Draft, not tried.</strong> The commands are built, but nobody has followed these steps yet. Try them on a test system before you need them.</p>
+</blockquote>
+
+<p>Use this page when no <a href="../glossary.html#security-administrator">security administrator</a> can sign in any more:</p>
+
+<ul>
+  <li><strong>A thief has the password of one of them and has locked the others.</strong> Then the right password is refused with the same words as a wrong one: <code class="language-plaintext highlighter-rouge">The name or the password is wrong, or this computer has another address than the account allows, or an administrator has locked the account.</code></li>
+  <li>Or all of them are gone, or have forgotten their passwords. Then there is no thief, and you can leave out <a href="#1-shut-the-thief-out">step 1</a>.</li>
+</ul>
+
+<p><strong>If one honest security administrator can still sign in, you do not need this page.</strong> This person <a href="../user/stolen-password.html#1-lock-the-account">locks the stolen account</a> at once.</p>
+
+<p>A thief with such a password can lock accounts for 24 hours, end tokens and seal the server. One lock lasts 24 hours, but the thief can lock again as long as the stolen account works. The thief cannot read secrets with it, or give anybody a role.</p>
+
+<h2 id="what-you-need">What you need</h2>
+
+<ul>
+  <li>The administrator of the computers, with full <code class="language-plaintext highlighter-rouge">sudo</code> rights on <strong>every</strong> node, and access to the firewall.</li>
+  <li>Enough holders of <a href="../glossary.html#recovery-share">recovery shares</a>. They come to the computer of the active node.</li>
+  <li>In the configuration file, the <code class="language-plaintext highlighter-rouge">unix</code> listener for <code class="language-plaintext highlighter-rouge">admin</code> and the line <code class="language-plaintext highlighter-rouge">enable_unauthenticated_access = ["generate-root"]</code>. Both are in the <a href="configuration-file.html#a-small-file-to-start-from">small file to start from</a>. If one is missing, see <a href="#without-these-two-settings">without these two settings</a>.</li>
+  <li>The programs <code class="language-plaintext highlighter-rouge">sealward</code>, <code class="language-plaintext highlighter-rouge">curl</code> and <code class="language-plaintext highlighter-rouge">jq</code> on the nodes.</li>
+</ul>
+
+<h3 id="check-both-settings-now-before-you-need-them">Check both settings now, before you need them</h3>
+
+<p>In an emergency it is too late: to change a setting you must restart the node, and a restart locks it.</p>
+
+<ol>
+  <li>
+    <p><strong>The socket.</strong> On each node this must give an answer:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward status --address unix:///run/sealward/admin.sock
+</code></pre></div>    </div>
+
+    <p>It shows only that the socket works. It says nothing about the second setting.</p>
+  </li>
+  <li>
+    <p><strong>The line in the file.</strong> On each node this must show the line with <code class="language-plaintext highlighter-rouge">generate-root</code> in it, and without a <code class="language-plaintext highlighter-rouge">#</code> before it:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo grep enable_unauthenticated_access /etc/sealward/sealward.conf
+</code></pre></div>    </div>
+
+    <p>The line counts only if the node was restarted after it was written.</p>
+  </li>
+  <li>
+    <p><strong>What the running server does.</strong> On the active node, without any token:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward custodian status \
+  --address unix:///run/sealward/admin.sock
+</code></pre></div>    </div>
+
+    <p>This changes nothing. All is well if the answer begins with <code class="language-plaintext highlighter-rouge">Nothing is running</code> and does not say <code class="language-plaintext highlighter-rouge">Could not read: generate-root</code>. A line <code class="language-plaintext highlighter-rouge">Could not read: rekey-recovery-key</code> is normal. If the command ends with a refusal, or cannot read <code class="language-plaintext highlighter-rouge">generate-root</code>, the node does not use the setting. Read <a href="#without-these-two-settings">without these two settings</a> before you restart anything.</p>
+  </li>
+</ol>
+
+<p>A standby node cannot answer point 3. Do it there when the node has become the active one.</p>
+
+<p><strong>The surest way is a drill.</strong> With the holders of the recovery shares, begin to <a href="new-root-token.html#in-one-sitting">make a new root token</a> on the active node. When the tool asks for the first share, press Ctrl and C. It must say <code class="language-plaintext highlighter-rouge">The ceremony this command began was cancelled.</code> No token is made, and nobody has typed a share.</p>
+
+<h2 id="steps">Steps</h2>
+
+<h3 id="1-shut-the-thief-out">1. Shut the thief out</h3>
+
+<blockquote class="warning">
+  <p><strong>Applications get no secrets while the ports are closed.</strong> Tell the people who look after them. But do not leave this step out: a thief who still has a connection can end your new root token, or seal the server.</p>
+</blockquote>
+
+<ol>
+  <li>On <strong>every</strong> node, close the ports of Sealward in the firewall: port 8200, and the port of every other <code class="language-plaintext highlighter-rouge">api</code> or <code class="language-plaintext highlighter-rouge">admin</code> listener that other computers can reach. Leave <code class="language-plaintext highlighter-rouge">ssh</code> open. The <code class="language-plaintext highlighter-rouge">unix</code> listener needs no port and goes on working.</li>
+  <li>
+    <p><strong>Cut the connections that are still open.</strong> A firewall often leaves them alive. On every node, and for each of these ports:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo ss --kill state established '( sport = :8200 )'
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Check that none is left:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo ss --tcp state established '( sport = :8200 )'
+</code></pre></div>    </div>
+
+    <p>There must be no line below the heading. If there is one, do point 2 again. Do not go on before the list is empty on every node.</p>
+
+    <p>Some systems cannot cut connections in this way, and <code class="language-plaintext highlighter-rouge">ss</code> does not say so. If a line stays after the second try, cut this node from the network, or <a href="stop-restart.html#stop-one-node">stop Sealward on it</a>.</p>
+
+    <blockquote class="warning">
+      <p><strong>A stopped node is locked when it starts again.</strong> Stop it only if enough holders of <strong>unseal</strong> shares are there, or if another unsealed node stays that you can work on.</p>
+    </blockquote>
+  </li>
+</ol>
+
+<h3 id="2-make-a-root-token">2. Make a root token</h3>
+
+<ol>
+  <li>
+    <p>Find the active node. Run this on each node:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward status --address unix:///run/sealward/admin.sock
+</code></pre></div>    </div>
+
+    <p>The right one says <code class="language-plaintext highlighter-rouge">The server is ready. This node is the active one.</code> If all nodes are locked, let the key holders <a href="unseal-seal.html#unseal-a-node">unseal one</a> first.</p>
+  </li>
+  <li>
+    <p>On this node, <a href="new-root-token.html">make a new root token</a> with the holders of the recovery shares. <strong>Stop on that page at “Use the token”</strong> and leave the file <code class="language-plaintext highlighter-rouge">/run/sealward-ceremony/root.token</code> where it is. The token works for one hour. <strong>The key holders stay until the root token has ended in <a href="#8-end-the-root-token-and-open-the-ports">step 8</a>.</strong> If the hour runs out before that, you need them again.</p>
+  </li>
+  <li>
+    <p>Make a file from it that <code class="language-plaintext highlighter-rouge">curl</code> can read:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward install -m 0600 /dev/null \
+  /run/sealward-ceremony/token-header.txt
+sudo -u sealward sed 's/^/X-Vault-Token: /' \
+  /run/sealward-ceremony/root.token |
+sudo -u sealward tee /run/sealward-ceremony/token-header.txt &gt; /dev/null
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Make a short name for the long command that all next steps use. It counts only in this terminal, so stay in it:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>api() { sudo -u sealward curl --silent --show-error \
+  --unix-socket /run/sealward/admin.sock \
+  -H @/run/sealward-ceremony/token-header.txt "$@"; }
+</code></pre></div>    </div>
+
+    <p>The address <code class="language-plaintext highlighter-rouge">http://localhost</code> in the next steps is right. The request goes through the socket file and never leaves this computer.</p>
+  </li>
+</ol>
+
+<h3 id="3-find-the-stolen-account">3. Find the stolen account</h3>
+
+<p>Get the accessor of the <a href="../glossary.html#sign-in-method">sign-in method</a>. Here the method is <code class="language-plaintext highlighter-rouge">userpass/</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>api http://localhost/v1/sys/auth | jq -r '.data["userpass/"].accessor'
+</code></pre></div></div>
+
+<p>In the next commands, write this text in place of <code class="language-plaintext highlighter-rouge">ACCESSOR</code>. Then look at the locks:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>api http://localhost/v1/sys/sealward/locks | jq '.data // .'
+</code></pre></div></div>
+
+<p>For each lock you see <code class="language-plaintext highlighter-rouge">locked_by</code>, <code class="language-plaintext highlighter-rouge">locked_at</code> and <code class="language-plaintext highlighter-rouge">reason</code>. <strong>Whoever locked the honest administrators is probably the stolen account.</strong> Ask that person by telephone whether they did it.</p>
+
+<blockquote class="warning">
+  <p><strong>If you are not sure whose password was stolen, treat every account with a <a href="administrator-report.html#the-built-in-roles">role</a> as stolen.</strong> The list can be empty, <code class="language-plaintext highlighter-rouge">locked_by</code> can name nobody you know, or more than one password can be stolen. Then:</p>
+
+  <ol>
+    <li>Find all accounts with a role: read each account as shown in step 4. It has a role if a name in <code class="language-plaintext highlighter-rouge">token_policies</code> begins with <code class="language-plaintext highlighter-rouge">sealward-</code>.</li>
+    <li>Lock every one of them for good whose owner you cannot reach, or whom nobody knows (step 4).</li>
+    <li>Give <strong>each</strong> of the others a new password in step 5, also the ones that are not locked. This ends all tokens of the account too.</li>
+    <li>End no lock and open no port before all of this is done.</li>
+  </ol>
+</blockquote>
+
+<h3 id="4-lock-the-stolen-account-for-good">4. Lock the stolen account for good</h3>
+
+<blockquote class="warning">
+  <p><strong>This lock does not end by itself.</strong> Only a root token can end it. All tokens of the account end at once. Check the name.</p>
+</blockquote>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>api -i --data '{"permanent": true, "reason": "password stolen"}' \
+  http://localhost/v1/sys/sealward/locks/ACCESSOR/NAME
+</code></pre></div></div>
+
+<p>The code must be 200, and the answer must hold <code class="language-plaintext highlighter-rouge">"permanent":true</code>.</p>
+
+<p>It also lists in <code class="language-plaintext highlighter-rouge">accounts_made</code> the accounts that this one has made. The thief may use one of them. If <code class="language-plaintext highlighter-rouge">complete</code> is <code class="language-plaintext highlighter-rouge">false</code>, the list is not complete. So look at all accounts:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>api --request LIST http://localhost/v1/auth/userpass/users |
+  jq '.data.keys // .'
+</code></pre></div></div>
+
+<p>And at a single one:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>api http://localhost/v1/auth/userpass/users/NAME | jq '.data // .'
+</code></pre></div></div>
+
+<p>Lock every account that nobody knows in the same way.</p>
+
+<p>An administrator can also switch on a new sign-in method. So look at all of them, with their types:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>api http://localhost/v1/sys/auth | jq '.data // . | map_values(.type)'
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">token/</code> is always there. If there is another one that you do not know:</p>
+
+<ul>
+  <li><strong>Its type is <code class="language-plaintext highlighter-rouge">userpass</code>:</strong> look at its accounts in the same way, with its own path in place of <code class="language-plaintext highlighter-rouge">userpass</code> and its own accessor. Lock every account that nobody knows.</li>
+  <li><strong>Its type is <code class="language-plaintext highlighter-rouge">approle</code>:</strong> leave it. Nobody can sign in with it in this version. After the emergency, ask who made it, and remove it then if nobody needs it.</li>
+  <li><strong>Any other type:</strong> this version has none. Keep the ports closed and ask for help.</li>
+</ul>
+
+<h3 id="5-give-the-honest-administrators-new-passwords">5. Give the honest administrators new passwords</h3>
+
+<blockquote class="warning">
+  <p><strong>Do this before step 6.</strong> When a lock ends, the old password works again, also for a thief who knows it.</p>
+</blockquote>
+
+<p>Do it for each honest administrator, and if you are not sure whose password was stolen, for every account with a role that you did not lock for good. Best is that the person comes and types the password, while nobody else looks. It has at least 15 characters. Run this line <strong>alone,</strong> otherwise the shell takes the next command for the password:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>IFS= read -rsp 'New password: ' pw; echo
+</code></pre></div></div>
+
+<p>Then send it, with the name of the person in place of <code class="language-plaintext highlighter-rouge">NAME</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>printf '%s' "$pw" | jq -Rs '{password: .}' |
+  api -i --data @- http://localhost/v1/auth/userpass/users/NAME/password
+unset pw
+</code></pre></div></div>
+
+<p>The code must be 204. After any other code the old password still counts: do not end the lock of this person. If <code class="language-plaintext highlighter-rouge">sudo</code> asks for your password here, stop with Ctrl and C, run <code class="language-plaintext highlighter-rouge">sudo -v</code>, and begin again with the first line.</p>
+
+<p>This password was typed on a computer that is not the person’s own. So it is only for the first sign-in: the person changes it at the end, as shown in <a href="#check">the check</a>.</p>
+
+<h3 id="6-end-the-locks-of-the-honest-administrators">6. End the locks of the honest administrators</h3>
+
+<p>End a lock only if step 5 has worked for this account.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>api -i --request DELETE \
+  http://localhost/v1/sys/sealward/locks/ACCESSOR/NAME
+</code></pre></div></div>
+
+<p>The code must be 204. The code 404 means that the account was not locked, or that the name is wrong.</p>
+
+<h3 id="7-make-a-new-administrator-if-you-need-one">7. Make a new administrator, if you need one</h3>
+
+<p>There should be two security administrators again. The command <code class="language-plaintext highlighter-rouge">sealward admin create</code> does not work here: it needs the address of your applications, whose port is closed now, and refuses the socket file. So this step uses <code class="language-plaintext highlighter-rouge">curl</code>.</p>
+
+<blockquote class="warning">
+  <p><strong>Check first that the name is new.</strong> This request changes an account that already exists, and gives it the new password. The list of accounts is in <a href="#4-lock-the-stolen-account-for-good">step 4</a>.</p>
+</blockquote>
+
+<p>With <code class="language-plaintext highlighter-rouge">NAME</code> and the address of the computer from which the new person signs in, first run this line alone:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>IFS= read -rsp 'Password: ' pw; echo
+</code></pre></div></div>
+
+<p>Then:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>printf '%s' "$pw" |
+  jq -Rs '{password: ., token_policies: "sealward-security-admin",
+    token_bound_cidrs: "192.0.2.25/32"}' |
+  api -i --data @- http://localhost/v1/auth/userpass/users/NAME
+unset pw
+</code></pre></div></div>
+
+<p>The code must be 204. <a href="first-setup.html#11-make-an-account-for-each-security-administrator">Step 11 of the first setup</a> says more about the address and the password.</p>
+
+<h3 id="8-end-the-root-token-and-open-the-ports">8. End the root token and open the ports</h3>
+
+<blockquote class="warning">
+  <p><strong>Do not open the ports before the root token has ended, or its hour is over.</strong></p>
+</blockquote>
+
+<ol>
+  <li>
+    <p>End the root token:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward root-token revoke \
+  --token-file /run/sealward-ceremony/root.token \
+  --address unix:///run/sealward/admin.sock
+</code></pre></div>    </div>
+
+    <p>It must say <code class="language-plaintext highlighter-rouge">The token was ended: it works no more. Now delete the file.</code> If it says anything else, treat the token as valid, correct the cause and run the command again.</p>
+  </li>
+  <li>
+    <p>Look what is in the folder:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo ls /run/sealward-ceremony
+</code></pre></div>    </div>
+
+    <p>If it holds <code class="language-plaintext highlighter-rouge">new-shares.json</code>, do not delete the folder: it is from a <a href="replace-key-holder.html#8-check">change of recovery shares</a>. Then delete only <code class="language-plaintext highlighter-rouge">root.token</code> and <code class="language-plaintext highlighter-rouge">token-header.txt</code>. Otherwise:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo rm -r /run/sealward-ceremony
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Open the ports in the firewall as they were before.</p>
+  </li>
+</ol>
+
+<h2 id="check">Check</h2>
+
+<ul>
+  <li>Everybody who got a new password in step 5 or 7 <strong><a href="../user/sign-in.html#change-your-own-password">changes it</a> now with <code class="language-plaintext highlighter-rouge">sealward change-password</code>, on their own computer.</strong> The first one was typed on this node, and whoever controls the node could know it. Then they <a href="../user/sign-in.html#only-try-your-name-and-password">sign in once</a> with the new password. If the password from step 5 or 7 does not work, the person tells you at once: somebody else may have used it.</li>
+  <li>One of them <a href="administrator-report.html#get-the-report">reads the administrator report</a> with <code class="language-plaintext highlighter-rouge">sealward admin report</code>. It must show only accounts that you know, at least two security administrators with the state <code class="language-plaintext highlighter-rouge">can sign in</code>, and no root token.</li>
+  <li>Look into the <a href="audit-device.html">audit log</a> for what the thief did since the first strange event. A record without an address came through the socket, as in these steps.</li>
+  <li>Go through <a href="../user/stolen-password.html#5-think-of-what-is-left">what is left</a> after a stolen password.</li>
+</ul>
+
+<p>You can delete the stolen account later, or give it a new password and end its lock. Both need a new root token, and deleting works only at the address of your applications.</p>
+
+<h2 id="without-these-two-settings">Without these two settings</h2>
+
+<p>If the <code class="language-plaintext highlighter-rouge">unix</code> listener for <code class="language-plaintext highlighter-rouge">admin</code> or the line <code class="language-plaintext highlighter-rouge">enable_unauthenticated_access = ["generate-root"]</code> is missing, nobody can make a root token now.</p>
+
+<blockquote class="warning">
+  <p><strong>Do not restart a node at once to change that.</strong> A restart locks the node. If too few holders of unseal shares are there, it stays locked, and applications get no secrets.</p>
+</blockquote>
+
+<p>There are two ways:</p>
+
+<p><strong>Wait for the end of a lock.</strong> A lock that an administrator made ends after 24 hours. This works only if the thief does not know the password of the honest administrator.</p>
+
+<ol>
+  <li>Do <a href="#1-shut-the-thief-out">step 1</a>, and keep the ports closed.</li>
+  <li>When the lock is over, open port 8200 only for the address of the honest administrator.</li>
+  <li>This person signs in and <a href="../user/stolen-password.html#1-lock-the-account">locks the stolen account</a> at once. This lock lasts 24 hours.</li>
+  <li>In this time, change the settings as below, and do steps 2 to 8.</li>
+</ol>
+
+<p><strong>Or restart with the key holders there.</strong></p>
+
+<ol>
+  <li>Do <a href="#1-shut-the-thief-out">step 1</a>.</li>
+  <li>Bring enough holders of <strong>unseal</strong> shares together.</li>
+  <li>Write both settings into the configuration file, and <a href="configuration-file.html#check-the-file">check the file</a>.</li>
+  <li><a href="stop-restart.html">Restart one node</a>, unseal it, and see that it works. Then do the next one.</li>
+  <li>Go on with <a href="#2-make-a-root-token">step 2</a>.</li>
+</ol>
+
+<h2 id="if-it-does-not-work">If it does not work</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: You see, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">You see</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="You see">The code 503</td>
+      <td role="cell" data-label="What to do">This is not the active node, or it is locked. Find the active one, as in step 2. If another node has become the active one, see <a href="#if-another-node-becomes-the-active-one">below</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see">403 and <code class="language-plaintext highlighter-rouge">this route is not served on this listener</code></td>
+      <td role="cell" data-label="What to do">Through the socket only the requests of this page work. Compare the command.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see">403 and a text that names the recovery key holders and one hour</td>
+      <td role="cell" data-label="What to do">The root token is older than one hour. Make a new one.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see">403 and <code class="language-plaintext highlighter-rouge">permission denied</code></td>
+      <td role="cell" data-label="What to do">The token has ended, or the file with it is not right. If you did not end it yourself, somebody may still have a connection: do step 1 again, then make a new root token.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see">403 and <code class="language-plaintext highlighter-rouge">turn on an audit device first</code></td>
+      <td role="cell" data-label="What to do">No <a href="audit-device.html">audit device</a> works. Open port 8200 only for your own address, and switch one on with the root token.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see">404 and <code class="language-plaintext highlighter-rouge">there is no such account, or it is not locked</code></td>
+      <td role="cell" data-label="What to do">Check the accessor and the name.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You see">New sign-ins get 503, and the messages of the node say that the marks of ended accounts take too much room</td>
+      <td role="cell" data-label="What to do">The thief locked accounts again and again. Raise <a href="configuration-file.html#sizes-and-memory"><code class="language-plaintext highlighter-rouge">token_dead_set_max_entries</code></a>, then restart and unseal the nodes one after the other.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h3 id="if-another-node-becomes-the-active-one">If another node becomes the active one</h3>
+
+<p>The active node can change while you work. The file with your root token is then on the old node. Go to the new active node, make a new root token there with the key holders (<a href="#2-make-a-root-token">step 2</a>), and go on where you stopped. What you have already done stays done.</p>
+
+<blockquote class="warning">
+  <p><strong>The first root token still works, on the new node too, until its hour is over.</strong> Keep the ports closed until then. Afterwards delete the folder <code class="language-plaintext highlighter-rouge">/run/sealward-ceremony</code> on the old node as well, as in step 8.</p>
+</blockquote>
+
+<h3 id="if-too-few-recovery-shares-can-be-found">If too few recovery shares can be found</h3>
+
+<p><strong>Without enough recovery shares, nobody can make a root token.</strong> Then only the end of a lock helps, or an administrator who remembers the password. If neither is possible, nobody can administer this server any more.</p>
+
+</main>
+</div>
+</body>
+</html>

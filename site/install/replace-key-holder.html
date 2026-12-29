@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>When a key holder leaves, or a key is lost</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html" aria-current="page">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html" aria-current="page">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="when-a-key-holder-leaves-or-a-key-is-lost">When a key holder leaves, or a key is lost</h1>
+
+<blockquote class="warning">
+  <p><strong>Draft.</strong> Nobody has followed the steps on this page from beginning to end yet. Try them with test data first.</p>
+</blockquote>
+
+<p>People come and go, change their work, or lose a key. So replacing a <a href="../glossary.html#key-holder">key holder</a> is a normal task, not only a repair. The new holder can be another person, or the same person with a new key.</p>
+
+<blockquote class="warning">
+  <p><strong>Replace people before they leave.</strong> The present holders must agree to every change, and the person who leaves is one of them. When fewer are left than are <a href="../glossary.html#threshold">needed together</a>, nobody can be replaced any more, and there is no way around it.</p>
+</blockquote>
+
+<h2 id="what-works-today">What works today</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Kind of share, Replace a holder, Who must agree" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Kind of share</th>
+      <th scope="col" role="columnheader">Replace a holder</th>
+      <th scope="col" role="columnheader">Who must agree</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Kind of share">Recovery share</td>
+      <td role="cell" data-label="Replace a holder"><strong>Works.</strong> See the <a href="#replace-holders-of-recovery-shares">steps</a>.</td>
+      <td role="cell" data-label="Who must agree">Enough present holders of recovery shares</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Kind of share">Unseal share</td>
+      <td role="cell" data-label="Replace a holder"><strong>Not possible yet</strong></td>
+      <td role="cell" data-label="Who must agree"> </td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Kind of share">Escrow share</td>
+      <td role="cell" data-label="Replace a holder"><strong>Not possible yet</strong></td>
+      <td role="cell" data-label="Who must agree"> </td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>So today a new person can help to make a <a href="new-root-token.html">new root token</a>, but cannot help to unseal a node. And the unseal share and the escrow share of the person who left stay valid.</p>
+
+<h2 id="a-person-leaves">A person leaves</h2>
+
+<ol>
+  <li><strong>As long as the person is still there,</strong> do the <a href="#replace-holders-of-recovery-shares">steps below</a>, so that somebody else holds the recovery share.</li>
+  <li>Let everybody who stays <a href="first-setup.html#6-everybody-checks">try their own key</a>, and make sure that each has a second copy in another safe place. If the key of the person who left is gone, the others bear fewer losses: see <a href="unseal-seal.html#if-a-private-key-is-lost">if a private key is lost</a>.</li>
+  <li>On the last day, take away everything that leads to Sealward:
+    <ul>
+      <li>the <a href="unseal-seal.html#make-a-login-for-each-key-holder">login on each node</a> and every other login on these computers,</li>
+      <li>the <a href="administrator-report.html#when-somebody-leaves">account with a role</a>, if the person is an administrator too,</li>
+      <li>the <a href="../user/tokens.html#end-a-token">tokens</a> that the person has or made,</li>
+      <li>access to the storage, to its backups and to all copies of them,</li>
+      <li>access to the escrow package.</li>
+    </ul>
+  </li>
+  <li><strong>The person does not keep the old key.</strong> The person seals the private key and the files into an envelope, in front of two people of your organisation, and it goes into a safe. See <a href="#the-old-keys-in-the-safe">the old keys in the safe</a>. If you do not trust the person, read <a href="#if-you-do-not-trust-the-person">this part</a> first.</li>
+  <li>Write down who left, when, and whether the person may still have a copy of the private key. You need this list for the next step.</li>
+  <li><strong>Count the old keys.</strong> See the next part.</li>
+</ol>
+
+<h3 id="old-keys-add-up">Old keys add up</h3>
+
+<p>One old key alone opens nothing if two or three are needed. But the keys of several people who left count together. In a team of three, two old keys are enough: one from somebody who left this year, and one from somebody who leaves next year. With them and a copy of the storage, for example an old backup, somebody can read all data. This is not only the data of that day: with a newer copy of the storage as well, they can read the newer data too.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Old unseal keys that may still be in other hands, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Old unseal keys that may still be in other hands</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Old unseal keys that may still be in other hands">Fewer than are needed together</td>
+      <td role="cell" data-label="What to do">Go on, and protect the storage and its backups well.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Old unseal keys that may still be in other hands">As many as are needed together, or more</td>
+      <td role="cell" data-label="What to do">Treat all secrets as known. Set up a new cluster and put <strong>new</strong> secrets into it.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Count the escrow shares in the same way. Enough of them open the escrow package. In a team in which the same people hold everything, they are the same keys.</p>
+
+<p>A private key counts as gone only if you know it, for example because it was destroyed in front of you, with all its copies. But an unseal key that is destroyed is also a lost key for you. So look at the <a href="unseal-seal.html#if-a-private-key-is-lost">table of losses</a> before anybody destroys one.</p>
+
+<h3 id="after-a-change-first-the-backup-then-the-old-keys">After a change: first the backup, then the old keys</h3>
+
+<p>A backup holds the unseal shares and the recovery shares of the day on which it was made. After a <a href="restore-storage.html">restore</a>, those count again, and newer ones do not. So a former holder is a holder again, and you must replace the holders once more right after such a restore. Escrow shares are different: they belong to the <a href="../glossary.html#escrow-package">escrow package</a>, which is a file outside the storage. A restore changes nothing about them.</p>
+
+<blockquote class="warning">
+  <p><strong>After every change of key holders, keep this order:</strong></p>
+
+  <ol>
+    <li><strong>Make a new backup</strong> of the storage at once, in two copies in two places.</li>
+    <li><strong><a href="#check-the-new-backup">Check it</a></strong> by putting it back once.</li>
+    <li><strong>Destroy the old backups,</strong> every copy of them, also snapshots of the disks and old storage folders.</li>
+    <li><strong>Only then destroy the old shares,</strong> and a private key only if no share that still counts opens with it.</li>
+  </ol>
+</blockquote>
+
+<p>If you destroy the old shares too early, nobody can bring them back, not even the makers of Sealward:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Destroyed too early, What it means for an old backup" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Destroyed too early</th>
+      <th scope="col" role="columnheader">What it means for an old backup</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Destroyed too early">Too many old unseal shares</td>
+      <td role="cell" data-label="What it means for an old backup">You can no longer open it. It is still not harmless: protect it until it is destroyed.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Destroyed too early">Too many old recovery shares</td>
+      <td role="cell" data-label="What it means for an old backup">It can be unsealed, but nobody can make a root token or replace a holder of a recovery share there.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><strong>Today only recovery shares can be replaced.</strong> So the unseal shares and escrow shares from the first setup still count: destroy none of them, also not those of a person who left, and keep the escrow package. If the same people hold everything, one private key opens all three shares of a person. Then keep that key and the file <code class="language-plaintext highlighter-rouge">NAME.sealward.json</code>.</p>
+
+<p><strong>Do not wait long with step 3: days, not years.</strong> As long as an old backup and enough old unseal keys exist, they open the data together, and with a newer copy of the storage the newest data too. If somebody who left may still have a key, destroy the old backups as soon as the new one is checked.</p>
+
+<p>Must you keep old backups for some years? Then keep the old shares, with their private keys, for just as long. This danger, also for your newest data, then lasts as long. Protect both well.</p>
+
+<h3 id="check-the-new-backup">Check the new backup</h3>
+
+<p>Sealward cannot check a backup for you. Only a try shows that it opens. There is no tried guide for this yet; <a href="restore-storage.html">after restoring the storage</a> names what matters.</p>
+
+<blockquote class="warning">
+  <p><strong>The computer for the try then holds all your secrets.</strong> Use only a computer that you trust as much as a node. Cut it off from the network, so that it reaches neither the real storage nor any other system. Otherwise it could end accounts in other systems that your real server still uses. And the command <code class="language-plaintext highlighter-rouge">mark-reset</code> below, run against the real storage, would end all tokens of your real server.</p>
+</blockquote>
+
+<p>You need enough holders of unseal shares and of recovery shares, because no old token works on the test server.</p>
+
+<ol>
+  <li>Put the backup back there, into a storage of its own. The configuration file of the test server must name <strong>this</strong> storage, and have the line <code class="language-plaintext highlighter-rouge">enable_unauthenticated_access = ["generate-root"]</code>.</li>
+  <li>Start the test server, but do not unseal it yet. It is a <a href="new-node.html">new node</a> and would only wait. Run <code class="language-plaintext highlighter-rouge">mark-reset</code> on it, as in <a href="restore-storage.html#4-tell-the-nodes-that-this-is-right">tell the nodes that this is right</a>. If it has a key file, do it as <a href="restore-storage.html#only-new-nodes-with-a-key-file">described there</a>.</li>
+  <li>Unseal it with the shares that count now, and wait until it says <code class="language-plaintext highlighter-rouge">sealward: restore clean-up done</code>.</li>
+  <li><a href="new-root-token.html">Make a root token</a> there, with the recovery shares that count now.</li>
+  <li>Look at the <a href="restore-storage.html#check-which-recovery-shares-count"><code class="language-plaintext highlighter-rouge">Recovery set in use</code></a>. It must be the new set.</li>
+  <li>Read a secret whose value you know.</li>
+  <li><a href="unseal-seal.html#seal-a-node">Seal</a> the test server. Then delete everything on it, and wipe the disk.</li>
+</ol>
+
+<p>Go on only if all of this worked. The try shows that the backup opened once, not that this copy lasts. So keep <strong>two copies in two places</strong> before you destroy an old backup.</p>
+
+<h3 id="the-old-keys-in-the-safe">The old keys in the safe</h3>
+
+<ul>
+  <li><strong>One envelope for each person,</strong> with the private key and the files, the name and the date. The person seals it, in front of two people. Every copy goes in, also the second copy from the other safe place.</li>
+  <li><strong>Try the key before it is sealed,</strong> as when <a href="first-setup.html#6-everybody-checks">everybody checks</a>. If it is on an encrypted stick, somebody must be able to open the stick later: keep its password in another place, and write on the envelope where.</li>
+  <li><strong>Only two people together may open the safe,</strong> and they write down when and why. The own key of a present holder counts too: if two keys are needed, one envelope and the own key are enough for everything.</li>
+  <li><strong>Never may enough keys to open the server lie in one place.</strong> So the envelope of the next person who leaves goes into another safe. Keep the envelopes apart from the backups and the escrow package too.</li>
+  <li>If only one key is needed to unseal, that one envelope opens everything. Then protect it like the data itself.</li>
+  <li><strong>An envelope does not prove that no copy exists.</strong> If you are not sure, count this key as one that is still in other hands.</li>
+</ul>
+
+<p>When no old backup needs a key any more, and no share that still counts opens with it, destroy it in front of a second person.</p>
+
+<h3 id="if-you-do-not-trust-the-person">If you do not trust the person</h3>
+
+<p>This is for somebody who is dismissed, or whom you do not trust for another reason.</p>
+
+<ol>
+  <li>Take away everything in <a href="#a-person-leaves">the list above</a> at once, best before or while the person is told. Do not wait for the last day.</li>
+  <li><strong>Do not let the person take part.</strong> If enough other holders are there, <a href="#replace-holders-of-recovery-shares">replace the recovery shares</a> without this person.</li>
+  <li>Ask for the key all the same, and put it into a safe. You may need it to unseal. <strong>But count it as a key in other hands,</strong> also when the envelope is there: the person may have a copy.</li>
+  <li>Look at the table in <a href="#old-keys-add-up">old keys add up</a>. If the number is reached, set up a new cluster with <strong>new</strong> secrets. If one key alone is enough to unseal, this is always so, and no envelope helps.</li>
+  <li>Change the secrets that the person could read, in the systems in which they are used.</li>
+</ol>
+
+<h3 id="if-one-person-held-everything">If one person held everything</h3>
+
+<p>If only one key is needed to unseal, that one person can open every copy of the storage alone, also after leaving. In this version the key cannot be handed over to somebody else.</p>
+
+<ul>
+  <li><strong>You no longer trust this person:</strong> set up a new cluster and put new secrets into it. Nothing less helps.</li>
+  <li><strong>The person is not there and nobody has the key:</strong> nobody can unseal the node any more, and nobody can be put in this person’s place.</li>
+</ul>
+
+<h2 id="a-key-is-lost-or-stolen">A key is lost or stolen</h2>
+
+<ul>
+  <li>Unseal share: do what the page about unsealing says, <a href="unseal-seal.html#if-a-private-key-is-lost">if the key is lost</a> or <a href="unseal-seal.html#if-a-private-key-is-stolen">if it is stolen</a>.</li>
+  <li>Recovery share: do the steps below soon, while enough holders are left. After them the old recovery share no longer counts.</li>
+</ul>
+
+<p>If the same people hold everything, do both.</p>
+
+<h2 id="replace-holders-of-recovery-shares">Replace holders of recovery shares</h2>
+
+<p>All holders of recovery shares get new shares, and the old ones end. Those who stay take part too.</p>
+
+<h3 id="who-can-be-the-new-holder">Who can be the new holder</h3>
+
+<ul>
+  <li><strong>The same people hold all kinds of shares:</strong> you can replace one person, several or all, at once or one after the other. The number of people stays the same.</li>
+  <li><strong>Different people for each kind:</strong> the new person must not hold an unseal share or an escrow share. The server refuses a key that already belongs to one of these groups.</li>
+</ul>
+
+<p>Nobody gets two shares.</p>
+
+<h3 id="what-you-need">What you need</h3>
+
+<ul>
+  <li>The <a href="../glossary.html#active-node">active node</a>, unsealed, with the <a href="audit-device.html">audit log switched on</a>.</li>
+  <li>As many present holders of recovery shares as are needed together, with their files and private keys.</li>
+  <li><strong>All</strong> holders of the new group, with their private keys and with their own computers. Each of them gets a copy of the new shares and tries it before the old ones end.</li>
+  <li>A <a href="new-root-token.html">new root token</a>, in the file <code class="language-plaintext highlighter-rouge">/run/sealward-ceremony/root.token</code>. Stop on that page at “Use the token”: do not move the file, and do not delete the folder. This page goes on in it.</li>
+  <li>Paper and a pen for each present holder, to write down fingerprints.</li>
+  <li>The programs <code class="language-plaintext highlighter-rouge">curl</code> and <code class="language-plaintext highlighter-rouge">jq</code> on the node. You need them only if the check at the end shows the old shares.</li>
+  <li>The <a href="certificates.html#which-file-goes-where"><code class="language-plaintext highlighter-rouge">ca.pem</code> for users</a>, in the folder in which the officiant works.</li>
+</ul>
+
+<p>As with the new root token, everybody comes to the officiant’s terminal, one after the other. The officiant can see and copy what is entered there, also private keys. So take part only if you trust this person with it.</p>
+
+<p>Two times are fixed. The old shares must be in <strong>15 minutes</strong> after the beginning, and the new holders have <strong>30 minutes</strong> after the last old share to get their copies, try them and confirm. Between two shares there may be at most <strong>60 seconds</strong>.</p>
+
+<h3 id="1-the-new-holders-make-a-key">1. The new holders make a key</h3>
+
+<p>Each new holder makes a key, as in <a href="first-setup.html#1-everybody-makes-a-key">step 1 of the first setup</a>, in a folder of their own on a computer with an encrypted disk. The tool refuses a place where others could read the key. The example is a small team, in which <a href="first-setup.html#the-same-people-for-everything">the same three people hold everything</a>: Amina, Ben and Chi. Dora takes the place of Chi, and Amina and Ben stay.</p>
+
+<blockquote class="warning">
+  <p><strong>The same person with a new key keeps the old private key too.</strong> The old one still opens the unseal share and the escrow share of this person, and these are not replaced. Whoever destroys it loses them for good. So use a new name for the new key, for example <code class="language-plaintext highlighter-rouge">amina2-key.pem</code> and <code class="language-plaintext highlighter-rouge">amina2.json</code>, and never delete the old file.</p>
+</blockquote>
+
+<p>The administrator puts the public keys of <strong>all</strong> holders of the new group on the node:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo install -m 0600 -o sealward -g sealward dora.json \
+  /var/lib/sealward/public-keys/
+</code></pre></div></div>
+
+<h3 id="2-the-new-holders-read-out-their-fingerprints">2. The new holders read out their fingerprints</h3>
+
+<p>Every key has a fingerprint, 96 digits and letters in blocks of four. Each new holder shows it on <strong>their own</strong> computer, also those who stay:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward custodian key show --key-file dora-key.pem
+</code></pre></div></div>
+
+<p>Then each new holder reads it out to the officiant <strong>and to every present holder who will give a share.</strong> Do this in the same room, or by telephone at a number that you already know. Everybody writes down the name and the whole fingerprint by hand.</p>
+
+<blockquote class="warning">
+  <p><strong>Write down what you hear from the person, never what stands on the screen of the node.</strong> Later you compare your notes with that screen. If somebody has put a wrong key on the node, only your own notes can show it. A fingerprint from an e-mail, a chat or the officiant proves nothing either.</p>
+</blockquote>
+
+<p>Do it now, not later. When the change has begun, the time is short.</p>
+
+<h3 id="3-begin">3. Begin</h3>
+
+<p>First find out which recovery shares count now:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>date -u
+sudo -u sealward sealward custodian status \
+  --token-file /run/sealward-ceremony/root.token \
+  --address unix:///run/sealward/admin.sock
+</code></pre></div></div>
+
+<p>Write down two things:</p>
+
+<ul>
+  <li><strong>The eight digits and letters after <code class="language-plaintext highlighter-rouge">Recovery set in use:</code>,</strong> as “the old set”. They name the recovery shares that count now. At the end you compare them again, and only they show whether the new shares count. If this line is missing, do not begin.</li>
+  <li><strong>The time</strong> from the first line. At the end you must know whether the node was restarted since then, or another node became the active one.</li>
+</ul>
+
+<p>Then begin the change. Name <strong>everybody</strong> who holds a recovery share afterwards, also those who stay. <strong>Write down the order:</strong> the first file gets share 1, the second share 2, and so on.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward custodian renew-recovery \
+  --holder /var/lib/sealward/public-keys/amina.json \
+  --holder /var/lib/sealward/public-keys/ben.json \
+  --holder /var/lib/sealward/public-keys/dora.json \
+  --token-file /run/sealward-ceremony/root.token \
+  --address unix:///run/sealward/admin.sock
+</code></pre></div></div>
+
+<p>The tool first says that the holders of the old shares must make their notes now, before you go on. These are the notes from step 2. If a present holder does not have them yet, press Enter at the question below, and do step 2 first.</p>
+
+<p>Then a line begins with <code class="language-plaintext highlighter-rouge">Recovery set in use now:</code>. It must show the old set that you have just written down. If it does not, or if the line is missing, press Enter at the question, and begin step 3 again.</p>
+
+<p>After that the tool shows each name with the full fingerprint, and asks:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Did each person read you this fingerprint in person or by phone? [y/N]
+</code></pre></div></div>
+
+<p>The officiant compares every fingerprint with the notes from step 2, all of it. Answer <code class="language-plaintext highlighter-rouge">y</code> only if every one is right and nobody is missing or too many. If you are not sure, press Enter: the tool says <code class="language-plaintext highlighter-rouge">Cancelled: nothing was sent.</code></p>
+
+<p>After <code class="language-plaintext highlighter-rouge">y</code> the tool says <code class="language-plaintext highlighter-rouge">Started. Code of this ceremony:</code> with the code, and <code class="language-plaintext highlighter-rouge">Nothing has changed yet: the old recovery shares count until the last step.</code> Write down the code. The 15 minutes begin now.</p>
+
+<p>The tool also lists the next steps in short. Use the ones on this page, because they contain the right folders. The last line there speaks of a <code class="language-plaintext highlighter-rouge">rekey</code> window. If you follow this page, you have not opened one: you use a root token.</p>
+
+<h3 id="4-look-before-anybody-gives-a-share">4. Look before anybody gives a share</h3>
+
+<blockquote class="warning">
+  <p><strong>Do this before anybody enters a share.</strong> Whoever begins such a change decides who gets the new shares. If one key belongs to a stranger, your own shares would hand them over.</p>
+</blockquote>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward custodian status \
+  --token-file /run/sealward-ceremony/root.token \
+  --address unix:///run/sealward/admin.sock
+</code></pre></div></div>
+
+<p>After <code class="language-plaintext highlighter-rouge">Running: rekey-recovery-key</code> the tool shows the code of the ceremony and the fingerprint of every new key. The officiant reads out the code from step 3. Each present holder compares</p>
+
+<ul>
+  <li>this code with the one on the screen,</li>
+  <li>each fingerprint on the screen with their <strong>own notes</strong> from step 2.</li>
+</ul>
+
+<p>If anything differs, or if there is a key that nobody knows, <a href="#stop-the-change">stop</a>.</p>
+
+<h3 id="5-the-present-holders-give-their-old-shares">5. The present holders give their old shares</h3>
+
+<p>Each of them runs this in the officiant’s session, in the folder of their own stick, with the code in place of <code class="language-plaintext highlighter-rouge">CODE</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward custodian open --item recovery-share \
+  --holder-file /var/lib/sealward/setup/amina.sealward.json \
+  --key-stdin --then-submit \
+  --ceremony rekey-recovery-key --nonce CODE \
+  --token-file /run/sealward-ceremony/root.token \
+  --address unix:///run/sealward/admin.sock \
+  --out /run/sealward-ceremony/new-shares.json &lt; amina-key.pem
+</code></pre></div></div>
+
+<p>If the recovery shares were replaced before, the share is not in the file from the first setup, but in the file of that change. Then write <code class="language-plaintext highlighter-rouge">--answer-file FILE --index NUMBER</code> in place of <code class="language-plaintext highlighter-rouge">--holder-file</code> and its path.</p>
+
+<p><strong>Before the tool reads your key,</strong> it shows who gets the new shares, for example <code class="language-plaintext highlighter-rouge">The new recovery shares go to the holders of these 3 keys, 2 of them needed together. The server does not know their names:</code>, and under it every key with its number and its full fingerprint. Then it asks:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Compare each key with your own notes, made with the person before the start. If you are not sure, answer no. Is every key right? [y/N]
+</code></pre></div></div>
+
+<p><strong>The holder answers, not the officiant.</strong> Compare the list on the screen with <strong>your own notes from step 2,</strong> key by key, the whole of each one. Look also at these points:</p>
+
+<ul>
+  <li>Are there as many keys as new holders?</li>
+  <li>Do you know whose key each one is? The server cannot tell you the names, but the list is in the order from step 3.</li>
+  <li>Does the tool say <code class="language-plaintext highlighter-rouge">The new holders are not asked to prove their shares</code>? On this page that never happens. Then somebody else has begun this change.</li>
+</ul>
+
+<p>Answer <code class="language-plaintext highlighter-rouge">y</code> only if everything is right. If you are not sure, the answer is no: press Enter. If one key is wrong or unknown, press Enter too, <strong>and stop everybody:</strong> somebody may be taking over the server. The tool then says <code class="language-plaintext highlighter-rouge">Cancelled: nothing was sent.</code>, and your key was not read. Go to <a href="#stop-the-change">stop the change</a>.</p>
+
+<p>The 60 seconds between two shares go on while the question waits. This is why the notes are made before.</p>
+
+<p>After the last share the tool says, among other things:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Verification code: ...
+The new shares are not valid yet. Keep the old ones until the new holders have confirmed the new ones.
+</code></pre></div></div>
+
+<blockquote class="warning">
+  <p><strong>Until step 7 is done, only the old shares count.</strong> Nobody deletes anything now.</p>
+</blockquote>
+
+<p>In a team in which the same people hold everything, the tool also says that the unseal and escrow shares were not replaced.</p>
+
+<h3 id="6-give-everybody-their-own-copy">6. Give everybody their own copy</h3>
+
+<blockquote class="warning">
+  <p><strong>Do not go on to step 7 before every new holder has a copy and has tried it.</strong> The file <code class="language-plaintext highlighter-rouge">new-shares.json</code> lies only in memory so far. If the computer stops after step 7 and nobody has a copy, the old shares have ended and the new ones are gone. Then nobody can ever make a root token or replace a holder again.</p>
+</blockquote>
+
+<p>Copy the file out of the folder to the disk of the officiant. <strong>Give it a name that no earlier change has,</strong> with the date of today in place of <code class="language-plaintext highlighter-rouge">DATE</code>, for example <code class="language-plaintext highlighter-rouge">recovery-shares-2030-01-31.json</code>. For a second try on the same day, add <code class="language-plaintext highlighter-rouge">-2</code>. Use this name everywhere below:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>test ! -e ~/recovery-shares-DATE.json &amp;&amp;
+sudo install -m 0600 -o "$(id -un)" \
+  /run/sealward-ceremony/new-shares.json ~/recovery-shares-DATE.json
+ls -l ~/recovery-shares-DATE.json
+</code></pre></div></div>
+
+<p>The first line stops the copy if the name is already taken. Then choose another name. The last line must show the file with the time of now.</p>
+
+<blockquote class="warning">
+  <p><strong>Never save it over the file of an earlier change; that one still counts until step 8 says otherwise.</strong> This is for the officiant and for every holder. If the new shares are stopped or come too late, you need the earlier file again.</p>
+</blockquote>
+
+<p>Now give this file to <strong>every</strong> new holder, under the same name, and tell each their own number from step 3. It may travel by e-mail: each share in it opens only with the private key of its holder.</p>
+
+<p><strong>Each new holder tries their own copy, on their own computer,</strong> here Dora with share 3:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward custodian open --check --item recovery-share \
+  --answer-file recovery-shares-DATE.json --index 3 \
+  --key-file dora-key.pem
+</code></pre></div></div>
+
+<p>The answer must begin with <code class="language-plaintext highlighter-rouge">Opens with your key: recovery-share (3 of 3)</code>, with their own number. A second line names the set to which the share belongs, for example:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Recovery set 0a1b2c3d. Not sure if a change of the recovery shares arrived? ...
+</code></pre></div></div>
+
+<p>Each new holder tells you these eight digits and letters. They must be the same for all new holders, and different from the old set in step 3. Write them down as “the new set”. If they are not so, somebody has the wrong file: <a href="#stop-the-change">stop</a>.</p>
+
+<p>Go on only when <strong>all</strong> have told you that this worked. If one of them cannot open their share, or if the time is too short, <a href="#stop-the-change">stop</a>.</p>
+
+<p><strong>If the 30 minutes run out before step 7 is finished, nothing is lost.</strong> The old shares still count. Delete nothing yet. Do <a href="#8-check">step 8</a>, then begin again. The present holders must then give their old shares once more.</p>
+
+<h3 id="7-the-new-holders-confirm">7. The new holders confirm</h3>
+
+<p>More than half of the new holders do this in the officiant’s session, each with their own number and with the <strong>verification code</strong> in place of <code class="language-plaintext highlighter-rouge">CODE</code>. With the last one the old shares end:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward custodian open --item recovery-share \
+  --answer-file /run/sealward-ceremony/new-shares.json --index 3 \
+  --key-stdin --then-submit --verify \
+  --ceremony rekey-recovery-key --nonce CODE \
+  --token-file /run/sealward-ceremony/root.token \
+  --address unix:///run/sealward/admin.sock &lt; dora-key.pem
+</code></pre></div></div>
+
+<p>Here the tool asks <code class="language-plaintext highlighter-rouge">Send this share to the server now? Nothing can be undone. [y/N]</code> This question has great weight, because the last <code class="language-plaintext highlighter-rouge">y</code> ends the old shares. Answer <code class="language-plaintext highlighter-rouge">y</code> only if</p>
+
+<ul>
+  <li><strong>every</strong> new holder has a copy and has tried it, as in step 6,</li>
+  <li>all of them had the same set of eight digits and letters,</li>
+  <li>the command holds the verification code, <code class="language-plaintext highlighter-rouge">--verify</code>, and your own number.</li>
+</ul>
+
+<p>Otherwise press Enter. Nothing is sent then, and the old shares still count.</p>
+
+<p>After a <code class="language-plaintext highlighter-rouge">y</code> the tool says <code class="language-plaintext highlighter-rouge">Share accepted. More holders must still send theirs.</code> After the last one it says <code class="language-plaintext highlighter-rouge">Done: the new shares are confirmed.</code> If it says anything else, or if no answer comes, delete nothing and do step 8.</p>
+
+<h3 id="8-check">8. Check</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward custodian status \
+  --token-file /run/sealward-ceremony/root.token \
+  --address unix:///run/sealward/admin.sock
+</code></pre></div></div>
+
+<p><strong>There must be a line that begins with <code class="language-plaintext highlighter-rouge">Recovery set in use:</code>.</strong> If it is missing, or if a line begins with <code class="language-plaintext highlighter-rouge">Could not read: rekey-recovery-key</code>, or if you get an error, you have no answer: everybody keeps both the old and the new shares. Then compare the eight digits and letters with what you wrote down, the old set from step 3 and the new set from step 6:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Running: rekey-recovery-key, Recovery set in use:, What it means" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader"><code class="language-plaintext highlighter-rouge">Running: rekey-recovery-key</code></th>
+      <th scope="col" role="columnheader"><code class="language-plaintext highlighter-rouge">Recovery set in use:</code></th>
+      <th scope="col" role="columnheader">What it means</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Running: rekey-recovery-key">is not there</td>
+      <td role="cell" data-label="Recovery set in use:">the new set</td>
+      <td role="cell" data-label="What it means">The new recovery shares count, and the old ones have ended. Go on with step 9.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Running: rekey-recovery-key">is not there</td>
+      <td role="cell" data-label="Recovery set in use:">the old set</td>
+      <td role="cell" data-label="What it means">The old shares count now. <strong>Keep the new ones too,</strong> until you have read <a href="#if-it-shows-the-old-set">the next part</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Running: rekey-recovery-key">is there</td>
+      <td role="cell" data-label="Recovery set in use:">the old set</td>
+      <td role="cell" data-label="What it means">The change still runs. Go on with it, or <a href="#stop-the-change">stop it</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Running: rekey-recovery-key">is there</td>
+      <td role="cell" data-label="Recovery set in use:">the new set</td>
+      <td role="cell" data-label="What it means">The new shares count, but somebody has already begun <strong>another</strong> change. Delete nothing, give no share, and do not go on with step 9. Find out who began it. If nobody knows, <a href="#stop-the-change">stop it</a> with the code that <code class="language-plaintext highlighter-rouge">custodian status</code> shows.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Running: rekey-recovery-key">either</td>
+      <td role="cell" data-label="Recovery set in use:">something else</td>
+      <td role="cell" data-label="What it means">See <a href="#if-it-shows-another-set">below</a>. Delete nothing.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h4 id="if-it-shows-the-old-set">If it shows the old set</h4>
+
+<p>The new shares never count, and may be deleted, only if <strong>all</strong> of these are true:</p>
+
+<ul>
+  <li>The answer has the line <code class="language-plaintext highlighter-rouge">Recovery set in use:</code> and no line <code class="language-plaintext highlighter-rouge">Running: rekey-recovery-key</code>.</li>
+  <li>Every command of step 7 got an answer. If one was interrupted, or the connection broke, this is not true.</li>
+  <li>The server never said that the outcome is unknown.</li>
+  <li>The node has not been restarted since the time from step 3, and it has been the active node without a break since then.</li>
+</ul>
+
+<p>To check the last point, run this on the node on which you began the change:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>date -u
+date -u -d "$(systemctl show sealward --property=ActiveEnterTimestamp --value)"
+sudo -u sealward curl --silent --show-error \
+  --unix-socket /run/sealward/admin.sock \
+  http://localhost/v1/sys/leader | jq '{is_self, active_time}'
+</code></pre></div></div>
+
+<ul>
+  <li>The second line shows when the service was started last. It must be earlier than the time from step 3.</li>
+  <li><code class="language-plaintext highlighter-rouge">is_self</code> must be <code class="language-plaintext highlighter-rouge">true</code>, and <code class="language-plaintext highlighter-rouge">active_time</code> must be earlier than the time from step 3. It shows since when this node has been the active one without a break. If another node was active in between, even for a short time, <code class="language-plaintext highlighter-rouge">active_time</code> is later.</li>
+</ul>
+
+<p>All these times are in UTC, the time without summer time and time zones. <strong>If the clock of this computer was changed since step 3, the comparison is worth nothing.</strong> Then treat the last point as not true.</p>
+
+<blockquote class="warning">
+  <p><strong>If one of these is not true, or if nobody is sure, delete nothing.</strong> The new shares could still become the ones that count. Everybody keeps both sets, and you use the old ones for now. Do the change again, with new file names, until step 8 shows the new set of that change.</p>
+</blockquote>
+
+<p><strong>Do not restart the node to get a clear answer.</strong> A restart locks it, and afterwards the old set proves even less.</p>
+
+<h4 id="if-it-shows-another-set">If it shows another set</h4>
+
+<p>Then a third set of recovery shares counts, and neither yours nor the new ones. Somebody else has replaced the recovery shares in the meantime.</p>
+
+<ol>
+  <li><strong>Delete nothing,</strong> neither the old nor the new shares, and do not begin again.</li>
+  <li>First make sure that you compared the right things: the right server, and digits that were written down correctly.</li>
+  <li>Find out who made this change and who holds the shares of that set. For each finished change, the node on which it was done prints a line that ends with <code class="language-plaintext highlighter-rouge">completed: recovery shares replaced</code>.</li>
+  <li>If nobody knows, treat it as a break-in. Whoever holds enough of these shares can make a root token.</li>
+</ol>
+
+<blockquote class="warning">
+  <p><strong>After restoring an older backup of the storage, the recovery shares from the time of that backup count again,</strong> and newer ones do not. So keep the files of a change, <strong>and the private keys that open them,</strong> for as long as you keep backups from that time. The files alone open nothing. See <a href="restore-storage.html#check-which-recovery-shares-count">after a restore</a>.</p>
+</blockquote>
+
+<h3 id="9-clean-up">9. Clean up</h3>
+
+<p>Do this only if step 8 has shown that the new shares count. Every new holder now makes a second copy of <code class="language-plaintext highlighter-rouge">recovery-shares-DATE.json</code>, the file of this change, in another safe place, and writes down its name and their number.</p>
+
+<blockquote class="warning">
+  <p><strong>Everybody who stays also keeps <code class="language-plaintext highlighter-rouge">NAME.sealward.json</code> from the first setup, and its private key.</strong> The unseal share and the escrow share in it are still valid. Only the recovery share in it has ended.</p>
+</blockquote>
+
+<p>When everybody has two copies, end the root token. In the folder with <code class="language-plaintext highlighter-rouge">ca.pem</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo install -m 0600 -o "$USER" /run/sealward-ceremony/root.token \
+  "${XDG_RUNTIME_DIR:?}/root-token"
+sealward root-token revoke --token-file "$XDG_RUNTIME_DIR/root-token" \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div></div>
+
+<p>If the tool does not say that the token was ended, see <a href="new-root-token.html#when-the-task-is-done">when the task is done</a>. Then delete the folder and the file:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo rm -r /run/sealward-ceremony
+rm "$XDG_RUNTIME_DIR/root-token"
+</code></pre></div></div>
+
+<p><strong>Now make a new backup, and destroy no old share before the old backups are gone.</strong> The order is in <a href="#after-a-change-first-the-backup-then-the-old-keys">first the backup, then the old keys</a>.</p>
+
+<p>For the next <a href="new-root-token.html">new root token</a>, the new holders open their share with <code class="language-plaintext highlighter-rouge">--answer-file</code> and <code class="language-plaintext highlighter-rouge">--index</code>, as in step 5.</p>
+
+<h3 id="stop-the-change">Stop the change</h3>
+
+<p>You can stop until the last new holder confirms in step 7. <strong>While that last step is running, nothing stops it any more.</strong> So keep the old <strong>and</strong> the new shares until the check below is clear. Put the code from step 3 in place of <code class="language-plaintext highlighter-rouge">CODE</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward custodian renew-recovery \
+  --cancel --nonce CODE \
+  --token-file /run/sealward-ceremony/root.token \
+  --address unix:///run/sealward/admin.sock
+</code></pre></div></div>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What it means" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What it means</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Stopped. The old recovery shares count, and the new ones never will.</code></td>
+      <td role="cell" data-label="What it means">The change was stopped. Do the check below before you delete anything.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">No renewal of the recovery shares is running. Nothing was stopped.</code></td>
+      <td role="cell" data-label="What it means">It was already finished, or its time was over. The tool does not know which. Keep both sets, and do the check below.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The renewal was not stopped: its last step is running now, and the new shares may count in a moment.</code></td>
+      <td role="cell" data-label="What it means"><strong>Keep the old and the new shares.</strong> Wait a moment, and do the check below.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">It is not known whether the renewal was stopped or finished just before.</code></td>
+      <td role="cell" data-label="What it means"><strong>Keep the old and the new shares,</strong> and do the check below.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The ceremony that is running on the server has another code than the one you typed.</code></td>
+      <td role="cell" data-label="What it means">Nothing was stopped. Look at the code with <code class="language-plaintext highlighter-rouge">custodian status</code>. If it is not your change, find out who began it.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Now do the <a href="#8-check">check of step 8</a>:</p>
+
+<ul>
+  <li><strong>It shows the old set, and everything in the list <a href="#if-it-shows-the-old-set">if it shows the old set</a> is true:</strong> the change was stopped, and the old shares count. In <code class="language-plaintext highlighter-rouge">/run/sealward-ceremony</code> delete <code class="language-plaintext highlighter-rouge">new-shares.json</code>, if it is there. The officiant and the new holders delete <strong>only the file of this change,</strong> by its full name, <code class="language-plaintext highlighter-rouge">recovery-shares-DATE.json</code>. <strong>Keep the files of earlier changes and every <code class="language-plaintext highlighter-rouge">NAME.sealward.json</code>:</strong> the shares that count are in them. Then you can begin again.</li>
+  <li><strong>It shows the new set:</strong> the change was finished. The new shares count. Go on with step 9.</li>
+  <li><strong>Anything else, or you are not sure:</strong> delete nothing, and keep both sets. This is also so if you did not come as far as step 6 and do not know the new set, but the set in use is not the old one.</li>
+</ul>
+
+<p>If you must begin again without deleting, use another file name in place of <code class="language-plaintext highlighter-rouge">new-shares.json</code>.</p>
+
+<p><strong>If you do not begin again now, end the root token.</strong> Do not wait until its hour is over. Use the two commands for this in <a href="#9-clean-up">step 9</a>, and then delete only the two copies of the token:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo rm /run/sealward-ceremony/root.token
+rm "$XDG_RUNTIME_DIR/root-token"
+</code></pre></div></div>
+
+<p>Do not delete the folder <code class="language-plaintext highlighter-rouge">/run/sealward-ceremony</code> as long as <code class="language-plaintext highlighter-rouge">new-shares.json</code> in it may still count. It is only in memory: if you keep both sets, first make sure that every new holder has a copy, as in <a href="#6-give-everybody-their-own-copy">step 6</a>.</p>
+
+<p>If somebody else began the change, find out who.</p>
+
+<h3 id="if-it-does-not-work">If it does not work</h3>
+
+<div class="scroll stack" role="group" aria-label="Table: Text, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Text</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">permission denied</code>, or <code class="language-plaintext highlighter-rouge">not allowed with this access; a token may be needed</code></td>
+      <td role="cell" data-label="What to do">The hour of the root token is probably over. Make a new root token, but do not delete the folder or any share. Remove only the ended token: <code class="language-plaintext highlighter-rouge">sudo rm /run/sealward-ceremony/root.token</code>. If you do not know whether the change was finished, one of the two sets makes the token: try the old one first. Then do <a href="#8-check">step 8</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">This needs an answer of a person, and the tool cannot ask here.</code></td>
+      <td role="cell" data-label="What to do">Nothing was sent. Sign in to the node first, and then run the command directly in that terminal, without sending its messages into a file. The tool also names an option that leaves out the question. It is meant for scripts: do not use it here.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">This access could not read who gets the new recovery shares.</code></td>
+      <td role="cell" data-label="What to do">Nothing was sent, and your key was not read. No option changes this: nobody gives a share until <code class="language-plaintext highlighter-rouge">custodian status</code> shows the change and its keys. Often the hour of the root token is over: see <code class="language-plaintext highlighter-rouge">permission denied</code> above. The node may also be locked, or not the active one: look at its <a href="health.html">health</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">The new shares of this ceremony will come back in clear text</code></td>
+      <td role="cell" data-label="What to do"><strong>Do not give your share.</strong> The tool names the option <code class="language-plaintext highlighter-rouge">--accept-clear-shares</code>: never use it here. With it the new shares lie open in a file. On this page the new shares are always encrypted, so somebody else has begun this change: <a href="#stop-the-change">stop it</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">one recipient key is used in more than one group</code></td>
+      <td role="cell" data-label="What to do">A new holder already holds another kind of share. Or, if the same people hold everything, the number of people is not the same as before.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">the same recipient key is used twice for the recovery shares</code></td>
+      <td role="cell" data-label="What to do">Two files hold the same key. Every person needs a key of their own.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">root generation already in progress</code></td>
+      <td role="cell" data-label="What to do">The ceremony for the root token is not finished. Finish or <a href="new-root-token.html#stop-a-ceremony">stop it</a> first.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">The server started a renewal, but not for the people on this list.</code></td>
+      <td role="cell" data-label="What to do"><strong>Nobody gives a share.</strong> <a href="#stop-the-change">Stop the change</a>; <code class="language-plaintext highlighter-rouge">custodian status</code> shows the code. Then find out why.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">The server holds a new key whose fingerprint cannot be read, or its list of the new keys is not whole, so nobody can compare them.</code></td>
+      <td role="cell" data-label="What to do">Do not give your share. <a href="#stop-the-change">Stop the change</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">A renewal of the recovery shares is running already.</code> or <code class="language-plaintext highlighter-rouge">recovery rekey already in progress</code>, when you begin</td>
+      <td role="cell" data-label="What to do">A change runs already. Look at <code class="language-plaintext highlighter-rouge">custodian status</code>, and ask who began it.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">recovery rekey already in progress</code>, when you stop</td>
+      <td role="cell" data-label="What to do">The change is just being finished. Delete nothing, and do <a href="#8-check">step 8</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">No ceremony is waiting for this share</code>, <code class="language-plaintext highlighter-rouge">no recovery rekey in progress</code> or <code class="language-plaintext highlighter-rouge">no recovery rekey verification in progress</code></td>
+      <td role="cell" data-label="What to do">The time is over, somebody stopped the change, or its last step is running or already done. Keep the old and the new shares, ask the officiant, and do <a href="#8-check">step 8</a>. Begin again only if the change was not finished.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text">The tool says that <code class="language-plaintext highlighter-rouge">new-shares.json</code> exists</td>
+      <td role="cell" data-label="What to do">The file is from an earlier try. Delete it only if everything in the list <a href="#if-it-shows-the-old-set">if it shows the old set</a> is true for that try. Otherwise, or if you are not sure, use another file name.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">a verification is pending</code></td>
+      <td role="cell" data-label="What to do">The old shares are all in. Go on with step 6.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">invalid key</code></td>
+      <td role="cell" data-label="What to do">It is not a recovery share that is valid now, or it was given twice. Look at <code class="language-plaintext highlighter-rouge">custodian status</code> for how many are in.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">nonce does not match</code></td>
+      <td role="cell" data-label="What to do">Step 5 needs the code of the ceremony, step 7 the verification code.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Text"><code class="language-plaintext highlighter-rouge">recovery rekey outcome unknown</code></td>
+      <td role="cell" data-label="What to do">Delete nothing, and keep both sets. Do <a href="#8-check">step 8</a> again a little later. If it shows the new set, the new shares count. If it shows the old set, that proves nothing now: keep both sets, use the old ones, and do the change again until it finishes. Do not restart the node for this.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="coming-replace-unseal-shares-and-escrow-shares">Coming: replace unseal shares and escrow shares</h2>
+
+<blockquote class="warning">
+  <p><strong>Planned, not built.</strong> Do not count on it for a decision that you must take today. Details can change.</p>
+</blockquote>
+
+<p>The plan is that enough holders of <strong>escrow</strong> shares can together give everybody new unseal shares and new escrow shares. Then the way for a person who leaves is:</p>
+
+<ol>
+  <li>new unseal shares and escrow shares, then new recovery shares, all before the last day;</li>
+  <li>if the person may still have the old key, everybody who stays brings a <strong>new</strong> key;</li>
+  <li>take away logins, tokens, and access to the storage and the backups;</li>
+  <li>destroy the <strong>old escrow package,</strong> every copy, as soon as every new holder of an escrow share who can be reached, and at least as many as are needed together, has checked the new package and read out the same check value. Never before. Do not wait for the backups with this: no old backup needs the old package, and enough old escrow shares open it at any time, also without a restore;</li>
+  <li>make and check a new backup, destroy the old backups, and only then the old keys, in <a href="#after-a-change-first-the-backup-then-the-old-keys">this order</a>.</li>
+</ol>
+
+<p>One person who holds everything can then hand over to somebody else in the same way.</p>
+
+<p>The holders need not travel to the server for this. A draft shows how they will <a href="holder-ssh.html">hand in shares from their own computer</a>.</p>
+
+<p>One thing stays true even then: enough old keys together can still open an <strong>old copy</strong> of the storage. So the part <a href="#old-keys-add-up">old keys add up</a> will still matter.</p>
+
+</main>
+</div>
+</body>
+</html>

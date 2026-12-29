@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Stop and restart a node</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html" aria-current="page">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html" aria-current="page">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="stop-and-restart-a-node">Stop and restart a node</h1>
+
+<p>You stop a <a href="../glossary.html#node">node</a> to change its settings, to put in a new certificate, or to work on the computer. This page shows how to do that without harm.</p>
+
+<blockquote class="warning">
+  <p><strong>A node is locked after every start.</strong> Before you stop it, make sure that enough <a href="../glossary.html#key-holder">key holders</a> can bring their <a href="../glossary.html#share">shares</a>. If too few shares can be found, nobody can unseal the node again. Only a node with a <a href="../glossary.html#key-file">key file</a> unseals itself.</p>
+</blockquote>
+
+<h2 id="what-happens-when-a-node-stops">What happens when a node stops</h2>
+
+<ul>
+  <li>It takes no new connections.</li>
+  <li>Requests that are being answered get up to five seconds to finish.</li>
+  <li>The keys in its memory are gone. The data in the <a href="../glossary.html#storage">storage</a> stays as it is.</li>
+  <li>If it was the <a href="../glossary.html#active-node">active node</a>, a <a href="../glossary.html#standby-node">standby node</a> takes over, if there is one that is unsealed.</li>
+</ul>
+
+<h2 id="stop-one-node">Stop one node</h2>
+
+<p>You need access to the computer as its administrator.</p>
+
+<ol>
+  <li>Look at the state of the other nodes, as shown in <a href="health.html">Is the server healthy?</a> If you have a cluster, at least one other node should answer 429, which means that it is ready to take over. With a single node, tell the users: there will be an interruption.</li>
+  <li>If you changed the configuration file, <a href="configuration-file.html#check-the-file">check it</a> now, while the node still runs. Also make sure that you did not change one of the <a href="configuration-file.html#settings-that-must-stay-the-same">settings that must stay the same</a>.</li>
+  <li>
+    <p>Stop the node. If you <a href="service.html">run it as a service</a>, use <code class="language-plaintext highlighter-rouge">sudo systemctl stop sealward</code>. A container system has a command of its own. Both send the program the signal <code class="language-plaintext highlighter-rouge">TERM</code>. By hand, with the process number in place of <code class="language-plaintext highlighter-rouge">12345</code>:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo kill -TERM 12345
+</code></pre></div>    </div>
+  </li>
+  <li>Wait until the program has ended. This normally takes a few seconds, with a slow disk up to half a minute.</li>
+</ol>
+
+<p>Give the service manager at least 45 seconds before it ends the program by force. Many service managers and container systems wait for a shorter time if you do not change this.</p>
+
+<blockquote class="warning">
+  <p><strong>Do not use <code class="language-plaintext highlighter-rouge">kill -9</code>, and do not send the signal twice.</strong> The program then ends at once. Requests that were being answered are cut off, and audit records that had not reached the disk can be lost.</p>
+</blockquote>
+
+<h3 id="check">Check</h3>
+
+<p>A node that was stopped in the right way ends with the exit code 0. Other codes tell you what happened:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Exit code, Meaning" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Exit code</th>
+      <th scope="col" role="columnheader">Meaning</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Exit code">0</td>
+      <td role="cell" data-label="Meaning">Stopped in the right way.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Exit code">1</td>
+      <td role="cell" data-label="Meaning">The node refused to start. The line it printed says why.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Exit code">2</td>
+      <td role="cell" data-label="Meaning">The command was written in the wrong way.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Exit code">70</td>
+      <td role="cell" data-label="Meaning">The part of the program that does the encryption found an error in itself and stopped the node for safety.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Exit code">130 or 143</td>
+      <td role="cell" data-label="Meaning">A second signal ended the program at once.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="start-it-again">Start it again</h2>
+
+<ol>
+  <li>
+    <p>Start the service:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo systemctl start sealward
+</code></pre></div>    </div>
+
+    <p>With another service manager, let it run this command as the <a href="requirements.html#linux-and-a-user-account">service account</a>: <code class="language-plaintext highlighter-rouge">vault-bin server /etc/sealward/sealward.conf</code></p>
+  </li>
+  <li>Ask for its <a href="health.html">health</a>. The code 503 and <code class="language-plaintext highlighter-rouge">"sealed": true</code> are normal now.</li>
+  <li>Let the key holders <a href="unseal-seal.html#unseal-a-node">unseal the node</a>.</li>
+  <li>Ask for its health again. You should see 200 for the active node or 429 for a standby node.</li>
+</ol>
+
+<p>In a cluster, restart one node at a time. Go on to the next one only when the first is unsealed and answers 200 or 429.</p>
+
+<h2 id="stop-all-nodes-in-an-emergency">Stop all nodes in an emergency</h2>
+
+<p>If you believe that a stranger holds a powerful token, or could read the memory of a node, stop every node. Sealing or stopping one is not enough, because the others go on answering.</p>
+
+<ol>
+  <li>Stop all nodes at nearly the same time. In a container system, set the number of containers to zero. A single container that you delete would be started again.</li>
+  <li>If the nodes have a key file, take the file away. Otherwise the next start opens the data again.</li>
+  <li>Keep the storage, the messages of the nodes and their state folders. You need them to find out what happened.</li>
+  <li>Start again only when you know the cause, and in the <a href="#start-again-after-all-nodes-were-stopped">right order</a>.</li>
+</ol>
+
+<p>Stopping does not end any token. A stolen token that has not expired works again after the next unseal, until you <a href="../user/tokens.html#end-a-token">revoke it</a>.</p>
+
+<h2 id="start-again-after-all-nodes-were-stopped">Start again after all nodes were stopped</h2>
+
+<p>Do this after a power cut, after work on all computers, or after an emergency stop.</p>
+
+<ol>
+  <li><strong>First start and unseal a node that ran before</strong> and still has its <a href="requirements.html#two-folders">state folder</a>. Wait until its <a href="health.html">health</a> is 200.</li>
+  <li>Then start and unseal the others, one after the other. Each of them must answer 429.</li>
+</ol>
+
+<p>A new node, or one that lost its state folder, does not become active by itself. If you unseal it first, it serves nothing. It joins when a node that ran before is active, and it locks itself if none comes within 10 minutes. No data and no token is lost by this. What to do then is on the page <a href="new-node.html#if-the-node-goes-on-waiting">when a node is new, or lost its state folder</a>.</p>
+
+<blockquote class="warning">
+  <p><strong>Did you put back a backup of the storage while the nodes were stopped?</strong> Then do not unseal any node yet. Follow <a href="restore-storage.html">after restoring the storage from a backup</a>.</p>
+</blockquote>
+
+<h2 id="if-the-node-does-not-start">If the node does not start</h2>
+
+<p>It prints a line that begins with <code class="language-plaintext highlighter-rouge">sealward:</code> and ends. If the cause is the address of a listener, the state folder, the storage or one of the files for the storage, a second line names the one that is meant and says what to check. These are the most common first lines. For mistakes in the file, see <a href="configuration-file.html#if-the-node-refuses-the-file">the configuration file</a>.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The line says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The line says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">the storage member cannot be reached</code></td>
+      <td role="cell" data-label="What to do">Check that the storage runs, and its address, name and certificates. Check also that the account of the node is not an administrator of the storage.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">a storage certificate or key file cannot be read</code></td>
+      <td role="cell" data-label="What to do">Check owner and mode of the three storage files.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">listener 1: cannot bind</code></td>
+      <td role="cell" data-label="What to do">Another program uses the address, or the address does not belong to this computer. The number is the place of the listener in the file.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">listener 2: cannot bind (permission denied)</code>, for a <code class="language-plaintext highlighter-rouge">unix</code> listener</td>
+      <td role="cell" data-label="What to do">The folder of the socket file is missing. This happens after a restart of the computer, because <code class="language-plaintext highlighter-rouge">/run</code> is then empty. Make the run folder again, as shown <a href="#if-the-run-folder-is-gone">below</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">listener 1:</code> and a text about a certificate</td>
+      <td role="cell" data-label="What to do">Check the certificate and the key: dates, order, owner and mode.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">the seal in the configuration does not match the seal of the cluster</code></td>
+      <td role="cell" data-label="What to do">Write the <code class="language-plaintext highlighter-rouge">seal</code> group as it was at the first setup.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">the posture of the configuration differs from the one recorded at init</code></td>
+      <td role="cell" data-label="What to do">Only with a key file: a safety setting was changed. The line names it. Set it back. With key holders, see <a href="#if-the-unseal-is-refused">below</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">local state:</code> and a text</td>
+      <td role="cell" data-label="What to do">The state folder cannot be used. Check that it is on a local disk, belongs to the service account, has the mode <code class="language-plaintext highlighter-rouge">0700</code>, and is not used by a second node.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says"><code class="language-plaintext highlighter-rouge">key memory could not be locked</code></td>
+      <td role="cell" data-label="What to do">See <a href="requirements.html#locked-memory">locked memory</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The line says">begins with <code class="language-plaintext highlighter-rouge">vault-bin: a loader or resolver environment variable is set</code></td>
+      <td role="cell" data-label="What to do">Remove variables such as <code class="language-plaintext highlighter-rouge">LD_PRELOAD</code> or <code class="language-plaintext highlighter-rouge">LD_LIBRARY_PATH</code> from the way you start the program.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The signal <code class="language-plaintext highlighter-rouge">HUP</code>, which makes some programs read their settings again, does nothing here.</p>
+
+<h3 id="if-the-run-folder-is-gone">If the run folder is gone</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo install -d -m 0700 -o sealward -g sealward /run/sealward
+</code></pre></div></div>
+
+<p>Then start the node again. The <a href="service.html">service</a> in this guide makes the folder at every start, so this is needed only if you start the program in another way.</p>
+
+<h2 id="if-the-unseal-is-refused">If the unseal is refused</h2>
+
+<p>The node starts, but the unseal ends with the code 500 and <code class="language-plaintext highlighter-rouge">the posture of the configuration differs from the one recorded at init</code>. A safety setting in the file is not what it was at the first setup, and the node stays sealed.</p>
+
+<ol>
+  <li>Read the messages that the node prints. A line that ends with <code class="language-plaintext highlighter-rouge">part:</code> and a name tells you which setting it is.</li>
+  <li>Set it back in the configuration file.</li>
+  <li>Restart the node, and let the key holders unseal it again.</li>
+</ol>
+
+</main>
+</div>
+</body>
+</html>

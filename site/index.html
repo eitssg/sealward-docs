@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Sealward documentation</title>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon-32.png">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-wide-dark.svg"><img src="assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="index.html" aria-current="page">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="install/requirements.html">What you need</a></li>
+<li><a href="install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="install/certificates.html">Make the certificates</a></li>
+<li><a href="install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="install/configuration-file.html">The configuration file</a></li>
+<li><a href="install/service.html">Run Sealward as a service</a></li>
+<li><a href="install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="install/health.html">Is the server healthy?</a></li>
+<li><a href="install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="install/new-root-token.html">Make a new root token</a></li>
+<li><a href="install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="user/tokens.html">Tokens explained</a></li>
+<li><a href="user/policies.html">Policies explained</a></li>
+<li><a href="user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="developer/requests.html">How requests work</a></li>
+<li><a href="developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="glossary.html">Glossary</a></li>
+<li><a href="release-notes.html">Release notes (draft)</a></li>
+<li><a href="licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="index.html" aria-current="page">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="install/requirements.html">What you need</a></li>
+<li><a href="install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="install/certificates.html">Make the certificates</a></li>
+<li><a href="install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="install/configuration-file.html">The configuration file</a></li>
+<li><a href="install/service.html">Run Sealward as a service</a></li>
+<li><a href="install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="install/health.html">Is the server healthy?</a></li>
+<li><a href="install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="install/new-root-token.html">Make a new root token</a></li>
+<li><a href="install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="user/tokens.html">Tokens explained</a></li>
+<li><a href="user/policies.html">Policies explained</a></li>
+<li><a href="user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="developer/requests.html">How requests work</a></li>
+<li><a href="developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="glossary.html">Glossary</a></li>
+<li><a href="release-notes.html">Release notes (draft)</a></li>
+<li><a href="licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="sealward-documentation">Sealward documentation</h1>
+
+<p>Sealward is an open-source secrets server. A secrets server is one guarded place for passwords, keys and other secrets: it keeps them encrypted, decides who may read them, and records who did. You run Sealward on your own computers. It is free to use under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
+
+<blockquote class="warning">
+  <p><strong>Sealward is still being built. Do not keep real secrets in it yet.</strong>
+There is no release so far. The list below says what works today.</p>
+</blockquote>
+
+<h2 id="who-it-is-for">Who it is for</h2>
+
+<ul>
+  <li><strong>People who set it up and keep it running.</strong> You know your way around a Linux server. You do not need to be a security expert.</li>
+  <li><strong>People who use it every day,</strong> to store secrets and to decide who may see them.</li>
+  <li><strong>Programmers</strong> whose applications need a password or a key while they run.</li>
+</ul>
+
+<h2 id="what-works-today">What works today</h2>
+
+<ul>
+  <li>Starting a server, setting it up for the first time, sealing it and unsealing it.</li>
+  <li>Running several servers as one cluster, in which one is active and the others stand by.</li>
+  <li>Tokens and policies, which decide who may do what.</li>
+  <li>Signing in with a user name and password, and accounts for administrators.</li>
+  <li>The audit log, which records requests and their answers.</li>
+</ul>
+
+<h2 id="what-does-not-work-yet">What does not work yet</h2>
+
+<ul>
+  <li>Signing in an application.</li>
+  <li>Storing and reading secrets.</li>
+  <li>Handing over a secret with a token that works only once.</li>
+  <li>Backup and restore as a feature of Sealward.</li>
+</ul>
+
+<p>The <a href="glossary.html">glossary</a> explains these words.</p>
+
+<h2 id="which-guide-to-open">Which guide to open</h2>
+
+<p>The guides are growing. You can read these pages now:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: You want to, Guide, Pages" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">You want to</th>
+      <th scope="col" role="columnheader">Guide</th>
+      <th scope="col" role="columnheader">Pages</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="You want to">Set Sealward up and keep it running</td>
+      <td role="cell" data-label="Guide">Installation guide</td>
+      <td role="cell" data-label="Pages"><a href="install/requirements.html">What you need</a>, <a href="install/prepare-computer.html">Prepare the computer</a>, <a href="install/certificates.html">Make the certificates</a>, <a href="install/prepare-storage.html">Prepare the storage</a>, <a href="install/configuration-file.html">The configuration file</a>, <a href="install/service.html">Run Sealward as a service</a>, <a href="install/first-setup.html">Set Sealward up for the first time</a> (draft), <a href="install/unseal-seal.html">Unseal, seal and look at the state</a> (draft), <a href="install/audit-device.html">Switch on the audit log</a>, <a href="install/health.html">Is the server healthy?</a>, <a href="install/administrator-report.html">Read the administrator report</a> (draft), <a href="install/stop-restart.html">Stop and restart a node</a>, <a href="install/new-node.html">When a node is new, or lost its state folder</a> (draft), <a href="install/new-root-token.html">Make a new root token</a>, <a href="install/administrators-locked.html">When no administrator can sign in</a> (draft), <a href="install/replace-key-holder.html">When a key holder leaves, or a key is lost</a> (draft), <a href="install/holder-ssh.html">Hand in shares from your own computer</a> (draft), <a href="install/restore-storage.html">After restoring the storage from a backup</a> (draft)</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You want to">Work with Sealward and decide who has access</td>
+      <td role="cell" data-label="Guide">User guide</td>
+      <td role="cell" data-label="Pages"><a href="user/sign-in.html">Sign in with a name and a password</a> (draft), <a href="user/tokens.html">Tokens explained</a>, <a href="user/policies.html">Policies explained</a>, <a href="user/stolen-password.html">Somebody knows a password</a> (draft)</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You want to">Connect an application to Sealward</td>
+      <td role="cell" data-label="Guide">Developer guide</td>
+      <td role="cell" data-label="Pages"><a href="developer/requests.html">How requests work</a>, <a href="developer/errors.html">Errors and trying again</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You want to">Look up a word</td>
+      <td role="cell" data-label="Guide"><a href="glossary.html">Glossary</a></td>
+      <td role="cell" data-label="Pages"> </td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="You want to">Know what to watch out for before an update</td>
+      <td role="cell" data-label="Guide"><a href="release-notes.html">Release notes</a> (draft)</td>
+      <td role="cell" data-label="Pages"> </td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Nobody has followed the pages marked “draft” from beginning to end yet. Pages about secrets, making a backup and upgrades are still to come.</p>
+
+</main>
+</div>
+</body>
+</html>

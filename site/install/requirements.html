@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>What you need</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html" aria-current="page">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html" aria-current="page">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="what-you-need">What you need</h1>
+
+<p>Check this list before you install Sealward. Each point is something a <a href="../glossary.html#node">node</a> needs at its first start. If one is missing, the node refuses to start and says why in one line.</p>
+
+<blockquote class="warning">
+  <p><strong>Sealward is still being built. Do not keep real secrets in it yet.</strong></p>
+</blockquote>
+
+<h2 id="in-short">In short</h2>
+
+<ul>
+  <li>A Linux computer or container, with a user account that is used only for Sealward.</li>
+  <li>Permission for that account to lock memory.</li>
+  <li>Two folders on a local disk.</li>
+  <li>An etcd database that is reached over TLS, with access control switched on.</li>
+  <li>Certificates for the storage and for the addresses at which Sealward answers.</li>
+</ul>
+
+<h2 id="linux-and-a-user-account">Linux and a user account</h2>
+
+<p>The server runs on Linux only. Give it a user account of its own, without other tasks. These pages call it the <strong>service account</strong> and use the name <code class="language-plaintext highlighter-rouge">sealward</code> in examples. Do not run Sealward as <code class="language-plaintext highlighter-rouge">root</code>.</p>
+
+<p><a href="../glossary.html#key-holder">Key holders</a> use the command <code class="language-plaintext highlighter-rouge">sealward</code> on their own computers. It is planned for Windows and macOS too, but it is not ready there. Until it is, a key holder needs a computer with Linux. On Windows, key holders use the Linux command inside WSL 2, the Linux that runs within Windows; nobody has tried this yet.</p>
+
+<p>Some commands on these pages begin with <code class="language-plaintext highlighter-rouge">sudo -u sealward</code>, which means that they run as the service account. <strong>Only a person who has full <code class="language-plaintext highlighter-rouge">sudo</code> rights on the computer anyway does this.</strong> Do not make a limited <code class="language-plaintext highlighter-rouge">sudo</code> rule for it, and give no such right to <a href="../glossary.html#key-holder">key holders</a>: whoever acts as the service account can read its keys.</p>
+
+<p>The configuration file and all key files must belong to the service account. Nobody else may be able to read them.</p>
+
+<h2 id="locked-memory">Locked memory</h2>
+
+<p>Sealward keeps keys in memory. They must never be written to the swap area of a disk, where they could be found later. Linux can prevent that: a program may <em>lock</em> memory, if it is allowed to.</p>
+
+<p>The best choice is to let the program lock all its memory. Do one of these:</p>
+
+<ul>
+  <li>set the limit for locked memory (<code class="language-plaintext highlighter-rouge">memlock</code>) of the service account to unlimited, or</li>
+  <li>give the program the Linux capability <code class="language-plaintext highlighter-rouge">CAP_IPC_LOCK</code>.</li>
+</ul>
+
+<p>If you cannot do that, switch swap off for the computer or the container. The node then locks only the small part that holds the keys, and that must still be allowed.</p>
+
+<p>If the protection is not there, the node stops with one of these lines:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">key memory could not be locked</code>: it may not lock even the small part.</li>
+  <li><code class="language-plaintext highlighter-rouge">secret memory is not protected: memory could not be locked and swap is not off for this process</code>: it may not lock all its memory, and swap is on.</li>
+</ul>
+
+<p>When it works, the node says <code class="language-plaintext highlighter-rouge">memory: key arena locked; heap locked</code>, or <code class="language-plaintext highlighter-rouge">memory: key arena locked; heap not locked, swap is off for this process</code>.</p>
+
+<h2 id="memory">Memory</h2>
+
+<p>With the normal settings a node needs about 850 MiB of memory at the least, and somewhat more on a computer with many processors. Most of it is room for a copy of the stored data. It is not all used from the start.</p>
+
+<p>If the node runs in a container with a memory limit, it compares its settings with that limit when it starts, and refuses to start if they do not fit. You can then raise the limit, or make the copy smaller. This takes five settings that must fit each other. The page about <a href="configuration-file.html#sizes-and-memory">the configuration file</a> shows values for a small container.</p>
+
+<h2 id="two-folders">Two folders</h2>
+
+<div class="scroll stack" role="group" aria-label="Table: Folder, Normal place, What is in it" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Folder</th>
+      <th scope="col" role="columnheader">Normal place</th>
+      <th scope="col" role="columnheader">What is in it</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Folder">State folder</td>
+      <td role="cell" data-label="Normal place"><code class="language-plaintext highlighter-rouge">/var/lib/sealward/state</code></td>
+      <td role="cell" data-label="What is in it">Small protected records of this node, and audit records on their way to an <a href="../glossary.html#audit-device">audit device</a></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Folder">Run folder</td>
+      <td role="cell" data-label="Normal place"><code class="language-plaintext highlighter-rouge">/run/sealward</code></td>
+      <td role="cell" data-label="What is in it">Files that matter only while the node runs</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The <strong>state folder</strong> must</p>
+
+<ul>
+  <li>be on a local disk with the file system ext4 (or ext2, ext3), XFS or Btrfs. A network drive is refused;</li>
+  <li>belong to the service account and have the mode <code class="language-plaintext highlighter-rouge">0700</code>, so that nobody else can open it;</li>
+  <li>be used by one node only;</li>
+  <li>stay when the computer restarts or the container is replaced. So a container needs a volume of its own for it that lasts.</li>
+</ul>
+
+<p>A node that lost its state folder no longer trusts the storage. It serves nothing until an active node has answered it. <strong>If it is the only node, the way back ends all tokens and closes the sign-in,</strong> and it needs the holders of the <a href="../glossary.html#recovery-share">recovery shares</a>. See <a href="new-node.html">when a node is new, or lost its state folder</a>.</p>
+
+<p>Both folders must be there before the node starts, because the service account may normally not make folders in <code class="language-plaintext highlighter-rouge">/var/lib</code> or <code class="language-plaintext highlighter-rouge">/run</code>. <a href="prepare-computer.html">Prepare the computer</a> shows the commands for the state folder.</p>
+
+<p>Most Linux systems empty <code class="language-plaintext highlighter-rouge">/run</code> when the computer starts. So the run folder must be made again before each start. The <a href="service.html">service</a> in this guide does that for you.</p>
+
+<blockquote class="warning">
+  <p><strong>Do not delete the state folder, and do not share it between nodes.</strong> It holds what this node remembers of the cluster, records of what happened on this node, and audit records that may not be delivered yet. Deleted records cannot be brought back.</p>
+</blockquote>
+
+<h2 id="storage">Storage</h2>
+
+<p>Sealward keeps its data in etcd, a separate open-source database. In these pages it is called the <a href="../glossary.html#storage">storage</a>. Sealward encrypts its data before it sends it there. You run the storage yourself; it is not part of Sealward.</p>
+
+<p>Sealward asks this of the storage:</p>
+
+<ul>
+  <li><strong>It is reached over TLS.</strong> Every address begins with <code class="language-plaintext highlighter-rouge">https://</code>. Each node proves who it is with a certificate of its own.</li>
+  <li><strong>Access control is switched on.</strong> The account of the node may read and write only names that begin with <code class="language-plaintext highlighter-rouge">rv/</code>. A node refuses to start if its account is an administrator of the storage, or if access control is off.</li>
+  <li><strong>Nodes connect to it directly.</strong> Do not put a load balancer or a proxy between a node and the storage. It could make a write that succeeded look like one that failed.</li>
+  <li><strong>It accepts requests of at least 2 MiB.</strong> <a href="prepare-storage.html">Prepare the storage</a> sets 4 MiB.</li>
+</ul>
+
+<h2 id="certificates">Certificates</h2>
+
+<p>You need two sets of files in PEM format. If you do not have them, <a href="certificates.html">make the certificates</a> yourself.</p>
+
+<p><strong>For the storage,</strong> three files:</p>
+
+<ul>
+  <li>the certificate of the authority that signed the storage’s certificate,</li>
+  <li>a certificate for the node,</li>
+  <li>the private key of that certificate.</li>
+</ul>
+
+<p>All three, also the two that are not secret, must belong to the service account, be closed to everybody else, and be no larger than 64 KiB.</p>
+
+<p><strong>For each network address at which Sealward answers,</strong> two files: a certificate and its private key.</p>
+
+<ul>
+  <li>The key is an ECDSA key on the curve P-256 or P-384, or an RSA key of at least 3072 bits.</li>
+  <li>The certificate is valid today, belongs to the key, and is not the certificate of an authority.</li>
+  <li>The file may hold up to four certificates: the one of the server first, then those that link it to the authority.</li>
+  <li>The key file belongs to the service account and is closed to everybody else.</li>
+</ul>
+
+<h2 id="network-addresses">Network addresses</h2>
+
+<p>A node needs at least two <a href="../glossary.html#listener">listeners</a>:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Purpose, Who uses it, Usual address" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Purpose</th>
+      <th scope="col" role="columnheader">Who uses it</th>
+      <th scope="col" role="columnheader">Usual address</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Purpose"><code class="language-plaintext highlighter-rouge">api</code></td>
+      <td role="cell" data-label="Who uses it">Applications and users</td>
+      <td role="cell" data-label="Usual address">Port 8200</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Purpose"><code class="language-plaintext highlighter-rouge">api</code>, a second one</td>
+      <td role="cell" data-label="Who uses it">The key holders, when they unseal the node</td>
+      <td role="cell" data-label="Usual address">Port 8210 on <code class="language-plaintext highlighter-rouge">127.0.0.1</code>, which only the computer itself can reach</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Purpose"><code class="language-plaintext highlighter-rouge">admin</code></td>
+      <td role="cell" data-label="Who uses it">The people who run Sealward</td>
+      <td role="cell" data-label="Usual address">A socket file on the computer itself, or a second port that only they can reach</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Keep the port after each <code class="language-plaintext highlighter-rouge">api</code> port free. For the ports 8200 and 8210 that is 8201 and 8211: Sealward reserves them for later use and refuses another listener there. If <code class="language-plaintext highlighter-rouge">admin</code> gets a port, use, for example, 8220.</p>
+
+<p>If the <code class="language-plaintext highlighter-rouge">admin</code> listener has a network address, the program that connects to it must know a new kind of key exchange that also resists future quantum computers (<code class="language-plaintext highlighter-rouge">X25519MLKEM768</code> or <code class="language-plaintext highlighter-rouge">SecP256r1MLKEM768</code>). Many programs do not know it yet. A socket file has no such condition.</p>
+
+<h2 id="next-steps">Next steps</h2>
+
+<p>Do these in order:</p>
+
+<ol>
+  <li><a href="prepare-computer.html">Prepare the computer</a>: the service account, the folders and the programs.</li>
+  <li><a href="certificates.html">Make the certificates</a>.</li>
+  <li><a href="prepare-storage.html">Prepare the storage</a>.</li>
+  <li>Write <a href="configuration-file.html">the configuration file</a>.</li>
+  <li><a href="service.html">Run Sealward as a service</a>.</li>
+  <li><a href="first-setup.html">Set Sealward up for the first time</a>.</li>
+  <li><a href="audit-device.html">Switch on the audit log</a>.</li>
+</ol>
+
+</main>
+</div>
+</body>
+</html>

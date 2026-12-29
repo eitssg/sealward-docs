@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Set Sealward up for the first time</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon-32.png">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-wide-dark.svg"><img src="../assets/logo-wide-light.svg" alt="Sealward" width="165" height="40"></picture></a>
+<span class="what">Documentation</span>
+</header>
+<details class="menu-small"><summary>Menu</summary><nav aria-label="Guides, small screen"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html" aria-current="page">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav></details>
+<div class="columns">
+<nav class="menu" aria-label="Guides"><ul>
+<li><a href="../index.html">Home</a></li>
+</ul>
+<p class="group">Installation guide</p>
+<ul>
+<li><a href="../install/requirements.html">What you need</a></li>
+<li><a href="../install/prepare-computer.html">Prepare the computer</a></li>
+<li><a href="../install/certificates.html">Make the certificates</a></li>
+<li><a href="../install/prepare-storage.html">Prepare the storage</a></li>
+<li><a href="../install/configuration-file.html">The configuration file</a></li>
+<li><a href="../install/service.html">Run Sealward as a service</a></li>
+<li><a href="../install/first-setup.html" aria-current="page">Set Sealward up for the first time</a></li>
+<li><a href="../install/unseal-seal.html">Unseal, seal and look at the state</a></li>
+<li><a href="../install/audit-device.html">Switch on the audit log</a></li>
+<li><a href="../install/health.html">Is the server healthy?</a></li>
+<li><a href="../install/administrator-report.html">Read the administrator report</a></li>
+<li><a href="../install/stop-restart.html">Stop and restart a node</a></li>
+<li><a href="../install/new-node.html">When a node is new, or lost its state folder (draft)</a></li>
+<li><a href="../install/new-root-token.html">Make a new root token</a></li>
+<li><a href="../install/administrators-locked.html">When no administrator can sign in</a></li>
+<li><a href="../install/replace-key-holder.html">When a key holder leaves, or a key is lost</a></li>
+<li><a href="../install/holder-ssh.html">Hand in shares from your own computer (draft)</a></li>
+<li><a href="../install/restore-storage.html">After restoring the storage from a backup</a></li>
+</ul>
+<p class="group">User guide</p>
+<ul>
+<li><a href="../user/sign-in.html">Sign in with a name and a password</a></li>
+<li><a href="../user/tokens.html">Tokens explained</a></li>
+<li><a href="../user/policies.html">Policies explained</a></li>
+<li><a href="../user/stolen-password.html">Somebody knows a password (draft)</a></li>
+</ul>
+<p class="group">Developer guide</p>
+<ul>
+<li><a href="../developer/requests.html">How requests work</a></li>
+<li><a href="../developer/errors.html">Errors and trying again</a></li>
+</ul>
+<p class="group">Look up</p>
+<ul>
+<li><a href="../glossary.html">Glossary</a></li>
+<li><a href="../release-notes.html">Release notes (draft)</a></li>
+<li><a href="../licences.html">Licences</a></li>
+</ul>
+</nav>
+<main><h1 id="set-sealward-up-for-the-first-time">Set Sealward up for the first time</h1>
+
+<blockquote class="warning">
+  <p><strong>Draft.</strong> The commands on this page are built, but nobody has followed the page from beginning to end yet. There is no release so far, so use test data only.</p>
+</blockquote>
+
+<p>The first setup makes the keys of a new <a href="../glossary.html#cluster">cluster</a> and hands them to people. It is done once, on one <a href="../glossary.html#node">node</a>. Afterwards that node is unlocked and ready.</p>
+
+<p>No single person gets the whole key. Several people each get one piece, called a <a href="../glossary.html#share">share</a>, and Sealward locks each piece so that only that person’s own private key can open it.</p>
+
+<blockquote class="warning">
+  <p><strong>The answer of the first setup comes only once.</strong> If the people lose too many of their files or private keys, nobody can open the data again: not you, and not the makers of Sealward. So take the time for every check on this page.</p>
+</blockquote>
+
+<h2 id="choose-the-people">Choose the people</h2>
+
+<p>There are three kinds of shares and one token to hand out:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Name in the tool, What it is for, Who gets it" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Name in the tool</th>
+      <th scope="col" role="columnheader">What it is for</th>
+      <th scope="col" role="columnheader">Who gets it</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Name in the tool"><code class="language-plaintext highlighter-rouge">unseal-share</code></td>
+      <td role="cell" data-label="What it is for"><a href="../glossary.html#unseal">Unseal</a> a node after each start</td>
+      <td role="cell" data-label="Who gets it">1 to 5 people</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name in the tool"><code class="language-plaintext highlighter-rouge">recovery-share</code></td>
+      <td role="cell" data-label="What it is for">Agree to an emergency step, such as <a href="new-root-token.html">a new root token</a>. See <a href="../glossary.html#recovery-share">recovery share</a>.</td>
+      <td role="cell" data-label="Who gets it">1 to 5 people</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name in the tool"><code class="language-plaintext highlighter-rouge">escrow-share</code></td>
+      <td role="cell" data-label="What it is for">Open the <a href="../glossary.html#escrow-package">escrow package</a></td>
+      <td role="cell" data-label="Who gets it">1 to 5 people</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Name in the tool"><code class="language-plaintext highlighter-rouge">root-token</code></td>
+      <td role="cell" data-label="What it is for">The first <a href="../glossary.html#root-token">root token</a></td>
+      <td role="cell" data-label="Who gets it">1 person, who may also be one of the others</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>In each group, more than half of the people are needed together. The number of people in the group also says how many lost keys are too many:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: People in the group, Needed together, Too many keys lost" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">People in the group</th>
+      <th scope="col" role="columnheader">Needed together</th>
+      <th scope="col" role="columnheader">Too many keys lost</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="People in the group">1</td>
+      <td role="cell" data-label="Needed together">1</td>
+      <td role="cell" data-label="Too many keys lost">1</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="People in the group">2</td>
+      <td role="cell" data-label="Needed together">2</td>
+      <td role="cell" data-label="Too many keys lost">1</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="People in the group">3</td>
+      <td role="cell" data-label="Needed together">2</td>
+      <td role="cell" data-label="Too many keys lost">2</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="People in the group">4</td>
+      <td role="cell" data-label="Needed together">3</td>
+      <td role="cell" data-label="Too many keys lost">2</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="People in the group">5</td>
+      <td role="cell" data-label="Needed together">3</td>
+      <td role="cell" data-label="Too many keys lost">3</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><strong>In the unseal group, “too many keys lost” means that all data is lost.</strong> Look at the row with four people: it bears no more losses than three.</p>
+
+<blockquote class="warning">
+  <p><strong>Choose at least three people for the unseal shares.</strong> With one or two people, one lost private key is enough to lose all data, because with two people both are needed every time.</p>
+</blockquote>
+
+<blockquote class="warning">
+  <p><strong>Know this before you choose.</strong> This version cannot replace the unseal key of a person, and there is no built-in way to move the data to another cluster. So:</p>
+
+  <ul>
+    <li>Everybody makes a second copy of their private key at the beginning, and keeps it in another safe place.</li>
+    <li>Do not put data into Sealward that you cannot make again.</li>
+    <li>Fewer lost or stolen keys than are needed together do not open anything by themselves.</li>
+    <li>If enough keys to unseal may be stolen, treat all secrets as known. Then you need a new cluster with <strong>new</strong> secrets, not the old ones.</li>
+  </ul>
+
+  <p>Only recovery shares can go to somebody else today. See <a href="replace-key-holder.html">when a key holder leaves, or a key is lost</a>.</p>
+</blockquote>
+
+<h3 id="how-many-people-do-you-have">How many people do you have?</h3>
+
+<div class="scroll stack" role="group" aria-label="Table: Your team, What we recommend, What you must accept" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Your team</th>
+      <th scope="col" role="columnheader">What we recommend</th>
+      <th scope="col" role="columnheader">What you must accept</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Your team">1 person</td>
+      <td role="cell" data-label="What we recommend">Ask two people outside whom you trust, and share the keys 2 of 3.</td>
+      <td role="cell" data-label="What you must accept">You need one of them after every start of a node. The two of them together can do everything without you. If two keys are lost, the data is lost.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Your team">2 people</td>
+      <td role="cell" data-label="What we recommend">Share the keys 2 of 3. The third key goes to somebody outside whom you trust, for example your lawyer or accountant.</td>
+      <td role="cell" data-label="What you must accept">This person and one of you together can do everything. If two keys are lost, the data is lost.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Your team">3 people</td>
+      <td role="cell" data-label="What we recommend">The same three people hold all keys, 2 of 3.</td>
+      <td role="cell" data-label="What you must accept">Any two can do everything. If two keys are lost, the data is lost.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Your team">4 people</td>
+      <td role="cell" data-label="What we recommend">The same four people hold all keys, 3 of 4.</td>
+      <td role="cell" data-label="What you must accept">Any three can do everything. If two keys are lost, the data is lost.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Your team">5 people</td>
+      <td role="cell" data-label="What we recommend">The same five people hold all keys, 3 of 5. Do not split them into small groups.</td>
+      <td role="cell" data-label="What you must accept">Any three can do everything. If three keys are lost, the data is lost.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Your team">10 people or more</td>
+      <td role="cell" data-label="What we recommend">Different people for each group, for example 2 of 3 in each, and an administrator who holds no share.</td>
+      <td role="cell" data-label="What you must accept">If two of three unseal keys are lost, the data is lost, as in a team of three. There are more people to find and to keep up to date.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>For all rows but the last, read <a href="#the-same-people-for-everything">the same people for everything</a> before you begin. The steps on this page show the last row.</p>
+
+<h3 id="what-enough-people-of-one-group-can-do">What enough people of one group can do</h3>
+
+<p>Enough people of any one group can reach all data, if they also have what stands in the second column. So choose people whom you trust with everything, in every group.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Enough people of this group, And also, Can" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Enough people of this group</th>
+      <th scope="col" role="columnheader">And also</th>
+      <th scope="col" role="columnheader">Can</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Enough people of this group">Unseal</td>
+      <td role="cell" data-label="And also">The node, or a copy of the storage</td>
+      <td role="cell" data-label="Can">Read all data</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Enough people of this group">Recovery</td>
+      <td role="cell" data-label="And also">An unsealed active node, and its administrator</td>
+      <td role="cell" data-label="Can">Make a root token, and with it read all data. The audit log shows it.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Enough people of this group">Escrow</td>
+      <td role="cell" data-label="And also">The escrow package and a copy of the storage</td>
+      <td role="cell" data-label="Can">Read all data, with a tool of their own</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h3 id="do-not-depend-on-one-person-alone">Do not depend on one person alone</h3>
+
+<p>Nobody can know beforehand what a person will do. People make mistakes, come under pressure, or change their minds. So arrange the tasks in such a way that one person’s mistake or bad intent is not enough to do great harm. Where your team is too small for that, know the risk.</p>
+
+<p>Also with a good arrangement, two things still rest on one person in this version:</p>
+
+<ul>
+  <li><strong>Whoever controls the server computer</strong> can read the shares that pass through it. With enough of them, this person can read all data.</li>
+  <li><strong>One security administrator alone</strong> can lock accounts or seal the server, and so stop the work of others. This person cannot read secrets that way, and cannot give anybody a role.</li>
+</ul>
+
+<p>This helps:</p>
+
+<ul>
+  <li>Give few people <code class="language-plaintext highlighter-rouge">sudo</code> rights on the server computer, and none of them a share.</li>
+  <li>Key holders open their share on their own computer, and never unseal a node that they suspect: see <a href="unseal-seal.html#before-you-give-your-share">before you give your share</a>.</li>
+  <li>Let somebody other than the administrator of the server look at the <a href="administrator-report.html">administrator report</a> too, every month.</li>
+</ul>
+
+<h3 id="if-keys-are-lost">If keys are lost</h3>
+
+<p><strong>If too many unseal keys are lost, the data is lost:</strong> 2 of 3, 2 of 4, or 3 of 5. Unseal shares cannot be replaced in this version, and nothing else opens the data:</p>
+
+<ul>
+  <li>Recovery shares cannot unseal a node.</li>
+  <li>Keep the escrow package; this version cannot open it for a node with key holders yet.</li>
+</ul>
+
+<p>Already the first lost key needs an answer: see <a href="unseal-seal.html#if-a-private-key-is-lost">if a private key is lost</a>. A stolen key is another danger: see <a href="unseal-seal.html#if-a-private-key-is-stolen">if a private key is stolen</a>.</p>
+
+<h3 id="the-names-on-this-page">The names on this page</h3>
+
+<p>The steps use three groups of three, and an administrator who holds no share, so ten people:</p>
+
+<ul>
+  <li>unseal: Ben, Chi and Jana</li>
+  <li>recovery: Dana, Eli and Fay</li>
+  <li>escrow: Gus, Hana and Ivo</li>
+  <li>root token: Amina. She is also the administrator of the node, with full <code class="language-plaintext highlighter-rouge">sudo</code> rights, and does the setup.</li>
+</ul>
+
+<p><strong>Whoever administers the server holds no share.</strong> So Amina is in none of the three groups. She has the root token, and during its hour she can do everything alone. If you have enough people, give the root token to somebody else.</p>
+
+<p>Amina and Ben also become the two <a href="../glossary.html#security-administrator">security administrators</a>. Ben holds an unseal share, and neither of them holds a recovery share.</p>
+
+<p>Most larger organisations forbid by policy that an administrator holds a share. If yours does, follow the policy. Sealward knows keys, not people, so with separate groups it cannot notice this: your organisation must check it itself.</p>
+
+<p>There is one exception: a team of up to five people that chooses <a href="#the-same-people-for-everything">the same people for everything</a>. It is never allowed with the <a href="../glossary.html#profile">profile</a> <code class="language-plaintext highlighter-rouge">fips</code>. Know what you accept: whoever controls the server can read the shares that are entered there, and with a share of their own needs one less from the others.</p>
+
+<p>The other people need no <code class="language-plaintext highlighter-rouge">sudo</code> rights on the node. Do not give them any.</p>
+
+<h2 id="what-you-need">What you need</h2>
+
+<ul>
+  <li>A node that <a href="service.html">runs</a> and is not set up yet: its <a href="health.html">health</a> is 501.</li>
+  <li>The <code class="language-plaintext highlighter-rouge">unix</code> listener for <code class="language-plaintext highlighter-rouge">admin</code> and the second <code class="language-plaintext highlighter-rouge">api</code> listener on <code class="language-plaintext highlighter-rouge">127.0.0.1:8210</code>, both from the <a href="configuration-file.html#a-small-file-to-start-from">small file to start from</a>.</li>
+  <li>For every unseal person: a login on the node that can only give a share. See <a href="unseal-seal.html#make-a-login-for-each-key-holder">make a login for each key holder</a>. Make and try it before you begin; until the setup is done, the try answers <code class="language-plaintext highlighter-rouge">This server is not set up yet, so there is nothing to unlock.</code></li>
+  <li>For every person: the program <code class="language-plaintext highlighter-rouge">sealward</code> on a computer of their own, <a href="requirements.html#linux-and-a-user-account">for now with Linux</a>, and a safe place for one private key, with a second copy somewhere else.</li>
+  <li>A way to talk to each person that is not e-mail: the same room, or a telephone call to a number that you know.</li>
+  <li><strong>Two people who will be <a href="../glossary.html#security-administrator">security administrators</a>,</strong> here Amina and Ben. Each chooses a password of at least 15 characters beforehand and keeps it in a password manager. Whoever does not sit at their own computer in step 11, here Ben, needs two: the first one is only for the start.
+    <ul>
+      <li>They may hold unseal or escrow shares too. Recovery shares are better with other people, because enough of those can make a root token and appoint administrators.</li>
+      <li>If your team is too small for that, choose the people so that the security administrators alone are not enough to make a root token. If even that is not possible, know that these people together can do everything.</li>
+      <li>This is about the role in Sealward. <strong>Whoever administers the server computer itself should hold no share at all.</strong></li>
+    </ul>
+  </li>
+  <li>The network address of the computer from which each of them will sign in, for example <code class="language-plaintext highlighter-rouge">192.0.2.25</code>.</li>
+  <li>The <a href="certificates.html#which-file-goes-where"><code class="language-plaintext highlighter-rouge">ca.pem</code> for users</a> on the computers of these two people. Amina also needs the programs <code class="language-plaintext highlighter-rouge">curl</code> and <code class="language-plaintext highlighter-rouge">jq</code>, for steps 10 and 13.</li>
+  <li><strong>One hour in which the unseal people, Amina and Ben all have time.</strong> The first root token ends one hour after step 4, and steps 5 to 15 need this hour. Read them all before you begin. If the hour is not enough, see <a href="#when-the-hour-is-over">when the hour is over</a>.</li>
+</ul>
+
+<h2 id="steps">Steps</h2>
+
+<h3 id="1-everybody-makes-a-key">1. Everybody makes a key</h3>
+
+<p>Each person does this on their own computer, in a new folder in their own home folder. <strong>The disk of this computer should be encrypted.</strong> If you do not know whether it is, ask the person who looks after it. Write your own name in place of <code class="language-plaintext highlighter-rouge">amina</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>mkdir -m 0700 ~/sealward-keys
+cd ~/sealward-keys
+sealward custodian key generate --out amina-key.pem --public-out amina.json
+</code></pre></div></div>
+
+<p>This makes two files:</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">amina-key.pem</code> is the private key.</strong> Only this person may ever have it. <strong>The file is not encrypted: whoever copies it has the key.</strong> So keep it only in this folder on an encrypted disk, or in a password manager. It cannot be made again, so keep a second copy in another safe place, for example in a password manager. Never send it to anybody.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">amina.json</code> is the public key.</strong> It is not secret. Its name, without the ending, becomes the name of the person in the setup. Use letters, digits, <code class="language-plaintext highlighter-rouge">-</code> and <code class="language-plaintext highlighter-rouge">_</code> only.</li>
+</ul>
+
+<p><strong>The tool refuses to write the key where others could read it.</strong> This can happen in a shared folder, or on a stick that cannot store who may read a file. It then says <code class="language-plaintext highlighter-rouge">The place of this file does not keep it private</code>, and leaves no key there. Make the key in your home folder, as shown.</p>
+
+<p>If you want to keep the second copy on a stick, encrypt the stick, and make sure that the copy is good: copy it back into your home folder under another name, close it with <code class="language-plaintext highlighter-rouge">chmod 600</code>, and compare its fingerprint as shown below. The tool may refuse to read a key directly from a stick.</p>
+
+<p>The tool also shows a fingerprint: 96 digits and letters in blocks of four. Each person keeps it at hand for step 4. To see it again:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward custodian key show --key-file amina-key.pem
+</code></pre></div></div>
+
+<p>Each person sends their public key file to the administrator, who does the setup.</p>
+
+<h3 id="2-put-the-public-keys-on-the-node">2. Put the public keys on the node</h3>
+
+<p>On the node, as its administrator, in the folder with the ten files:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo install -d -m 0700 -o sealward -g sealward /var/lib/sealward/public-keys
+sudo install -m 0600 -o sealward -g sealward \
+  amina.json ben.json chi.json dana.json eli.json fay.json \
+  gus.json hana.json ivo.json jana.json /var/lib/sealward/public-keys/
+</code></pre></div></div>
+
+<p>The setup runs as the <a href="requirements.html#linux-and-a-user-account">service account</a>, so that account must be able to read the files.</p>
+
+<h3 id="3-try-it-without-doing-it">3. Try it without doing it</h3>
+
+<p>This command only shows who would get what. It sends nothing. Do not leave out <code class="language-plaintext highlighter-rouge">--dry-run</code> yet.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward init --dry-run \
+  --address unix:///run/sealward/admin.sock \
+  --out-dir /var/lib/sealward/setup \
+  --holder /var/lib/sealward/public-keys/ben.json \
+  --holder /var/lib/sealward/public-keys/chi.json \
+  --holder /var/lib/sealward/public-keys/jana.json \
+  --recovery-holder /var/lib/sealward/public-keys/dana.json \
+  --recovery-holder /var/lib/sealward/public-keys/eli.json \
+  --recovery-holder /var/lib/sealward/public-keys/fay.json \
+  --escrow-holder /var/lib/sealward/public-keys/gus.json \
+  --escrow-holder /var/lib/sealward/public-keys/hana.json \
+  --escrow-holder /var/lib/sealward/public-keys/ivo.json \
+  --root-token-holder /var/lib/sealward/public-keys/amina.json
+</code></pre></div></div>
+
+<p>The answer begins with <code class="language-plaintext highlighter-rouge">Dry run: would set up the server</code> and has one line for each person, for example <code class="language-plaintext highlighter-rouge">ben: unseal-share</code>. For Amina, only <code class="language-plaintext highlighter-rouge">root-token</code> may stand there. It ends with <code class="language-plaintext highlighter-rouge">Nothing was sent and no folder was made.</code></p>
+
+<p>If something is missing or does not fit, the tool says what. Correct it and try again.</p>
+
+<h3 id="4-do-the-setup">4. Do the setup</h3>
+
+<p>Run the same command again <strong>without <code class="language-plaintext highlighter-rouge">--dry-run</code></strong>. The tool shows each person with what they get and with their fingerprint. Then it asks:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Did each holder read you this fingerprint in person or by phone? [y/N]
+</code></pre></div></div>
+
+<p>Now let every person read their fingerprint to you, and compare all of it.</p>
+
+<blockquote class="warning">
+  <p><strong>Answer <code class="language-plaintext highlighter-rouge">y</code> only when every fingerprint is right.</strong> If somebody exchanged a file on its way to you, that person would get a share or the root token, and only this comparison shows it.</p>
+</blockquote>
+
+<p>After <code class="language-plaintext highlighter-rouge">y</code> the setup begins. <strong>Do not close the window, and do not switch the computer off, until the tool has finished.</strong> The program holds the only copy of the answer until it is written to the disk.</p>
+
+<p>When it worked, the tool says <code class="language-plaintext highlighter-rouge">Success! the server is set up.</code>, how many people are needed, and which files it made in the new folder <code class="language-plaintext highlighter-rouge">/var/lib/sealward/setup</code>:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: File, What it is" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">File</th>
+      <th scope="col" role="columnheader">What it is</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="File"><code class="language-plaintext highlighter-rouge">amina.sealward.json</code> and one more for each person</td>
+      <td role="cell" data-label="What it is">What this person got. It opens only with the private key of this person.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="File"><code class="language-plaintext highlighter-rouge">escrow-package.b64</code></td>
+      <td role="cell" data-label="What it is">The <a href="../glossary.html#escrow-package">escrow package</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="File"><code class="language-plaintext highlighter-rouge">answer.json</code></td>
+      <td role="cell" data-label="What it is">The whole answer as it came. You delete it in step 7.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The tool also prints a list of what to do next. The steps below follow that list.</p>
+
+<h3 id="5-give-everybody-their-file">5. Give everybody their file</h3>
+
+<p>Make copies that belong to you, so that you can send them:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>mkdir -m 0700 ~/setup-copies
+sudo install -m 0600 -o "$(id -un)" \
+  /var/lib/sealward/setup/amina.sealward.json ~/setup-copies/
+</code></pre></div></div>
+
+<p>Do the second command for each person, and once for <code class="language-plaintext highlighter-rouge">escrow-package.b64</code>. Then send each person their own file. Others cannot read what is in it, but a person who loses it cannot take part any more. So everybody keeps two copies, not both in the same place as the private key.</p>
+
+<blockquote class="warning">
+  <p><strong>Never save these files over files of the same name from another cluster,</strong> for example a test system. The names are the same in every setup: <code class="language-plaintext highlighter-rouge">amina.sealward.json</code>, <code class="language-plaintext highlighter-rouge">escrow-package.b64</code>. Keep the files of each cluster in a folder of its own.</p>
+</blockquote>
+
+<p>If <code class="language-plaintext highlighter-rouge">mkdir</code> says that the folder exists, copies of an earlier setup may be in it. Then use another folder name in all commands.</p>
+
+<p>Keep the escrow package in at least two safe places that are not on this node. This version cannot open it for a node with key holders yet, so do not count on it. But it is made only now, and a later version may need it.</p>
+
+<h3 id="6-everybody-checks">6. Everybody checks</h3>
+
+<p><strong>Do this before anybody uses Sealward, so before step 8.</strong> Now a mistake costs only a new beginning, because an unused setup can be <a href="#take-back-a-setup-that-nobody-has-used">taken back</a>. Later it can cost all data.</p>
+
+<p>Each person runs this on their own computer, here Ben:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward custodian open --check \
+  --holder-file ben.sealward.json --key-file ben-key.pem
+</code></pre></div></div>
+
+<p>The tool tries to open everything in the file and shows none of it. For each thing there must be a line like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Opens with your key: unseal-share (1 of 3)
+</code></pre></div></div>
+
+<p>Go on only when <strong>all</strong> people have told you that this worked. If it does not work for one of them, look for the right private key first; see <a href="#if-it-does-not-work">below</a>.</p>
+
+<h3 id="7-delete-what-is-no-longer-needed">7. Delete what is no longer needed</h3>
+
+<p>When everybody has their file, the escrow package is in its safe places, and every check went well, delete the whole answer and your copies:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo rm /var/lib/sealward/setup/answer.json
+rm -r ~/setup-copies
+</code></pre></div></div>
+
+<p>The other files in the folder <code class="language-plaintext highlighter-rouge">setup</code> can stay as a reserve. They open only with the private keys, which must never stay on the node. But they show who holds what, so leave the folder closed.</p>
+
+<h3 id="8-try-to-lock-and-unlock">8. Try to lock and unlock</h3>
+
+<p>Find out now, and not in an emergency, whether your people can unlock the node. Amina signs in to the node with her own login, and brings her private key and her file on an encrypted stick. In the folder with both files:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -v
+sealward custodian open --item root-token \
+  --holder-file amina.sealward.json --key-stdin \
+  --to-pipe &lt; amina-key.pem |
+sudo -u sealward sealward seal --token-stdin \
+  --address unix:///run/sealward/admin.sock
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">sudo -v</code> asks for her password first, so that this does not happen in the middle. Then the tool asks <code class="language-plaintext highlighter-rouge">Applications on this node stop getting secrets. Lock it? [y/N]</code>. Answer <code class="language-plaintext highlighter-rouge">y</code> if this is the node that you have just set up, and if the unseal people are ready to unlock it. The token goes straight from one command into the other and is never seen.</p>
+
+<p>The answer must be <code class="language-plaintext highlighter-rouge">Success! the server is sealed.</code> Amina takes her stick away again. Her private key passed through the memory of the node, so do this only on a node that you have just set up yourself.</p>
+
+<p>Then two of the three unseal people unlock the node, each from their own computer, as described on the page <a href="unseal-seal.html#unseal-a-node">unseal, seal and look at the state</a>. In the end the tool must say <code class="language-plaintext highlighter-rouge">Success! The server is unlocked.</code></p>
+
+<p>If you have more nodes, start and unseal them now as well. <strong>Do not run <code class="language-plaintext highlighter-rouge">sealward init</code> on them.</strong> They belong to the same cluster and use the same shares.</p>
+
+<blockquote class="warning">
+  <p><strong>Keep the first node running and unsealed until every new node answers 429 for its <a href="health.html">health</a>.</strong> A new node does not trust the storage by itself: it serves nothing until the active node has answered it. This normally takes some seconds. If you stop the first node earlier, the new nodes only wait, and lock themselves after 10 minutes. See <a href="new-node.html">when a node is new</a>.</p>
+</blockquote>
+
+<h2 id="check">Check</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward status --address unix:///run/sealward/admin.sock
+</code></pre></div></div>
+
+<p>The first line must be <code class="language-plaintext highlighter-rouge">The server is ready. This node is the active one.</code></p>
+
+<h2 id="finish-the-setup-within-the-hour">Finish the setup within the hour</h2>
+
+<p>The root token of the first setup can do nearly everything, and nobody should keep it. So before it ends, give two people an account of their own, and then finish the setup. Finishing ends the root token.</p>
+
+<blockquote class="warning">
+  <p><strong>Without a security administrator and without enough recovery shares there is no way back.</strong> Then nobody can ever make an administrator or a root token again. So do not stop before step 15, and keep the recovery shares safe also afterwards.</p>
+</blockquote>
+
+<h3 id="9-put-the-root-token-into-a-file">9. Put the root token into a file</h3>
+
+<p>Amina does this on the Linux computer on which she works. The variable <code class="language-plaintext highlighter-rouge">XDG_RUNTIME_DIR</code> names a folder that is only in memory and only hers. In the folder with her two files and <code class="language-plaintext highlighter-rouge">ca.pem</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>echo "$XDG_RUNTIME_DIR"
+cp ca.pem "$XDG_RUNTIME_DIR/"
+sealward custodian open --item root-token \
+  --holder-file amina.sealward.json --key-file amina-key.pem \
+  --out "${XDG_RUNTIME_DIR:?}/root-token"
+cd "$XDG_RUNTIME_DIR"
+install -m 0600 /dev/null token-header.txt
+sed 's/^/X-Vault-Token: /' root-token &gt; token-header.txt
+</code></pre></div></div>
+
+<p>The first command must show a folder, for example <code class="language-plaintext highlighter-rouge">/run/user/1000</code>. If it shows an empty line, stop, and sign in directly instead of with <code class="language-plaintext highlighter-rouge">su</code>. The token does not appear on the screen. The program <code class="language-plaintext highlighter-rouge">sealward</code> reads it from <code class="language-plaintext highlighter-rouge">root-token</code>, and <code class="language-plaintext highlighter-rouge">curl</code> reads it from <code class="language-plaintext highlighter-rouge">token-header.txt</code>.</p>
+
+<p>Amina does all further steps with the root token in this terminal.</p>
+
+<h3 id="10-switch-on-the-audit-log">10. Switch on the audit log</h3>
+
+<p><a href="audit-device.html">Switch on the audit log</a>, in the same terminal. Leave out its steps 2 and 6: the token file is already there, and you still need it. Until the audit log is on, Sealward refuses nearly every request with a token, and it makes no administrator.</p>
+
+<h3 id="11-make-an-account-for-each-security-administrator">11. Make an account for each security administrator</h3>
+
+<p>A <a href="../glossary.html#security-administrator">security administrator</a> can lock accounts, end tokens, seal the server and read the <a href="administrator-report.html">administrator report</a>, but cannot read secrets. <strong>Make two, for two different people.</strong> If one of them is ill, leaves, or loses the password, the other one can still act.</p>
+
+<p>First the account for Amina, with the address of her computer in place of <code class="language-plaintext highlighter-rouge">192.0.2.25</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward admin create --role security-admin --name amina \
+  --allowed-address 192.0.2.25 --token-file root-token \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div></div>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">--name</code></strong> is the name with which this person signs in.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">--allowed-address</code></strong> says from which computers this person can sign in. It is one address, or a range: <code class="language-plaintext highlighter-rouge">192.0.2.0/24</code> is every address that begins with <code class="language-plaintext highlighter-rouge">192.0.2.</code>. Take the smallest range that fits. For more than one address, write the option again. If this person comes through a proxy or a load balancer, the node may see its address instead.</li>
+</ul>
+
+<p>The tool shows the new account, with the first and the last address from which it can sign in. If signing in with a name and a password is not switched on yet, it says that it switches it on. Then it asks:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Make this account? [y/N]
+</code></pre></div></div>
+
+<blockquote class="warning">
+  <p><strong>Check the address before you answer <code class="language-plaintext highlighter-rouge">y</code>.</strong> With a wrong one the person cannot sign in, and after the hour only a <a href="new-root-token.html">new root token</a> can correct it.</p>
+</blockquote>
+
+<p><strong>The first time, the tool now waits some seconds.</strong> The server needs this time after signing in was switched on. The tool says so, and it tries by itself. After you have typed the password, it may try again to store the account, for up to 20 seconds. Do not stop the tool.</p>
+
+<p>Then the new person types the password twice, while nobody else looks. It is not shown. It has at least 15 characters. Common passwords, simple rows such as <code class="language-plaintext highlighter-rouge">1234...</code>, and a name with some digits are refused. The tool then asks for another one, three times at most, also when it says <code class="language-plaintext highlighter-rouge">The two passwords are not the same.</code></p>
+
+<blockquote class="warning">
+  <p><strong>If you paste the password, copy only the password itself,</strong> not a second line with it. The tool throws the rest of a pasted text away, but what arrives after the tool has ended goes to the shell, which may show it or run it as a command.</p>
+</blockquote>
+
+<p>At the end the tool says <code class="language-plaintext highlighter-rouge">The account amina is made:</code> with the role and the addresses, and shows the commands for step 12. They hold the right name, your <code class="language-plaintext highlighter-rouge">--address</code>, and <code class="language-plaintext highlighter-rouge">--sign-in-path</code> if you gave one. The place of <code class="language-plaintext highlighter-rouge">ca.pem</code> in them is the place on <strong>this</strong> computer, so on another computer use the commands of step 12 on this page. If it says anything else, see <a href="#if-an-account-is-refused">if an account is refused</a>.</p>
+
+<p>Now do the same for the second person, with <code class="language-plaintext highlighter-rouge">--name ben</code> and the address of <strong>Ben’s</strong> computer. Ben comes to Amina’s computer and types his first password himself.</p>
+
+<p><strong>Did you make a mistake?</strong> The command never changes an account that exists. As long as nobody uses the account, delete it with the root token, and make it again. Here for the name <code class="language-plaintext highlighter-rouge">ben</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>curl --cacert ca.pem -i -H @token-header.txt --request DELETE \
+  https://sealward.example.com:8200/v1/auth/userpass/users/ben
+</code></pre></div></div>
+
+<p>The code must be 200 or 204.</p>
+
+<h3 id="12-each-of-them-changes-the-password-and-signs-in-once">12. Each of them changes the password and signs in once</h3>
+
+<blockquote class="warning">
+  <p><strong>Keep this order: change the password, sign in, and only then finish the setup.</strong> A new password counts as not tried, and the setup needs one that was tried.</p>
+</blockquote>
+
+<p>Each person does this <strong>on their own computer,</strong> in the folder with <code class="language-plaintext highlighter-rouge">ca.pem</code>. If you gave <code class="language-plaintext highlighter-rouge">--sign-in-path</code> in step 11, add it with the same name to both commands below.</p>
+
+<ol>
+  <li>
+    <p><strong>Change the password.</strong> Ben typed his first one on Amina’s computer, and whoever controls that computer could know it, and could then act as two people. Here for Ben:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward change-password --name ben \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div>    </div>
+
+    <p>Type the first password once, and the new one twice. The tool must say <code class="language-plaintext highlighter-rouge">The password of ben is changed.</code></p>
+
+    <p>Whoever typed the password on their own computer in step 11, as Amina did, may leave this out.</p>
+  </li>
+  <li>
+    <p><strong>Sign in once with the new password.</strong> This proves that the password and the address are right. The command signs you out again by itself:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward login --name ben \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div>    </div>
+
+    <p>The tool must say <code class="language-plaintext highlighter-rouge">Your name and password work. You are signed out again. To stay signed in, add --out FILE.</code> You do not need to stay signed in now.</p>
+  </li>
+</ol>
+
+<blockquote class="warning">
+  <p><strong>If the first password does not work, tell Amina at once.</strong> Somebody else may have used it. If it was only a typing error or a wrong address, Amina deletes the account and makes it again, as in step 11.</p>
+</blockquote>
+
+<p>After five wrong tries a name is paused for 15 minutes, so do not go on trying. See <a href="../user/sign-in.html#if-you-cannot-sign-in">if you cannot sign in</a>.</p>
+
+<h3 id="13-do-what-else-needs-the-root-token">13. Do what else needs the root token</h3>
+
+<p>Do now what only a root token can do. Later, the holders of recovery shares must come together for it:</p>
+
+<ul>
+  <li>Make other accounts with a <a href="administrator-report.html#the-built-in-roles">built-in role</a>. For an administrator (<code class="language-plaintext highlighter-rouge">--role admin</code>) and an auditor (<code class="language-plaintext highlighter-rouge">--role auditor</code>), do steps 11 and 12. For an application owner, see <a href="#an-account-for-an-application-owner">below</a>.</li>
+  <li>Make the <a href="../user/policies.html">policies</a> and <a href="../user/tokens.html">tokens</a> that you need.</li>
+</ul>
+
+<blockquote class="warning">
+  <p><strong>With the root token, every token ends that you made from it.</strong> If a token must go on, make it with <code class="language-plaintext highlighter-rouge">"no_parent": true</code>: see <a href="../user/tokens.html#make-a-token-for-a-task">make a token for a task</a>. <strong>Such a token lives on after the setup.</strong> Nothing ends it before its time but you. So give it a short life, and write down its accessor and what it is for.</p>
+</blockquote>
+
+<h4 id="an-account-for-an-application-owner">An account for an application owner</h4>
+
+<p>The program <code class="language-plaintext highlighter-rouge">sealward</code> has no command for this role yet. An application owner can pass on only what the own policies allow. So first <a href="../user/policies.html#write-a-policy">write the policies</a> that this person needs, and name them beside the role.</p>
+
+<blockquote class="warning">
+  <p><strong>Check first that the name is new.</strong> This request changes an account that already exists, and gives it the new password.</p>
+</blockquote>
+
+<p>The person types the password, while nobody else looks. Run this line <strong>alone;</strong> together with the next command, the shell would take that command for the password. It needs the shell <code class="language-plaintext highlighter-rouge">bash</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>IFS= read -rsp 'Password: ' pw; echo
+</code></pre></div></div>
+
+<p>Then send it, with the name of the person in place of <code class="language-plaintext highlighter-rouge">NAME</code>, the policy in place of <code class="language-plaintext highlighter-rouge">report-reader</code>, and the right address:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>printf '%s' "$pw" |
+  jq -Rs '{password: .,
+    token_policies: ["sealward-app-owner", "report-reader"],
+    token_bound_cidrs: ["192.0.2.25/32"]}' |
+  curl --cacert ca.pem -i -H @token-header.txt --data @- \
+  https://sealward.example.com:8200/v1/auth/userpass/users/NAME
+unset pw
+</code></pre></div></div>
+
+<p>The code must be 204. After it, the person does step 12.</p>
+
+<h3 id="14-see-what-is-missing">14. See what is missing</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward setup status --token-file root-token \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div></div>
+
+<p>This changes nothing. Use the address of your applications, not the one for the <code class="language-plaintext highlighter-rouge">admin</code> listener. If all is ready, the answer looks like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>The first setup is open. Minutes left: 21.
+Security administrators: 2.
+Of these not locked: 2. Not locked and signed in once: 2.
+Root tokens that work now: 1.
+Next: finish the setup with sealward setup finish. This ends the root token.
+</code></pre></div></div>
+
+<p>If something is missing, the line that begins with <code class="language-plaintext highlighter-rouge">Next:</code> says what to do. If one of the two people has not signed in yet, it names this person and shows the commands of step 12. <strong>Wait for this person before you finish.</strong> Otherwise you learn too late that a password or an address is wrong.</p>
+
+<h3 id="15-finish-the-setup">15. Finish the setup</h3>
+
+<blockquote class="warning">
+  <p><strong>This ends the root token at once and cannot be undone.</strong> Make sure that both people have signed in, and that step 13 is done.</p>
+</blockquote>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward setup finish --token-file root-token \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div></div>
+
+<p>The tool first shows who has signed in, and then asks:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>Security administrators: 2. Not locked: 2. Of these signed in once: 2.
+This ends the root token of the first setup at once and cannot be undone. Finish the setup? [y/N]
+</code></pre></div></div>
+
+<p>If a line says that somebody has not signed in yet, press Enter. The tool then says <code class="language-plaintext highlighter-rouge">Cancelled: nothing was sent.</code> Let this person do step 12 first.</p>
+
+<p>After <code class="language-plaintext highlighter-rouge">y</code> the tool must say:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>The first setup is finished. The first root token has ended.
+</code></pre></div></div>
+
+<p>If something is missing, nothing is changed, and the tool says what. See <a href="#if-the-setup-cannot-be-finished">if the setup cannot be finished</a>.</p>
+
+<p>Now delete the files with the root token:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>rm root-token token-header.txt
+</code></pre></div></div>
+
+<p>Then read the <a href="administrator-report.html">administrator report</a> with your own account, here Amina:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward admin report --name amina \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div></div>
+
+<p>It must begin with <code class="language-plaintext highlighter-rouge">This report found nothing that needs action.</code> If it names something, it also says what to do. Everybody whose first password was typed on another person’s computer must have changed it by now, as in step 12. This holds for the accounts from step 13 too.</p>
+
+<h3 id="if-there-is-only-one-person">If there is only one person</h3>
+
+<p>If you are really alone, make one account in step 11 and add <code class="language-plaintext highlighter-rouge">--one-administrator</code> in step 15:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward setup finish --one-administrator --token-file root-token \
+  --address https://sealward.example.com:8200 --ca-file ca.pem
+</code></pre></div></div>
+
+<blockquote class="warning">
+  <p><strong>Know what you accept.</strong> Only one person can then lock an account or end a stolen token.</p>
+
+  <ul>
+    <li>If you lose the password, or if a thief uses your account, only the holders of the recovery shares can help. They must <a href="new-root-token.html">make a root token</a>.</li>
+    <li><strong>If you hold these shares yourself and lose them too, nobody can help you.</strong></li>
+  </ul>
+
+  <p>Sealward records that you chose this. Never use the option only to be done sooner, when the second person is not there.</p>
+</blockquote>
+
+<p>You can still <a href="administrator-report.html#add-an-administrator">add a second person</a> later, with a new root token.</p>
+
+<h3 id="when-the-hour-is-over">When the hour is over</h3>
+
+<p>The root token of the first setup stops working after one hour, whatever you have done. What happens then depends on what was ready:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: At the end of the hour, What Sealward does, What you do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">At the end of the hour</th>
+      <th scope="col" role="columnheader">What Sealward does</th>
+      <th scope="col" role="columnheader">What you do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="At the end of the hour">The audit log was on, and at least one security administrator had signed in</td>
+      <td role="cell" data-label="What Sealward does">It finishes the setup by itself soon afterwards.</td>
+      <td role="cell" data-label="What you do">Look at the <a href="administrator-report.html">administrator report</a>. If there is only one security administrator, make a second account, with a new root token.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="At the end of the hour">One of the two was missing</td>
+      <td role="cell" data-label="What Sealward does">The setup stays open. This gives nobody any rights. The node prints a line with <code class="language-plaintext highlighter-rouge">ALERT</code> at once and then every day.</td>
+      <td role="cell" data-label="What you do">Do the steps below.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>To go on when the setup stayed open:</p>
+
+<ol>
+  <li>The holders of recovery shares <a href="new-root-token.html">make a new root token</a>. It works for one hour too.</li>
+  <li>With this token, do what is missing of steps 10 to 14, and then step 15.</li>
+  <li><strong>End this token yourself.</strong> Finishing the setup does not end a root token that the holders of recovery shares made. See <a href="new-root-token.html#when-the-task-is-done">when the task is done</a>.</li>
+</ol>
+
+<h3 id="if-the-setup-cannot-be-finished">If the setup cannot be finished</h3>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The setup is not complete: no audit device is on.</code></td>
+      <td role="cell" data-label="What to do">Do <a href="#10-switch-on-the-audit-log">step 10</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The setup is not complete: there is no security administrator who can sign in.</code></td>
+      <td role="cell" data-label="What to do">Do <a href="#11-make-an-account-for-each-security-administrator">step 11</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The setup is not complete: no security administrator has signed in yet.</code></td>
+      <td role="cell" data-label="What to do">Do <a href="#12-each-of-them-changes-the-password-and-signs-in-once">step 12</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">There is only one security administrator.</code></td>
+      <td role="cell" data-label="What to do">Make the second account. Only if there is really nobody else, see <a href="#if-there-is-only-one-person">if there is only one person</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This token may not finish the setup.</code></td>
+      <td role="cell" data-label="What to do">You used another token than the root token, or its hour is over. See <a href="#when-the-hour-is-over">when the hour is over</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The token is wrong or has ended, or it may not finish the setup.</code></td>
+      <td role="cell" data-label="What to do">The setup may be finished already. Look with <code class="language-plaintext highlighter-rouge">sealward admin report --name</code> and your own name: if it names the first setup, it is not finished.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">An account or the setup changed meanwhile. The setup was not finished by this request.</code></td>
+      <td role="cell" data-label="What to do">Run the command again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">It is not known whether the setup was finished.</code></td>
+      <td role="cell" data-label="What to do"><strong>Do not simply try again.</strong> First look with <code class="language-plaintext highlighter-rouge">sealward admin report --name</code> and your own name: if it names the first setup, it is not finished.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The setup was not finished: the report of the server could not be read.</code></td>
+      <td role="cell" data-label="What to do">Nothing was changed. The rest of the message says why. Correct it and run the command again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This listener does not serve the setup.</code></td>
+      <td role="cell" data-label="What to do">Use the <code class="language-plaintext highlighter-rouge">https</code> address of your applications.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">... But the result could not be shown on standard output: ...</code></td>
+      <td role="cell" data-label="What to do">The sentences before these words say what was done. Do not run the command again only for this message. Look at the <a href="administrator-report.html">administrator report</a>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h3 id="if-an-account-is-refused">If an account is refused</h3>
+
+<p>This is about <code class="language-plaintext highlighter-rouge">sealward admin create</code> in step 11:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">No audit device is on, so no account with a built-in role can be made.</code></td>
+      <td role="cell" data-label="What to do">Do <a href="#10-switch-on-the-audit-log">step 10</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The range of addresses is too wide.</code></td>
+      <td role="cell" data-label="What to do">Name a smaller one: <code class="language-plaintext highlighter-rouge">/8</code> or smaller, or <code class="language-plaintext highlighter-rouge">/32</code> or smaller for IPv6. Best is the one address of the computer.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The first address of a range of this size is ..., not ...</code></td>
+      <td role="cell" data-label="What to do">The tool shows how to write the whole range, and how to write one computer.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">There is an account with the name ... already. Nothing was changed.</code></td>
+      <td role="cell" data-label="What to do">If it is yours and wrong, delete it and make it again, as in step 11. If you do not know it, <a href="administrator-report.html#lock-an-account-at-once">find out who made it</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The password is too short: it needs at least 15 characters.</code>, or another text about the password</td>
+      <td role="cell" data-label="What to do">Nothing was stored. Choose a better one.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The sign-in with a name and a password does not answer yet. No account was made.</code></td>
+      <td role="cell" data-label="What to do">Run the command again in a minute.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This token may not make an account with a built-in role: its hour is over, or it is not a root token.</code></td>
+      <td role="cell" data-label="What to do">See <a href="#when-the-hour-is-over">when the hour is over</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">No account was made: the server cannot store accounts at this path yet.</code></td>
+      <td role="cell" data-label="What to do">Run the command again in a minute.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server gave no clear answer. The account ... is not there yet.</code></td>
+      <td role="cell" data-label="What to do">Run the command again in a minute. It changes no account that exists.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server gave no clear answer. An account with the name ... is there now</code></td>
+      <td role="cell" data-label="What to do">Do step 12. If that does not work, delete the account and make it again, as in step 11.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">It is not known whether the account ... was made</code></td>
+      <td role="cell" data-label="What to do">Run the command again in a minute. It changes no account that exists.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">No account was made: the server did not say clearly that the name is free.</code></td>
+      <td role="cell" data-label="What to do">Run the command again in a minute.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The token is wrong or has ended, or it may not make accounts.</code></td>
+      <td role="cell" data-label="What to do">Use the root token of the first setup within its hour. Otherwise see <a href="#when-the-hour-is-over">when the hour is over</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">At ... is a sign-in method of another type</code></td>
+      <td role="cell" data-label="What to do">Name another path with <code class="language-plaintext highlighter-rouge">--sign-in-path</code>, and use it in step 12 too.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says">A message that also says <code class="language-plaintext highlighter-rouge">The sign-in with a name and a password was switched on, at ...</code></td>
+      <td role="cell" data-label="What to do">Signing in is on now. Correct what the rest of the message names, and run the command again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">... But the result could not be shown on standard output: ...</code></td>
+      <td role="cell" data-label="What to do">The account is made. Do not run the command again only for this message. Go on with step 12.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This address does not serve sign-ins and accounts.</code></td>
+      <td role="cell" data-label="What to do">Use the <code class="language-plaintext highlighter-rouge">https</code> address of your applications, not the socket.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="next-steps">Next steps</h2>
+
+<ul>
+  <li>Read the <a href="administrator-report.html">administrator report</a> once now, so that you know how it looks when all is well. Then look at it every month.</li>
+  <li><a href="../user/tokens.html#end-a-token">End the tokens</a> without a parent that nobody needs. They still work after the setup.</li>
+  <li>Connect a <a href="health.html#connect-a-monitoring-system">monitoring system</a>.</li>
+</ul>
+
+<h2 id="the-same-people-for-everything">The same people for everything</h2>
+
+<p>In a team of three to five, the same people hold all three kinds of shares. For such a team this is better than three groups of one person each: there, one lost unseal key is enough to lose all data. It needs no unsafe flag and no line in the configuration file.</p>
+
+<p>Know what you accept. No second group watches over the first:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: Team, So many together can do everything, If so many keys are lost, the data is lost" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Team</th>
+      <th scope="col" role="columnheader">So many together can do everything</th>
+      <th scope="col" role="columnheader">If so many keys are lost, the data is lost</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="Team">3 people</td>
+      <td role="cell" data-label="So many together can do everything">2</td>
+      <td role="cell" data-label="If so many keys are lost, the data is lost">2</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Team">4 people</td>
+      <td role="cell" data-label="So many together can do everything">3</td>
+      <td role="cell" data-label="If so many keys are lost, the data is lost">2</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="Team">5 people</td>
+      <td role="cell" data-label="So many together can do everything">3</td>
+      <td role="cell" data-label="If so many keys are lost, the data is lost">3</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><strong>This version cannot replace the unseal key of a person, and there is no built-in way to move the data. Make second copies of the keys now.</strong> If one key is lost or may be stolen, or if somebody leaves the team, that person’s old unseal share stays valid, and nobody gets a new one.</p>
+
+<p>Only the recovery shares can go to other people later. A new person can then help to make a new root token, but not to unseal a node. See <a href="replace-key-holder.html">when a key holder leaves, or a key is lost</a>.</p>
+
+<p><strong>You choose this once.</strong> It is recorded at the first setup. Separate groups cannot become one team later, and the number of people who hold unseal shares stays the same.</p>
+
+<p><strong>Backups that Sealward makes itself are not built yet.</strong> They will need key holders too. How that will work for a team that holds all keys together is still open.</p>
+
+<h3 id="three-to-five-people">Three to five people</h3>
+
+<p>Sealward accepts this when all of these are true:</p>
+
+<ul>
+  <li>The same three, four or five people hold all three kinds of shares, each with one key.</li>
+  <li>As many are needed together as in the table above. The tool chooses this number by itself.</li>
+  <li>The nodes are unsealed with shares, not with a <a href="../glossary.html#key-file">key file</a>.</li>
+  <li>The setting <code class="language-plaintext highlighter-rouge">profile</code> is not <code class="language-plaintext highlighter-rouge">fips</code>. That profile needs different people for each group.</li>
+</ul>
+
+<p>Use <code class="language-plaintext highlighter-rouge">--same-holders</code> in place of all <code class="language-plaintext highlighter-rouge">--recovery-holder</code> and <code class="language-plaintext highlighter-rouge">--escrow-holder</code> options, and name each person once:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward sealward init --dry-run \
+  --address unix:///run/sealward/admin.sock \
+  --out-dir /var/lib/sealward/setup \
+  --same-holders \
+  --holder /var/lib/sealward/public-keys/amina.json \
+  --holder /var/lib/sealward/public-keys/ben.json \
+  --holder /var/lib/sealward/public-keys/chi.json \
+  --root-token-holder /var/lib/sealward/public-keys/amina.json
+</code></pre></div></div>
+
+<p>Here Amina is the administrator and a key holder too. That is the <a href="#the-names-on-this-page">exception</a> for a team of up to five people. If your team can avoid it, let somebody who holds no share administer the server.</p>
+
+<p>In a team of three, two security administrators from the team are enough to make a root token, so these two together can do everything. In a team of four or five, three people are needed for it.</p>
+
+<p>Everything else stays as described above. In step 2 you copy only the files of these people. A second copy of each private key in another safe place is even more important here.</p>
+
+<p>At the setup the node prints this line once. It is no mistake; it says what you have chosen:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sealward: notice: the same people hold the unseal, recovery and escrow groups:
+a majority of them can do everything
+</code></pre></div></div>
+
+<h3 id="one-or-two-people">One or two people</h3>
+
+<p>Find people outside whom you trust, so that there are three, and do as above.</p>
+
+<p>A person outside must have <a href="unseal-seal.html#make-a-login-for-each-key-holder">a login that can only give a share</a>, and no other. Make it at the setup, let the person try it once without a share, and leave it there. <strong>Do not make three keys for one person.</strong> It would look like three people, but one stolen computer could open everything.</p>
+
+<p>If you find nobody, there is no other choice: one person holds everything. That is accepted. Sealward still calls it unsafe, so know what it gives you:</p>
+
+<ul>
+  <li><strong>It protects against</strong> outsiders, stolen disks of the server, and copied backups of the storage, as long as your private key is not with them.</li>
+  <li><strong>It does not protect against the person who holds everything.</strong> Nobody has to agree to anything that this person does, and whoever gets the private key can do the same.</li>
+</ul>
+
+<blockquote class="warning">
+  <p><strong>The greater danger is loss.</strong> If this person is gone, or loses the keys, nobody can open the data any more: not you, and not the makers of Sealward. So prepare the sealed copy described below before you store any real data.</p>
+</blockquote>
+
+<h4 id="keep-a-sealed-copy-for-an-emergency">Keep a sealed copy for an emergency</h4>
+
+<ol>
+  <li>Put your private key and your file <code class="language-plaintext highlighter-rouge">NAME.sealward.json</code> on an encrypted stick. Then <a href="#6-everybody-checks">check</a> once that the copy opens: copy both files from the stick into your home folder under other names, close them with <code class="language-plaintext highlighter-rouge">chmod 600</code>, run the check with them, and delete them again.</li>
+  <li>Put the stick into one sealed envelope, and its password into another one. If you can, keep the two in different places. Add the password of every other thing that is needed to get at the key.</li>
+  <li>Keep them in a safe place, for example a bank safe or with a notary, <strong>apart from the server and from its backups.</strong> Whoever has both envelopes and a copy of the storage can read all data.</li>
+  <li>Tell somebody you trust that the envelopes exist, where they are, and whom to ask for help with the server. This person need not know what is in them.</li>
+  <li>After every change of your keys, make a new copy, and check it in the same way. Keep the old one as long as a share or a backup still needs it: see <a href="replace-key-holder.html#after-a-change-first-the-backup-then-the-old-keys">first the backup, then the old keys</a>.</li>
+</ol>
+
+<h4 id="set-it-up">Set it up</h4>
+
+<p>One person alone needs the <a href="configuration-file.html#unsafe-flags">unsafe flag</a> <code class="language-plaintext highlighter-rouge">unsafe-custodian-overlap</code>. It is the only case in which we accept such a flag on a system with real secrets. <strong>It is never possible with the <a href="../glossary.html#profile">profile</a> <code class="language-plaintext highlighter-rouge">fips</code>:</strong> Sealward refuses the setup then. Write the flag into the configuration file <strong>before</strong> the setup, and restart the node:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>flags = ["unsafe-custodian-overlap"]
+</code></pre></div></div>
+
+<blockquote class="warning">
+  <p><strong>You cannot change this later.</strong> The flag is recorded at the first setup. If you take it out of the file afterwards, or if another node of the cluster does not have it, that node cannot be unsealed.</p>
+</blockquote>
+
+<p>Then use the command above with one <code class="language-plaintext highlighter-rouge">--holder</code>. Do not do this with two people: both would be needed every time, and one lost key would be enough to lose all data.</p>
+
+<h2 id="if-it-does-not-work">If it does not work</h2>
+
+<p>As long as the tool says that nothing was sent, nothing has happened. Correct the cause and run the command again.</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This socket answers only the user the server runs as</code></td>
+      <td role="cell" data-label="What to do">Begin the command with <code class="language-plaintext highlighter-rouge">sudo -u sealward</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Could not connect to the server.</code></td>
+      <td role="cell" data-label="What to do">Check that the node runs, and the path after <code class="language-plaintext highlighter-rouge">unix://</code>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The folder already exists.</code></td>
+      <td role="cell" data-label="What to do">Name another new folder after <code class="language-plaintext highlighter-rouge">--out-dir</code>. If the folder is from a setup that worked, do not do another one.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This is not a public key file.</code></td>
+      <td role="cell" data-label="What to do">You need the file that the person made with <code class="language-plaintext highlighter-rouge">--public-out</code>, not the private key.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Two files hold the same key.</code></td>
+      <td role="cell" data-label="What to do">Two people sent the same file, or one person is there under two names. Every person needs a key of their own.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The server does not allow that one person holds more than one kind of share.</code></td>
+      <td role="cell" data-label="What to do">Name different people for each group. If the same three to five people are to hold everything, use <a href="#three-to-five-people"><code class="language-plaintext highlighter-rouge">--same-holders</code></a>. With two people, <a href="#one-or-two-people">find a third</a>. If you named only one person, the tool also names an unsafe flag. It is only for a person who is really alone, and it cannot be taken out later.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This server is already set up, so nothing was changed.</code></td>
+      <td role="cell" data-label="What to do">If you did it, look at <code class="language-plaintext highlighter-rouge">sealward status</code>. If its answer was lost, see <a href="#take-back-a-setup-that-nobody-has-used">below</a>. <strong>If you did not do it, stop.</strong> Somebody else may hold the keys of this server. Do not store anything in it, and ask everyone who can set it up.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The answer could not be saved.</code> and a question for another folder</td>
+      <td role="cell" data-label="What to do">Do not close the window. Type the path of a new folder on a disk with free room, in a place where the service account may write.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>At steps 1 and 6:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The place of this file does not keep it private</code></td>
+      <td role="cell" data-label="What to do">Others could read a file in this folder. Make the key in your own home folder, as in <a href="#1-everybody-makes-a-key">step 1</a>.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This share was made for a different key than the one you gave.</code></td>
+      <td role="cell" data-label="What to do">It is not the right private key. Look for the other file <code class="language-plaintext highlighter-rouge">...-key.pem</code>, or compare the fingerprint with the one from step 1.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The file can be read or changed by other users.</code></td>
+      <td role="cell" data-label="What to do">Close both files: <code class="language-plaintext highlighter-rouge">chmod 600 amina.sealward.json amina-key.pem</code></td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">The share could not be opened</code></td>
+      <td role="cell" data-label="What to do">The file may have been damaged on its way. Get a new copy from the node.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>If a person really cannot open their file, do not go on to step 8, and do not store any data in this cluster. Delete nothing yet. <a href="#take-back-a-setup-that-nobody-has-used">Take the setup back</a>, as described there, and do it again.</p>
+
+<h3 id="if-it-is-not-known-whether-the-setup-worked">If it is not known whether the setup worked</h3>
+
+<p>If the connection breaks or the node reports a failure at the wrong moment, the tool ends with the exit code 8. It names the files that may hold the answer. Then:</p>
+
+<ol>
+  <li><strong>Do not run <code class="language-plaintext highlighter-rouge">sealward init</code> again, and delete nothing.</strong></li>
+  <li>Do what the tool says after <code class="language-plaintext highlighter-rouge">What to do:</code>. It fits what has happened.</li>
+  <li>Look at the state with <code class="language-plaintext highlighter-rouge">sealward status</code>, as in the <a href="#check">check</a> above. If it says <code class="language-plaintext highlighter-rouge">The server is not set up yet.</code>, a second line follows: <code class="language-plaintext highlighter-rouge">If it was set up before, do not set it up again: look at the log of the node.</code> So look at the <a href="service.html#check">messages of the node</a> first. If a line there says <code class="language-plaintext highlighter-rouge">storage holds no cluster</code> or <code class="language-plaintext highlighter-rouge">the init lock is missing</code>, stop: do not set it up again, and check the storage. If there is no such line, and nobody has ever set this cluster up, you can begin again at step 3 with a new folder.</li>
+  <li>If the node is set up, but the answer is lost or too few people can open their part, nobody can use this cluster. Then take the setup back, as described in the next part.</li>
+</ol>
+
+<p>If the tool says that the answer is not encrypted, or is not what was asked for, do not use this cluster. Keep the file private: it may hold open secrets.</p>
+
+<h3 id="take-back-a-setup-that-nobody-has-used">Take back a setup that nobody has used</h3>
+
+<p>If the answer of the first setup is lost, nobody can ever open this cluster. As long as nobody has used it, you can take the setup back and do it again. The server checks this itself. <strong>Once somebody has unsealed a node of the cluster, or has used the root token or any other token, it refuses for good.</strong> That is so from step 8 on.</p>
+
+<blockquote class="warning">
+  <p><strong>Never empty the storage by hand for this.</strong> If it is the wrong storage, all secrets in it are gone. The command below removes only what the setup wrote, and only if nobody has used it.</p>
+</blockquote>
+
+<p><strong>First ask everyone who can set up this server, and everyone who was to get a share or the root token: do you have a file from this setup?</strong> The server cannot see such files.</p>
+
+<ul>
+  <li><strong>If somebody has one, stop.</strong> Do not take the setup back yet. Let each person <a href="#6-everybody-checks">check their file</a>, which does not count as use. If all files open, go on with this setup.</li>
+  <li><strong>Go on here only if every person who was to get something has told you themselves:</strong> “I have no file”, or “my file does not open”. One exception: if files open, but one person cannot open theirs, everybody must know this and have told you themselves that they do not use this setup.</li>
+  <li>If you cannot reach one of them, wait. That the others agree is not enough.</li>
+</ul>
+
+<p>You need a second person as <a href="../glossary.html#witness">witness</a>, who watches and is named in the record. Work on the node that did the setup, while Sealward runs there. The commands run as the service account.</p>
+
+<ol>
+  <li>
+    <p>Look at the facts. This changes nothing:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward vault-bin init-reset /etc/sealward/sealward.conf
+</code></pre></div>    </div>
+
+    <p>The answer must begin with <code class="language-plaintext highlighter-rouge">This server was set up</code> and say <code class="language-plaintext highlighter-rouge">Nobody has unsealed or used it since.</code> It also shows the id of the cluster, 32 digits and letters. If it says that shares have been entered or that a ceremony was started, somebody may hold files: ask again first.</p>
+  </li>
+  <li>
+    <p>Read the answer together with the witness. Is it the server that you mean?</p>
+
+    <blockquote class="warning">
+      <p><strong>The next command cannot be undone.</strong> Afterwards all files from this setup are worthless, also one that somebody finds later.</p>
+    </blockquote>
+  </li>
+  <li>
+    <p>Take the setup back. Type the id from step 1 by hand in place of <code class="language-plaintext highlighter-rouge">ID-FROM-ABOVE</code>, and use your own two names:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo -u sealward vault-bin init-reset /etc/sealward/sealward.conf \
+  --cluster ID-FROM-ABOVE --operator amina --witness ben \
+  --reason "answer of the first setup lost"
+</code></pre></div>    </div>
+
+    <p>The answer must begin with <code class="language-plaintext highlighter-rouge">The setup was taken back.</code> If it also says that the server could not write down everything, look at the messages of the node and check its disk before you go on.</p>
+  </li>
+  <li>
+    <p>Restart the node. If the cluster has more nodes, restart each of them too:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>sudo systemctl restart sealward
+</code></pre></div>    </div>
+  </li>
+  <li>Look at the state, as in the <a href="#check">check</a> above. It must say <code class="language-plaintext highlighter-rouge">The server is not set up yet.</code> <strong>If it says anything else, stop and delete nothing.</strong> The second line, <code class="language-plaintext highlighter-rouge">If it was set up before, do not set it up again: look at the log of the node.</code>, always comes with it. Here you have taken the setup back on purpose, so you may go on, but only if the command in point 3 said that it was taken back.</li>
+  <li>Delete the files of the old setup everywhere: the folder on the node (<code class="language-plaintext highlighter-rouge">sudo rm -r /var/lib/sealward/setup</code>, or the folder that you named), your copies, the escrow package, and each person’s <code class="language-plaintext highlighter-rouge">NAME.sealward.json</code>. <strong>Do not delete the private keys <code class="language-plaintext highlighter-rouge">...-key.pem</code>.</strong> They are not from the setup, and everybody can use theirs again.</li>
+  <li>Do the setup again from <a href="#3-try-it-without-doing-it">step 3</a>.</li>
+</ol>
+
+<p>If the command refuses, it says why and what to do next. These are the most important answers:</p>
+
+<div class="scroll stack" role="group" aria-label="Table: The tool says, What to do" tabindex="0"><table role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">The tool says</th>
+      <th scope="col" role="columnheader">What to do</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This cluster was used. It cannot be reset.</code></td>
+      <td role="cell" data-label="What to do">Somebody has unsealed it or used a token, so somebody has or had keys. Find out who. No option gets around this.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Somebody may use this cluster. It cannot be reset.</code></td>
+      <td role="cell" data-label="What to do">The storage holds more than the setup wrote. Find out who uses it.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">This is not the cluster id of this server.</code></td>
+      <td role="cell" data-label="What to do">Compare the id with step 1. If step 1 shows another id than you expect, stop: it is not the setup that you mean.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">Another server leads this cluster.</code></td>
+      <td role="cell" data-label="What to do">Run the command on the node that did the setup, or stop the other node.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">nobody can say yet whether the setup was taken back</code></td>
+      <td role="cell" data-label="What to do">The storage did not answer in time. Run the same command again.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">There is no setup in the storage</code></td>
+      <td role="cell" data-label="What to do">It was taken back already, or never made, or this is the wrong storage. Check first that the configuration names the right storage: address, name and <code class="language-plaintext highlighter-rouge">product_prefix</code>. If it does, go on with step 4. If not, delete nothing.</td>
+    </tr>
+    <tr role="row">
+      <td role="cell" data-label="The tool says"><code class="language-plaintext highlighter-rouge">the server does not answer on its admin unix socket, or it is not run by this user</code></td>
+      <td role="cell" data-label="What to do">Check that the node runs, and begin the command with <code class="language-plaintext highlighter-rouge">sudo -u sealward</code>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><strong>On a test system with a <a href="../glossary.html#key-file">key file</a></strong> the lost answer also held the key for that file. After a restart the node then stays locked, and its messages say <code class="language-plaintext highlighter-rouge">the seal key file is not there and nobody has used this cluster yet</code>. If you find the key file, put it back and restart. If not, use the steps above.</p>
+
+</main>
+</div>
+</body>
+</html>
